@@ -133,7 +133,7 @@ export default function Navigation() {
               </Link>
             );
           })}
-          <ContactDialog roundedRightWhenClosed />
+          <ContactDialog inBottomBar />
         </div>
       </div>
     </nav>
