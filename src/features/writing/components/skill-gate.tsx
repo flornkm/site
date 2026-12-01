@@ -58,12 +58,15 @@ function useFloating() {
   const [floating, setFloating] = useState(false);
   const ref = useCallback((marker: HTMLDivElement | null) => {
     if (!marker) return;
+    const card = marker.previousElementSibling;
     let frame = 0;
     const check = () => {
       frame = 0;
+      // The card's sticky inset changes at the breakpoint where the mobile nav bar appears.
+      const inset = card ? parseFloat(getComputedStyle(card).bottom) || 16 : 16;
       // A 4px dead zone either side of the resting line, so the card can't flicker between
       // floating and resting when the page stops right on it.
-      const offset = marker.getBoundingClientRect().top - (window.innerHeight - 17);
+      const offset = marker.getBoundingClientRect().top - (window.innerHeight - inset - 1);
       setFloating((was) => (was ? offset > -4 : offset > 4));
     };
     const schedule = () => {
@@ -145,7 +148,8 @@ export function SkillGate({
         text measure, and this should match the 560px "Stay in touch" card instead. Sticky to
         the bottom of the viewport while its place in the post is still below the fold, so it
         floats along while reading and settles into place when the reader gets there. Plain CSS:
-        nothing jumps if scripts are slow, and the script only adds the lifted shadow. */}
+        nothing jumps if scripts are slow, and the script only adds the lifted shadow. Below md
+        it floats 72px up, clearing the 44px nav bar fixed at bottom-4 with a 12px gap. */}
       <motion.div
         role="region"
         aria-labelledby={`skill-${skill}`}
@@ -156,7 +160,7 @@ export function SkillGate({
         animate={{ scale: floating && !reduceMotion ? 0.97 : 1 }}
         transition={{ type: "spring", visualDuration: 0.45, bounce: 0.25 }}
         style={{ transformOrigin: "50% 100%" }}
-        className="not-prose sticky bottom-[max(16px,env(safe-area-inset-bottom))] z-20 my-12 rounded-[14px] bg-tertiary p-1.5 transition-shadow duration-300 data-floating:smooth-shadow-ring-md lg:mx-auto lg:max-w-[560px]"
+        className="not-prose sticky bottom-18 z-20 md:bottom-[max(16px,env(safe-area-inset-bottom))] my-12 rounded-[14px] bg-tertiary p-1.5 transition-shadow duration-300 data-floating:smooth-shadow-ring-md lg:mx-auto lg:max-w-[560px]"
       >
         {/* On lg the card is wider than the 460px text measure: the icon moves to the card's top-left
           corner and the title starts on the text's left edge (half the leftover width, minus the
