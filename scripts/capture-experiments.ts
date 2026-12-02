@@ -60,7 +60,6 @@ const SLUGS: Record<string, number> = {
   "transit-ticket": 1200, // static vector art; just needs a paint
   flo: 1000, // rough.js frames build on mount; a beat to draw + settle the boil
   "video-tapes": 2500, // WebGL boot + label textures rasterize
-  "prism-orb": 2500, // WebGL boot + the page-behind raster waits on document.fonts.ready
   "claude-mark": 2500, // WebGL boot + the spokes settle out of their mount burst
   "magnet-mark": 2000, // WebGL boot + the tiles assemble into the wordmark
   "claude-2010": 2500, // room webp assets load + first pixelated render

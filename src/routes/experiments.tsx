@@ -137,16 +137,6 @@ const EXPERIMENTS: Experiment[] = [
     ),
   ),
   experiment(
-    "prism-orb",
-    "Prism Orb",
-    "Glass",
-    lazyDemo(() =>
-      import("@/features/experiments/components/prism-orb-demo").then((m) => ({
-        default: m.PrismOrb,
-      })),
-    ),
-  ),
-  experiment(
     "video-tapes",
     "Video Tapes",
     "Aero",
