@@ -1,7 +1,6 @@
 import { IsolateButton, IsolatedStage, useIsolateTarget } from "@/components/dev/isolate";
 import { CLAUDE_2010_ASSETS } from "@/features/experiments/components/claude-2010-assets";
 import { ExperimentDrawer } from "@/features/experiments/components/experiment-drawer";
-import { SLOP_NINJA_ASSETS } from "@/features/experiments/components/slop-ninja/assets";
 import { preloadImages } from "@/features/experiments/preload-assets";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { absoluteUrl, canonicalLink } from "@/lib/site";
@@ -85,17 +84,6 @@ const EXPERIMENTS: Experiment[] = [
         default: m.TinyObjects,
       })),
     ),
-  ),
-  experiment(
-    "slop-ninja",
-    "Slop Ninja",
-    "PS2",
-    lazyDemo(() =>
-      import("@/features/experiments/components/slop-ninja").then((m) => ({
-        default: m.SlopNinja,
-      })),
-    ),
-    SLOP_NINJA_ASSETS,
   ),
   experiment(
     "icon-lens",

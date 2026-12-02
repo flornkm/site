@@ -4,7 +4,6 @@ import { describe, expect, test } from "bun:test";
 import fs from "node:fs";
 import path from "node:path";
 import { CLAUDE_2010_ASSETS } from "./components/claude-2010-assets";
-import { SLOP_NINJA_ASSETS } from "./components/slop-ninja/assets";
 
 const PUBLIC = path.resolve(import.meta.dirname!, "../../../public");
 
@@ -19,7 +18,6 @@ const filesIn = (dir: string) =>
 describe("experiment preload lists", () => {
   for (const [name, assets] of [
     ["claude-2010", CLAUDE_2010_ASSETS],
-    ["slop-ninja", SLOP_NINJA_ASSETS],
   ] as const) {
     test(`${name} lists exactly the files in its asset folder`, () => {
       const dirs = new Set(assets.map(folder));
