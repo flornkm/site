@@ -63,13 +63,15 @@ const centerOf = (x: number) => x + WORDMARK_STROKE / 2;
 const SWEEP = 0.7; // seconds for the build to cross the full width
 const delayFor = (x: number) => (x / VIEW_W) * SWEEP;
 
+type Stroke = { x: number; y: number; h: number; delay: number; instant: boolean };
+
 // The delay comes from the source column, not the drawn x, so the sub-columns of one
 // glyph stroke grow together instead of micro-staggering across the bundle.
 const strokeVariants: Variants = {
-  hidden: ({ y, h }: { y: number; h: number }) => ({ y1: y + h }),
-  visible: ({ y, delay }: { y: number; delay: number }) => ({
+  hidden: ({ y, h }: Stroke) => ({ y1: y + h }),
+  visible: ({ y, delay, instant }: Stroke) => ({
     y1: y,
-    transition: { delay, duration: 0.45, ease: "easeOut" },
+    transition: instant ? { duration: 0 } : { delay, duration: 0.45, ease: "easeOut" },
   }),
 };
 
@@ -81,6 +83,7 @@ export function FlorianLines({ className }: FlorianLinesProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const subdivision = useSubdivision(ref, inView);
+  const instant = Boolean(reduceMotion);
 
   const { gridXs, strokes } = useMemo(() => {
     const pitch = WORDMARK_SPACING / subdivision;
@@ -89,15 +92,18 @@ export function FlorianLines({ className }: FlorianLinesProps) {
     return {
       gridXs: Array.from({ length: Math.floor(VIEW_W / pitch) + 1 }, (_, i) => i * pitch),
       strokes: STROKES.flatMap((r) =>
-        offsets.map((offset) => ({
-          x: r.x + offset,
-          y: r.y,
-          h: r.h,
-          delay: delayFor(r.x),
-        })),
+        offsets.map(
+          (offset): Stroke => ({
+            x: r.x + offset,
+            y: r.y,
+            h: r.h,
+            delay: delayFor(r.x),
+            instant,
+          }),
+        ),
       ),
     };
-  }, [subdivision]);
+  }, [subdivision, instant]);
 
   return (
     <div ref={ref} className={className}>
@@ -122,12 +128,18 @@ export function FlorianLines({ className }: FlorianLinesProps) {
           ))}
         </g>
 
+        {/* The server can't know the reduced-motion preference, so the markup must not
+            branch on it: hydration keeps the server's attributes, and a static y1 here
+            would leave strokes with the server's collapsed tops. Reduced motion only
+            makes the reveal instant. Keyed by subdivision so a new line count mounts
+            fresh lines instead of reusing ones drawn for other strokes. */}
         <motion.g
+          key={subdivision}
           className="stroke-[#aeaeae] dark:stroke-[#5c5c5c]"
           strokeWidth={STROKE_PX}
           aria-hidden
-          initial={reduceMotion ? false : "hidden"}
-          animate={reduceMotion ? undefined : inView ? "visible" : "hidden"}
+          initial="hidden"
+          animate={inView || instant ? "visible" : "hidden"}
         >
           {strokes.map((r, i) => (
             <motion.line
@@ -137,8 +149,7 @@ export function FlorianLines({ className }: FlorianLinesProps) {
               y2={r.y + r.h}
               vectorEffect="non-scaling-stroke"
               custom={r}
-              variants={reduceMotion ? undefined : strokeVariants}
-              {...(reduceMotion ? { y1: r.y } : {})}
+              variants={strokeVariants}
             />
           ))}
         </motion.g>
