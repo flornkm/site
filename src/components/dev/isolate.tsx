@@ -4,7 +4,7 @@ import { IconArrowUpRight } from "central-icons/IconArrowUpRight";
 import { type ReactNode, type Ref, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
-/* Dev only: an arrow on every demo and experiment opens it alone in a new tab, centred at the size
+/* Dev only: an arrow on every demo opens it alone in a new tab, centred at the size
    it has on the page over a plain white background, for screen recordings. The new tab is the same
    page with #isolate=<id>; a hash, so neither the router's search validation nor SSR sees it.
    Render these behind `import.meta.env.DEV` so none of it ships. */

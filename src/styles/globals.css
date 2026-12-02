@@ -56,7 +56,7 @@
 }
 
 /* Pretendard (variable) — first fallback in --font-sans (behind Haas Recast) and used
-   directly inside the experiment demos via the font-pretendard utility. */
+   directly inside writing demos via the font-pretendard utility. */
 @font-face {
   font-family: "Pretendard Variable";
   font-weight: 45 920;
@@ -67,8 +67,7 @@
     url(/fonts/pretendard/PretendardVariable.ttf) format("truetype");
 }
 
-/* Cedarville Cursive (OFL, Google Fonts) — handwritten labels on the tape-chat
-   experiment's canvas textures only; loaded on demand via document.fonts.load. */
+/* Cedarville Cursive (OFL, Google Fonts) — handwritten labels in writing demos. */
 @font-face {
   font-family: "Cedarville Cursive";
   font-weight: 400;

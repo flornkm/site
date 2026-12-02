@@ -79,7 +79,7 @@ export function EscapeLayers() {
 
   function onKeyDown(event: React.KeyboardEvent) {
     if (event.key === "Escape") {
-      // Stops here so the page (or an experiment tile around it) never sees it.
+      // Stops here so the page around it never sees it.
       event.stopPropagation();
       event.preventDefault();
       setPressed(true);

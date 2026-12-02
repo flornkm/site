@@ -1,4 +1,4 @@
-/* A chrome "$" as a real solid, sphere-traced like the Claude mark experiment, but with the
+/* A chrome "$" as a real solid, sphere-traced, with the
    outline written analytically instead of read from a field: the S is two circular arcs (the
    lower one, and the same arc turned half a turn), the bar two short stubs. Distance to an arc
    is exact and cheap, so there is no texture, no build step and no lattice to rib the walls.

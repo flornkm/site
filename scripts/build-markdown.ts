@@ -52,7 +52,6 @@ Reach out on [X](https://x.com/messages/compose?recipient_id=1053753388289155073
 - [About](${SITE_URL}/about)
 - [Writing](${SITE_URL}/writing)
 - [Contact](${SITE_URL}/contact)
-- [Experiments](${SITE_URL}/experiments)
 - [Colophon](${SITE_URL}/colophon)`,
 );
 
@@ -94,23 +93,6 @@ If you are writing about a project, a short note on what you are building and wh
 ${contactLines}
 
 I am Florian Kiem, a designer and engineer building software products — currently based in Dubai, working with teams worldwide. Postal details are on the [imprint](${SITE_URL}/imprint) page.`,
-);
-
-// ---- Experiments (titles parsed from the route's experiment() calls) --------
-
-const experimentsSource = fs.readFileSync(path.join(ROOT, "src/routes/experiments.tsx"), "utf8");
-const experiments = [
-  ...experimentsSource.matchAll(/experiment\(\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)"/g),
-].map(([, slug, title, tag]) => ({ slug, title, tag }));
-
-page(
-  "/experiments",
-  "Experiments ‹ Florian Kiem",
-  `# Experiments
-
-A page collecting different design and code experiments. Each one is an interactive demo on the web page; a shared deep link (/experiments?demo=<slug>) opens it directly.
-
-${experiments.map((e) => `- ${e.title} (${e.tag}) — ${SITE_URL}/experiments?demo=${e.slug}`).join("\n")}`,
 );
 
 // ---- Colophon (mirrors src/routes/colophon.tsx highlights) ------------------

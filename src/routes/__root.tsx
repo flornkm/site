@@ -128,8 +128,8 @@ function RootLayout() {
           }}
         />
         <QueryClientProvider client={queryClient}>
-          {/* reducedMotion="user" kills transform/layout animations site-wide (nav pill,
-              experiment tile morph) for prefers-reduced-motion; opacity/blur reveals are
+          {/* reducedMotion="user" kills transform/layout animations site-wide (nav pill)
+              for prefers-reduced-motion; opacity/blur reveals are
               gated per component via useReducedMotion. */}
           <MotionConfig reducedMotion="user">
             <TooltipProvider>

@@ -17,10 +17,7 @@ const footerLinkVariants = cva(
   },
 );
 
-const MORE_LINKS: Tab[] = [
-  { name: "Colophon", href: "/colophon" },
-  { name: "Experiments", href: "/experiments" },
-];
+const PAGE_LINKS: Tab[] = [...TABS, { name: "Colophon", href: "/colophon" }];
 
 const LEGAL_LINKS: Tab[] = [
   { name: "Imprint", href: "/imprint" },
@@ -34,7 +31,7 @@ export default function Footer() {
         <div className="grid gap-y-12 md:grid-cols-9">
           <div className="flex flex-col items-start gap-2">
             <H4 className="mb-1">Pages</H4>
-            {TABS.map((tab) => (
+            {PAGE_LINKS.map((tab) => (
               <Link
                 key={tab.name}
                 href={tab.href}
@@ -46,19 +43,6 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col items-start gap-2 md:col-start-3 md:col-span-2">
-            <H4 className="mb-1">More</H4>
-            {MORE_LINKS.map((tab) => (
-              <Link
-                key={tab.name}
-                href={tab.href}
-                className={footerLinkVariants({ size: "medium" })}
-              >
-                {tab.name}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex flex-col items-start gap-2 md:col-start-8 md:col-span-2">
             <H4 className="mb-1">Legal</H4>
             {LEGAL_LINKS.map((tab) => (
               <Link

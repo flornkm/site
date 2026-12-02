@@ -3,7 +3,7 @@
   --font-mono:
     "Commit Mono", ui-monospace, SFMono-Regular, "Liberation Mono", "Courier New", monospace;
   --font-serif: "Wagram", Georgia, "Times New Roman", serif;
-  /* Scoped to the experiment demos (font-pretendard utility), not the global UI. */
+  /* Scoped to writing demos (font-pretendard utility), not the global UI. */
   --font-pretendard: "Pretendard Variable", "Inter", sans-serif;
 }
 

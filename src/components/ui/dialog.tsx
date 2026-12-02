@@ -21,7 +21,6 @@ const backdropVariants = cva(
   {
     variants: {
       blur: {
-        // Mirrors the experiments modal backdrop.
         default: "bg-black/20 backdrop-blur-[2px]",
         // The frosted "look through" wash — page reads as softly blurred behind the content.
         soft: "bg-white/40 backdrop-blur-lg dark:bg-black/50",
@@ -49,7 +48,7 @@ const popupVariants = cva(
   {
     variants: {
       variant: {
-        // Matches the expanded experiments tile: a centred surface panel.
+        // A centred surface panel.
         default: cn(
           "h-[min(88vh,33rem)] w-[min(92vw,44rem)] overflow-hidden rounded-lg smooth-shadow-ring-lg",
           "bg-surface dark:bg-neutral-950",
