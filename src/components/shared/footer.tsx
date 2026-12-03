@@ -28,7 +28,7 @@ export default function Footer() {
   return (
     <footer className="relative z-10 mt-24 bg-primary pt-12">
       <div className="mx-auto w-full max-w-[2560px] px-6">
-        <div className="grid gap-y-12 md:grid-cols-9">
+        <div className="grid gap-y-12 md:grid-cols-9 md:gap-x-6">
           <div className="flex flex-col items-start gap-2">
             <H4 className="mb-1">Pages</H4>
             {PAGE_LINKS.map((tab) => (
@@ -59,7 +59,7 @@ export default function Footer() {
         <FlorianLines className="mt-16" />
 
         {/* Extra bottom space on mobile so the floating tab bar doesn't cover the copyright. */}
-        <div className="mt-16 mb-24 grid gap-y-2 md:mb-8 md:grid-cols-9">
+        <div className="mt-16 mb-24 grid gap-y-2 md:mb-8 md:grid-cols-9 md:gap-x-6">
           <p className="text-xs text-quaternary">© {new Date().getFullYear()} Florian Kiem</p>
           <p className="text-xs text-quaternary md:col-start-8 md:col-span-2">
             All rights reserved. No reproduction or AI training.
