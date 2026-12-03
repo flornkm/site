@@ -9,7 +9,7 @@ import { db } from "./utils/_firebase";
 // gift page shows anyone with the link anyway. Nothing of the sealed message is read.
 // Never indexed. The textures ship with this function (vercel.json includeFiles).
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
-const TEXTURES = path.join(process.cwd(), "public/textures/gifts");
+const SCAN = path.join(process.cwd(), "public/textures/gifts/paper-scan.webp");
 
 function param(value: string | string[] | undefined): string {
   return (Array.isArray(value) ? value[0] : value) ?? "";
@@ -25,9 +25,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!cover) return res.status(404).end();
 
   try {
-    const image = await renderGiftPreview(cover, (name) =>
-      fs.readFile(path.join(TEXTURES, `paper-${name}.webp`)),
-    );
+    const image = await renderGiftPreview(cover, () => fs.readFile(SCAN));
     // Under its current fingerprint the image never changes; any other URL may be stale.
     const current = param(req.query.v) === previewVersion(cover);
     res.setHeader("Content-Type", "image/jpeg");

@@ -19,6 +19,12 @@ const CAMERA_TILT = 4;
 const AMBIENT = 0.72;
 const KEY = 0.28;
 
+// Seen from above the cut edges hide behind the face, so the depth comes from light instead:
+// within BEVEL px of the edge the face rounds over, by up to BEVEL_SLOPE (1 = 45°), and the
+// edges turned from the window shade into a soft dark rim.
+const BEVEL = 1.4;
+const BEVEL_SLOPE = 1.1;
+
 const deg = (value: number) => (value * Math.PI) / 180;
 
 function faceTexture(canvas: HTMLCanvasElement, renderer: THREE.WebGLRenderer) {
@@ -40,6 +46,7 @@ export class CardRenderer {
     front: new THREE.MeshLambertMaterial(),
     back: new THREE.MeshLambertMaterial(),
   };
+  private cardSize = { value: new THREE.Vector2(1, 1) };
   private card?: THREE.Mesh<THREE.BoxGeometry, THREE.Material[]>;
   private rest?: Float32Array;
   private width = 0;
@@ -74,7 +81,25 @@ export class CardRenderer {
     for (const material of [this.materials.front, this.materials.back]) {
       material.normalMap = this.normalMap;
       material.normalScale.set(0.09, 0.09);
+      material.onBeforeCompile = (shader) => this.roundEdges(shader);
     }
+  }
+
+  // Tilts the face's normal outward near its edges, in tangent space (x along u, y along v),
+  // before the paper relief is turned into view space. The normal map repeats once per TILE
+  // px, so its uv times TILE is the position on the card in px.
+  private roundEdges(shader: THREE.WebGLProgramParametersWithUniforms) {
+    shader.uniforms.cardSize = this.cardSize;
+    shader.fragmentShader = shader.fragmentShader
+      .replace("void main() {", "uniform vec2 cardSize;\nvoid main() {")
+      .replace(
+        "mapN.xy *= normalScale;",
+        `mapN.xy *= normalScale;
+        vec2 onCard = vNormalMapUv * ${TILE.toFixed(1)};
+        vec2 toEdge = min(onCard, cardSize - onCard);
+        vec2 outward = sign(onCard - cardSize * 0.5);
+        mapN.xy += outward * ${BEVEL_SLOPE.toFixed(2)} * (1.0 - smoothstep(0.0, ${BEVEL.toFixed(2)}, toEdge));`,
+      );
   }
 
   setViewport(width: number, height: number, pixelRatio: number) {
@@ -99,6 +124,7 @@ export class CardRenderer {
     }
     this.materials.edge.color = new THREE.Color(paper);
     this.normalMap.repeat.set(width / TILE, height / TILE);
+    this.cardSize.value.set(width, height);
 
     const geometry = new THREE.BoxGeometry(width, height, THICKNESS, SEGMENTS, 1, 1);
     this.rest = Float32Array.from(geometry.attributes.position.array);

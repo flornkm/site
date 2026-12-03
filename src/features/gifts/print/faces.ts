@@ -1,4 +1,5 @@
 import {
+  UPRIGHT,
   SERIF,
   createSheet,
   finishSheet,
@@ -9,8 +10,8 @@ import {
 import type { GiftCover } from "@/features/gifts/lib/seal";
 import type { Gift } from "@/features/gifts/types";
 
-// The two printed faces of the card. One stock, one ink, one size of one italic: hierarchy
-// comes only from where things sit on the grid and a lighter tint for labels.
+// The two printed faces of the card. One stock, one ink, one size: the text upright,
+// the labels beside it in a lighter italic, so the italic stays a detail.
 
 // `ring`: a 1px hairline just inside the edge, so the card holds its outline against the
 // page in either theme (black at 10% in light, white at 10% in dark).
@@ -92,8 +93,19 @@ function ring(ctx: CanvasRenderingContext2D, { w, h, ring }: FaceSize) {
 // A soft halo around the type, so it lifts off the textured stock: a shade of the paper for
 // light ink, a light one for dark ink. Canvas shadows ignore the transform, so blur and
 // offset are given in device pixels.
-function setType(ctx: CanvasRenderingContext2D, size: number, cover: GiftCover) {
+// The text in upright Wagram, set a little tight; details in the italic, unspaced.
+function textType(ctx: CanvasRenderingContext2D, size: number) {
+  ctx.font = `400 ${size}px ${UPRIGHT}`;
+  ctx.letterSpacing = `${-0.03 * size}px`;
+}
+
+function detailType(ctx: CanvasRenderingContext2D, size: number) {
   ctx.font = `italic 400 ${size}px ${SERIF}`;
+  ctx.letterSpacing = "0px";
+}
+
+function setType(ctx: CanvasRenderingContext2D, size: number, cover: GiftCover) {
+  textType(ctx, size);
   ctx.fillStyle = cover.ink;
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
@@ -111,6 +123,8 @@ export function drawFront(cover: GiftCover, face: FaceSize, assets: PaperAssets)
   const { ctx } = sheet;
   const size = typeSize(w);
   setType(ctx, size, cover);
+  // The name on the front stays in the italic.
+  detailType(ctx, size);
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   const lines = wrap(ctx, cover.title, w * 0.84);
@@ -118,7 +132,7 @@ export function drawFront(cover: GiftCover, face: FaceSize, assets: PaperAssets)
   lines.forEach((line, index) => {
     ctx.fillText(line, w / 2, h / 2 + (index - (lines.length - 1) / 2) * leading);
   });
-  finishSheet(sheet, cover.paper, 0, assets);
+  finishSheet(sheet, 0, assets);
   ring(ctx, face);
   return sheet.canvas;
 }
@@ -133,7 +147,7 @@ export function drawBack(
 ) {
   const sheet = createSheet(size.w, size.h, size.scale, cover.paper);
   if (gift) printBack(sheet.ctx, cover, gift, year, size);
-  finishSheet(sheet, cover.paper, 1, assets);
+  finishSheet(sheet, 1, assets);
   ring(sheet.ctx, size);
   return sheet.canvas;
 }
@@ -181,24 +195,29 @@ function layBack(
   const lastFree = (gift.gift ? giftRow - 2 : g.rows) - bodyRows + 1;
   const start = Math.max(2, Math.min(Math.round(g.rows * 0.36), lastFree));
 
+  const headlineWidth = width(gift.back.headline);
+  // Labels and the year are details: measured and printed in the italic.
+  detailType(ctx, g.size);
   const labels = [gift.recipient, ...(gift.gift ? [gift.gift.label] : [])];
   const fits =
     lastFree >= 2 &&
     labels.every((text) => width(text) <= labelSpan) &&
-    width(gift.back.headline) + width(year) + g.span(0, 0) <= g.w - 2 * g.margin;
+    headlineWidth + width(year) + g.span(0, 0) <= g.w - 2 * g.margin;
+  textType(ctx, g.size);
 
   function draw() {
-    const label = (text: string, row: number) => {
+    const detail = (text: string, x: number, row: number) => {
+      detailType(ctx, g.size);
       ctx.globalAlpha = LABEL_ALPHA;
-      ctx.fillText(text, g.x(0), g.baseline(row));
+      ctx.fillText(text, x, g.baseline(row));
       ctx.globalAlpha = 1;
+      textType(ctx, g.size);
     };
+    const label = (text: string, row: number) => detail(text, g.x(0), row);
     ctx.fillText(gift.back.headline, g.x(0), g.baseline(0));
-    ctx.globalAlpha = LABEL_ALPHA;
     ctx.textAlign = "right";
-    ctx.fillText(year, g.w - g.margin, g.baseline(0));
+    detail(year, g.w - g.margin, 0);
     ctx.textAlign = "left";
-    ctx.globalAlpha = 1;
 
     giftLines.forEach((line, index) => ctx.fillText(line, g.x(2), g.baseline(giftRow + index)));
     if (gift.gift) label(gift.gift.label, giftRow);

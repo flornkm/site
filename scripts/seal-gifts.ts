@@ -93,8 +93,8 @@ for (const collection of fs.readdirSync(SOURCE, { withFileTypes: true })) {
   await db.ref(`gifts/${collection.name}`).set(sealedGifts);
 
   for (const [id, { cover }] of Object.entries(sealedGifts)) {
-    const image = await renderGiftPreview(cover, (name) =>
-      fs.promises.readFile(path.join(ROOT, "public/textures/gifts", `paper-${name}.webp`)),
+    const image = await renderGiftPreview(cover, () =>
+      fs.promises.readFile(path.join(ROOT, "public/textures/gifts/paper-scan.webp")),
     );
     const file = path.join(SOURCE, collection.name, `${id}.preview.jpg`);
     fs.writeFileSync(file, image);

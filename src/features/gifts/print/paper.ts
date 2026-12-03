@@ -1,23 +1,20 @@
 // The card stock, printed to canvases. Both renderers (WebGL and the CSS fallback) show
 // these same canvases, so there is one source of truth for how the paper looks.
 //
-// The textures are baked by scripts/gifts/bake-paper.py: tileable, scan-calibrated tone
-// (felted fibres, pulp clouding, tooth), a smoother variant for pale stock, and a sparse
-// layer of dark inclusions. 1024px tiles printed at 768 CSS px: a coarser, larger grain,
-// still close to one texel per pixel on 2x screens.
+// The stock is one scanned sheet (paper-scan.webp), multiplied over the whole face at a
+// low strength so the colour stays the cover's own. TILE is the grain of the WebGL normal
+// map, baked by scripts/gifts/bake-paper.py.
 
 export const TILE = 768;
+export const SCAN_STRENGTH = 0.2;
 
+export const UPRIGHT = '"Wagram Upright", Georgia, "Times New Roman", serif';
 export const SERIF = 'Wagram, Georgia, "Times New Roman", serif';
 
 // The one text size on a card `w` CSS px wide: 3% of its width, never under 11px on screen.
 export const typeSize = (w: number) => Math.max(11, (3 * w) / 100);
 
-export type PaperAssets = {
-  tone: HTMLImageElement;
-  fine: HTMLImageElement;
-  flecks: HTMLImageElement;
-};
+export type PaperAssets = { scan: HTMLImageElement };
 
 export type Sheet = {
   canvas: HTMLCanvasElement;
@@ -36,15 +33,30 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
+const UPRIGHT_SRC = ["woff2", "woff"]
+  .map(
+    (type) =>
+      `url(https://cdn.floriankiem.com/fonts/wagram/v1/Wagram-Regular.${type}) format("${type}")`,
+  )
+  .join(", ");
+let upright: Promise<unknown> | null = null;
+
+function loadUpright() {
+  upright ??= new FontFace("Wagram Upright", UPRIGHT_SRC)
+    .load()
+    .then((face) => document.fonts.add(face))
+    .catch(() => undefined);
+  return upright;
+}
+
 export async function loadPaperAssets(): Promise<PaperAssets> {
-  const [tone, fine, flecks] = await Promise.all([
-    loadImage("/textures/gifts/paper-tone.webp"),
-    loadImage("/textures/gifts/paper-fine.webp"),
-    loadImage("/textures/gifts/paper-flecks.webp"),
+  const [scan] = await Promise.all([
+    loadImage("/textures/gifts/paper-scan.webp"),
     // Canvas text draws with whatever is loaded right now, so wait for the face first.
+    loadUpright(),
     document.fonts.load(`italic 400 16px ${SERIF}`),
   ]);
-  return { tone, fine, flecks };
+  return { scan };
 }
 
 export function luminance(hex: string): number {
@@ -52,17 +64,12 @@ export function luminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-// Soft-light moves a colour by roughly L·(1−L), so the strength tuned for a mid-tone
-// (against a scan of dyed uncoated stock) would leave pale stock flat. Compensate only
-// partly: good white paper shows far less texture than coloured board. Flecks fade on
-// pale stock, where they'd read as hairs.
-export function paperStrength(hex: string) {
-  const l = luminance(hex);
-  return {
-    pale: l > 0.6,
-    tone: Math.min(1, 0.36 * (0.2475 / Math.max(l * (1 - l), 0.03)) ** 0.25),
-    flecks: 0.45 * (1 - 0.75 * l),
-  };
+// Where the scan lands on a `w`×`h` face: scaled to cover it, centred.
+export function coverRect(imageW: number, imageH: number, w: number, h: number) {
+  const scale = Math.max(w / imageW, h / imageH);
+  const width = imageW * scale;
+  const height = imageH * scale;
+  return { x: (w - width) / 2, y: (h - height) / 2, width, height };
 }
 
 export function createSheet(w: number, h: number, scale: number, paper: string): Sheet {
@@ -76,32 +83,24 @@ export function createSheet(w: number, h: number, scale: number, paper: string):
   return { canvas, ctx, w, h };
 }
 
-// Tone in soft-light, flecks in multiply, over everything printed, so the ink sits in the
-// paper. `side` shifts the tile so front and back don't show the same fibres.
-export function finishSheet(sheet: Sheet, paper: string, side: number, assets: PaperAssets) {
-  const tile = TILE;
+// The scan in multiply over everything printed, so the ink sits in the paper. The back
+// (`side` 1) gets it mirrored, so the two faces don't show the same crease.
+export function finishSheet(sheet: Sheet, side: number, assets: PaperAssets) {
   const { ctx, w, h } = sheet;
-  // The texture fills must never pick up a text shadow left set by whatever was printed.
+  // The texture must never pick up a text shadow left set by whatever was printed.
   ctx.shadowColor = "transparent";
   ctx.shadowBlur = 0;
   ctx.shadowOffsetX = 0;
   ctx.shadowOffsetY = 0;
-  const { pale, tone, flecks } = paperStrength(paper);
-  const transform = new DOMMatrix()
-    .translate((side * 197) % tile, (side * 331) % tile)
-    .scale(tile / assets.tone.naturalWidth);
-
-  for (const [image, mode, alpha] of [
-    [pale ? assets.fine : assets.tone, "soft-light", tone],
-    [assets.flecks, "multiply", flecks],
-  ] as const) {
-    const pattern = ctx.createPattern(image, "repeat")!;
-    pattern.setTransform(transform);
-    ctx.globalCompositeOperation = mode;
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = pattern;
-    ctx.fillRect(0, 0, w, h);
+  const { scan } = assets;
+  const rect = coverRect(scan.naturalWidth, scan.naturalHeight, w, h);
+  ctx.save();
+  if (side % 2 === 1) {
+    ctx.translate(w, 0);
+    ctx.scale(-1, 1);
   }
-  ctx.globalCompositeOperation = "source-over";
-  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = "multiply";
+  ctx.globalAlpha = SCAN_STRENGTH;
+  ctx.drawImage(scan, rect.x, rect.y, rect.width, rect.height);
+  ctx.restore();
 }
