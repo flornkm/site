@@ -1,15 +1,14 @@
 import { ImageResponse } from "@vercel/og";
 import { createElement as h } from "react";
 import sharp from "sharp";
-import { TILE, luminance, paperStrength, typeSize } from "../../src/features/gifts/print/paper";
+import { SCAN_STRENGTH, luminance, typeSize } from "../../src/features/gifts/print/paper";
 
 // A gift's link preview, drawn from its front alone (paper, ink, title): the top of the
 // card close up, rising out of the bottom of the frame. Printed like the card itself, the
-// title with its halo first, then the baked paper texture over everything, soft-light
-// tone and multiplied flecks, the way print/paper.ts finishes a sheet in the browser.
+// title with its halo first, then the scanned paper multiplied over everything, the way
+// print/paper.ts finishes a sheet in the browser.
 
 export type PreviewCover = { paper: string; ink: string; title: string };
-export type TextureName = "tone" | "fine" | "flecks";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -18,10 +17,9 @@ const SCALE = 2;
 const CARD_WIDTH = 700;
 const CARD_TOP = 58;
 const BACKGROUND = "#fdfdfd";
-// Seen at a few hundred pixels wide in a chat: the title larger than on the card, and the
-// grain too, as in a close-up.
+// Seen at a few hundred pixels wide in a chat: the title larger than on the card, as in a
+// close-up.
 const TITLE_SCALE = 1.7;
-const GRAIN = 2.4;
 
 const px = (value: number) => Math.round(value * SCALE);
 
@@ -82,28 +80,15 @@ async function printTitle(cover: PreviewCover, width: number, height: number) {
   return Buffer.from(await image.arrayBuffer());
 }
 
-// One texture at the preview's grain, cut to the card, as raw RGBA.
-async function texture(
-  read: (name: TextureName) => Promise<Buffer>,
-  name: TextureName,
-  width: number,
-  height: number,
-) {
-  const tile = px(TILE * GRAIN);
-  return sharp(await read(name))
-    .resize(tile, tile)
+// The scan covering the whole card (A6, like print/layout.ts), cut to the part in frame, as
+// raw RGBA. Sharp's centred "cover" is the same fit as coverRect on the card.
+async function scanLayer(scan: Buffer, width: number, height: number) {
+  return sharp(scan)
+    .resize(width, Math.round(width * Math.SQRT2), { fit: "cover" })
     .extract({ left: 0, top: 0, width, height })
     .ensureAlpha()
     .raw()
     .toBuffer();
-}
-
-// W3C soft-light, on sRGB values in 0..1: what canvas "soft-light" does.
-function softLight(backdrop: number, source: number) {
-  if (source <= 0.5) return backdrop - (1 - 2 * source) * backdrop * (1 - backdrop);
-  const d =
-    backdrop <= 0.25 ? ((16 * backdrop - 12) * backdrop + 4) * backdrop : Math.sqrt(backdrop);
-  return backdrop + (2 * source - 1) * (d - backdrop);
 }
 
 // Blends a texture over the card in place, exactly as the browser's canvas does with
@@ -128,20 +113,17 @@ function blend(
 
 export async function renderGiftPreview(
   cover: PreviewCover,
-  readTexture: (name: TextureName) => Promise<Buffer>,
+  readScan: () => Promise<Buffer>,
 ): Promise<Buffer> {
   const width = px(CARD_WIDTH);
   const height = px(HEIGHT - CARD_TOP);
-  const strength = paperStrength(cover.paper);
 
-  const [title, tone, flecks] = await Promise.all([
+  const [title, scan] = await Promise.all([
     printTitle(cover, width, height),
-    texture(readTexture, strength.pale ? "fine" : "tone", width, height),
-    texture(readTexture, "flecks", width, height),
+    readScan().then((buffer) => scanLayer(buffer, width, height)),
   ]);
   const paper = await sharp(title).removeAlpha().raw().toBuffer();
-  blend(paper, tone, strength.tone, softLight);
-  blend(paper, flecks, strength.flecks, (backdrop, source) => backdrop * source);
+  blend(paper, scan, SCAN_STRENGTH, (backdrop, source) => backdrop * source);
 
   // A 1px hairline just inside the edge, as on the card in light mode.
   const ring = Buffer.from(

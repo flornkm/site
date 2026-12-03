@@ -23,7 +23,7 @@ export const Route = createFileRoute("/christmas-2026/$id")({
     const description = "A little something. Open it with the password you were given.";
     return {
       meta: [
-        { title },
+        { title: `${title} ‹ Christmas 26` },
         { name: "robots", content: "noindex, nofollow, noarchive, nosnippet, noimageindex" },
         { name: "referrer", content: "no-referrer" },
         { name: "theme-color", content: "#fdfdfd" },
