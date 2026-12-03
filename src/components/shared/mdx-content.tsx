@@ -180,7 +180,7 @@ function Player({ src, poster, caption }: { src: string; poster?: string; captio
 
   return (
     // Capped so it stops growing with the column on wide screens.
-    <figure className="not-prose max-lg:-mx-4 mx-auto my-8 max-w-[640px]">
+    <figure data-no-isolate className="not-prose max-lg:-mx-4 mx-auto my-8 max-w-[640px]">
       <div style={entry ? { aspectRatio: `${entry.width} / ${entry.height}` } : undefined}>
         <VideoPlayer
           src={src}

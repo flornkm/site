@@ -1,3 +1,4 @@
+import { IsolateHead } from "@/components/dev/isolate";
 import "@/styles/globals.css";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
@@ -107,8 +108,10 @@ export const Route = createRootRoute({
 
 function RootLayout() {
   return (
-    <html lang="en">
+    // Dev only: the #isolate script below sets an attribute on <html> before hydration.
+    <html lang="en" suppressHydrationWarning={import.meta.env.DEV}>
       <head>
+        {import.meta.env.DEV && <IsolateHead />}
         <HeadContent />
       </head>
       <body>
