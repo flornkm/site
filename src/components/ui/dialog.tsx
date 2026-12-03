@@ -41,12 +41,18 @@ const popupVariants = cva(
   cn(
     // Centred via auto margins on a fixed, shrink-wrapped box.
     "fixed inset-0 z-[101] m-auto outline-none",
-    "transition-all duration-300 ease-out",
-    "data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[starting-style]:blur-[2px]",
-    "data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:blur-[2px]",
   ),
   {
     variants: {
+      // "none" is for popups that run their own enter/exit animation (e.g. the figure zoom).
+      motion: {
+        fade: cn(
+          "transition-all duration-300 ease-out",
+          "data-[starting-style]:scale-95 data-[starting-style]:opacity-0 data-[starting-style]:blur-[2px]",
+          "data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:blur-[2px]",
+        ),
+        none: "",
+      },
       variant: {
         // A centred surface panel.
         default: cn(
@@ -57,15 +63,17 @@ const popupVariants = cva(
         headless: "flex h-fit max-h-[92vh] w-fit max-w-[92vw] flex-col items-center",
       },
     },
-    defaultVariants: { variant: "default" },
+    defaultVariants: { variant: "default", motion: "fade" },
   },
 );
 
 export type PopupProps = ComponentProps<typeof BaseDialog.Popup> &
   VariantProps<typeof popupVariants>;
 
-function Popup({ className, variant, ...props }: PopupProps) {
-  return <BaseDialog.Popup className={cn(popupVariants({ variant }), className)} {...props} />;
+function Popup({ className, variant, motion, ...props }: PopupProps) {
+  return (
+    <BaseDialog.Popup className={cn(popupVariants({ variant, motion }), className)} {...props} />
+  );
 }
 
 export const Dialog = {

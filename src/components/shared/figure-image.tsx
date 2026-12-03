@@ -1,9 +1,11 @@
 import { Dialog } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { type CSSProperties, useState } from "react";
+import { imageManifest } from "@/imageMap.gen";
+import type { CSSProperties } from "react";
 import { AnimatedCaption } from "./animated-caption";
 import { FootnoteRefs } from "./footnote-ref";
 import { Image } from "./image";
+import { useFigureZoom } from "./use-figure-zoom";
 
 interface FigureImageProps {
   src: string;
@@ -41,10 +43,11 @@ export function FigureImage({
   const imageStyle = imageWidth ? { maxWidth: imageWidth, marginInline: "auto" } : undefined;
   // SVGs render borderless with just padding; photos keep the framed look.
   const isDiagram = src.toLowerCase().endsWith(".svg");
-  const [open, setOpen] = useState(false);
+  const zoom = useFigureZoom();
+  const dims = imageManifest[src];
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
+    <Dialog.Root open={zoom.open} onOpenChange={zoom.onOpenChange}>
       <figure
         data-no-isolate
         className={cn("not-prose mx-auto my-8 first:mt-0 last:mb-0", isDiagram && "max-w-[640px]")}
@@ -56,6 +59,7 @@ export function FigureImage({
             its own padding. From lg up it's a normal block. The breakout is clamped to `width`
             so a capped figure stays capped instead of being blown up and centred off-screen. */}
         <Dialog.Trigger
+          ref={zoom.trigger}
           aria-label={alt ? `Open image: ${alt}` : "Open image"}
           style={{ "--figure-w": width ? `${width}px` : "100vw" } as CSSProperties}
           className={cn(
@@ -75,6 +79,7 @@ export function FigureImage({
               src={src}
               alt={alt}
               objectFit="contain"
+              data-zoom-source=""
               style={imageStyle}
               className={cn(
                 "h-auto w-full",
@@ -90,6 +95,7 @@ export function FigureImage({
                 src={darkSrc}
                 alt={alt}
                 objectFit="contain"
+                data-zoom-source=""
                 className={cn(
                   "hidden h-auto w-full dark:block",
                   !isDiagram &&
@@ -113,27 +119,44 @@ export function FigureImage({
       </figure>
 
       <Dialog.Portal>
-        <Dialog.Backdrop blur="soft" />
+        <Dialog.Backdrop ref={zoom.backdrop} blur="soft" className="duration-200" />
         {/* Clicking anywhere on the zoomed figure dismisses it (the zoom-out cursor
             promises this); base-ui only closes on backdrop/Escape on its own. */}
-        <Dialog.Popup variant="headless" className="cursor-zoom-out" onClick={() => setOpen(false)}>
+        <Dialog.Popup
+          variant="headless"
+          motion="none"
+          className="cursor-zoom-out"
+          onClick={zoom.requestClose}
+        >
           <Dialog.Title className="sr-only">{alt || "Image"}</Dialog.Title>
           {/* SVGs are vector, so the dialog scales them UP to a fixed zoom width. Rasters
               shrink-wrap to their natural size (capped) so the dialog is never wider than the
               image and never upscales a bitmap past its resolution. */}
+          {/* The card zooms out of the inline figure (see useFigureZoom); its surface is a
+              separate layer so it can fade in while the image scales. */}
           <div
+            ref={zoom.cardRef}
             className={cn(
-              "rounded-lg bg-surface p-6 smooth-shadow-ring-lg md:p-10 dark:bg-neutral-950",
+              "relative isolate origin-top-left p-6 md:p-10",
               isDiagram ? "w-[min(92vw,60rem)]" : "w-fit max-w-[min(92vw,76rem)]",
             )}
           >
+            <div
+              ref={zoom.decor}
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 rounded-lg bg-surface smooth-shadow-ring-lg dark:bg-neutral-950"
+            />
             {/* Plain <img>: the source is already decoded from the inline figure, so no
                 thumbhash blur-up is needed. */}
             <picture>
               {darkSrc && <source srcSet={darkSrc} media="(prefers-color-scheme: dark)" />}
               <img
+                ref={zoom.image}
                 src={src}
                 alt={alt}
+                // Intrinsic size up front, so the zoom can measure the image before it loads.
+                width={dims?.width}
+                height={dims?.height}
                 decoding="async"
                 // Cap the image height against the dialog's max-h (92vh) minus a fixed
                 // allowance for the card padding and the caption beneath it, so the
@@ -146,7 +169,11 @@ export function FigureImage({
               />
             </picture>
           </div>
-          {alt && <AnimatedCaption text={alt} />}
+          {alt && (
+            <div ref={zoom.caption}>
+              <AnimatedCaption text={alt} />
+            </div>
+          )}
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
