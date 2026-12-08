@@ -124,7 +124,7 @@ function IndexPage() {
           </a>
           , by <CopyEmailLink />, or{" "}
           <Link
-            href="/contact"
+            href="/?contact"
             {...CONTACT_TRIGGER_PROPS}
             onClick={(e) => {
               if (openContactDialog()) e.preventDefault();

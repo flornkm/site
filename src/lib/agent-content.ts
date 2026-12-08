@@ -79,7 +79,6 @@ Where to look instead:
 - [Home / selected work](${SITE_URL}/)
 - [About Florian Kiem](${SITE_URL}/about)
 - [Writing](${SITE_URL}/writing)
-- [Contact](${SITE_URL}/contact)
 - Full page list: [sitemap](${SITE_URL}/sitemap.xml)
 - Site overview and usage policy for agents: [llms.txt](${SITE_URL}/llms.txt)
 

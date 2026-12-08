@@ -33,13 +33,14 @@ const COLUMN_LINKS = SOCIAL_LINKS.filter((l) => l !== FEATURED_LINK);
 const isExternal = (href: string) => href.startsWith("http");
 
 const OPEN_EVENT = "contact-dialog:open";
+const OPEN_PARAM = "contact";
 
 /** Spread onto anything that calls openContactDialog, so pressing it while the dialog is
  * already open doesn't count as an outside click that closes and then reopens it. */
 export const CONTACT_TRIGGER_PROPS = { "data-contact-trigger": "" } as const;
 
 /** Opens the nav's contact dialog from anywhere. Returns false when no copy is on screen
- * (e.g. viewports under 350px hide it), so callers can fall back to the /contact page. */
+ * (e.g. viewports under 350px hide it), so callers can fall back to their href. */
 export function openContactDialog(): boolean {
   const event = new CustomEvent(OPEN_EVENT, { detail: { handled: false } });
   window.dispatchEvent(event);
@@ -80,6 +81,17 @@ export default function ContactDialog({
     };
     window.addEventListener(OPEN_EVENT, handleOpen);
     return () => window.removeEventListener(OPEN_EVENT, handleOpen);
+  }, []);
+
+  // The old /contact page redirects to /?contact (vercel.json): open on arrival, then drop
+  // the param so a reload or shared link doesn't keep popping it open.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has(OPEN_PARAM)) return;
+    if (!containerRef.current?.getClientRects().length) return;
+    setIsOpen(true);
+    url.searchParams.delete(OPEN_PARAM);
+    window.history.replaceState(window.history.state, "", url);
   }, []);
 
   useEffect(() => {

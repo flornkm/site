@@ -6,7 +6,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { CONTACTS } from "../src/const/contacts";
 import { PROJECTS } from "../src/features/work/projects";
 import { SITE_URL } from "../src/lib/site";
 
@@ -45,13 +44,12 @@ ${PROJECTS.map(projectLine).join("\n\n")}
 
 Plus some teams in stealth.
 
-Reach out on [X](https://x.com/messages/compose?recipient_id=1053753388289155073), by [email](mailto:hello@floriankiem.com), or [elsewhere](${SITE_URL}/contact).
+Reach out on [X](https://x.com/messages/compose?recipient_id=1053753388289155073), by [email](mailto:hello@floriankiem.com), or [elsewhere](${SITE_URL}/?contact).
 
 ## More
 
 - [About](${SITE_URL}/about)
 - [Writing](${SITE_URL}/writing)
-- [Contact](${SITE_URL}/contact)
 - [Colophon](${SITE_URL}/colophon)`,
 );
 
@@ -71,28 +69,6 @@ Born in the south of Germany, I grew up with the Internet. In my childhood, I tr
 After studying product design, my day-to-day work evolved into something different. Pure Figma designs aren't enough, so I see my value in developing foundational design systems hands-on.
 
 Outside of work, I like discovering the world and other cultures. Below are a few photos I took along the way.`,
-);
-
-// ---- Contact (mirrors src/routes/contact.tsx) -------------------------------
-
-const contactLines = CONTACTS.map(
-  (c) => `- ${c.name}${c.handle ? ` (${c.handle})` : ""}: ${c.href}`,
-).join("\n");
-
-page(
-  "/contact",
-  "Contact ‹ Florian Kiem",
-  `# Contact Florian Kiem
-
-The fastest way to reach me is email: hello@floriankiem.com. I read everything that lands there — questions about my work, advisory or embedded design-engineering collaborations, or just a hello.
-
-If you are writing about a project, a short note on what you are building and where design or engineering help is needed makes it easy for me to respond quickly. I usually reply within a few days.
-
-## Elsewhere
-
-${contactLines}
-
-I am Florian Kiem, a designer and engineer building software products — currently based in Dubai, working with teams worldwide. Postal details are on the [imprint](${SITE_URL}/imprint) page.`,
 );
 
 // ---- Colophon (mirrors src/routes/colophon.tsx highlights) ------------------

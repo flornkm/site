@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ColophonRouteImport } from './routes/colophon'
-import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ImprintRouteImport } from './routes/imprint'
 import { Route as KruemelRouteImport } from './routes/kruemel'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
@@ -33,11 +32,6 @@ const AboutRoute = AboutRouteImport.update({
 const ColophonRoute = ColophonRouteImport.update({
   id: '/colophon',
   path: '/colophon',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImprintRoute = ImprintRouteImport.update({
@@ -75,7 +69,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/colophon': typeof ColophonRoute
-  '/contact': typeof ContactRoute
   '/imprint': typeof ImprintRoute
   '/kruemel': typeof KruemelRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -87,7 +80,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/colophon': typeof ColophonRoute
-  '/contact': typeof ContactRoute
   '/imprint': typeof ImprintRoute
   '/kruemel': typeof KruemelRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -100,7 +92,6 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/colophon': typeof ColophonRoute
-  '/contact': typeof ContactRoute
   '/imprint': typeof ImprintRoute
   '/kruemel': typeof KruemelRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -114,7 +105,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/colophon'
-    | '/contact'
     | '/imprint'
     | '/kruemel'
     | '/privacy-policy'
@@ -126,7 +116,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/colophon'
-    | '/contact'
     | '/imprint'
     | '/kruemel'
     | '/privacy-policy'
@@ -138,7 +127,6 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/colophon'
-    | '/contact'
     | '/imprint'
     | '/kruemel'
     | '/privacy-policy'
@@ -151,7 +139,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ColophonRoute: typeof ColophonRoute
-  ContactRoute: typeof ContactRoute
   ImprintRoute: typeof ImprintRoute
   KruemelRoute: typeof KruemelRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
@@ -181,13 +168,6 @@ declare module '@tanstack/react-router' {
       path: '/colophon'
       fullPath: '/colophon'
       preLoaderRoute: typeof ColophonRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/imprint': {
@@ -239,7 +219,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ColophonRoute: ColophonRoute,
-  ContactRoute: ContactRoute,
   ImprintRoute: ImprintRoute,
   KruemelRoute: KruemelRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,

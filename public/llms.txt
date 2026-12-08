@@ -16,7 +16,6 @@ Florian blends design and engineering to ship fast, polished interfaces. He tran
 - Work: Selected projects with imagery and clips - [/](/), markdown at [/index.md](/index.md)
 - About: Background, values, tools, and accolades - [/about](/about), markdown at [/about.md](/about.md)
 - Writing: Notes, essays, and live experiments - [/writing](/writing), markdown at [/writing.md](/writing.md)
-- Contact: Email and social profiles - [/contact](/contact), markdown at [/contact.md](/contact.md)
 - Colophon: Tech stack, inspirations, and credits - [/colophon](/colophon), markdown at [/colophon.md](/colophon.md)
 - Sitemap: Every page on this site - [/sitemap](/sitemap), machine-readable at [/sitemap.xml](/sitemap.xml)
 - Legal: [/imprint](/imprint), [/privacy-policy](/privacy-policy)

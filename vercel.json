@@ -7,6 +7,8 @@
   },
   "crons": [{ "path": "/api/runs/sync", "schedule": "0 4 * * *" }],
   "redirects": [
+    { "source": "/contact", "destination": "/?contact", "permanent": true },
+    { "source": "/contact.md", "destination": "/index.md", "permanent": true },
     {
       "source": "/writing/how-to-make-charts-not-look-ugly",
       "destination": "/writing/building-on-brand-charts-with-agents",
