@@ -61,7 +61,7 @@ function AboutPage() {
         <div className="col-start-1 col-span-9 mb-10 flex flex-col md:col-start-3 md:col-span-2 md:mb-0">
           <h1 className="text-sm fw-medium leading-snug text-primary">Background</h1>
           <p className="text-sm fw-medium leading-snug text-tertiary">
-            From product design to code
+            Design Partner
           </p>
           <div className="order-first mb-8 max-w-40 bg-[#FDFDFC] md:order-none md:mt-12 md:mb-0">
             <Image
