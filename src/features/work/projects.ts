@@ -47,6 +47,13 @@ export const PROJECTS: Project[] = [
     url: "https://flowengineering.com",
   },
   {
+    name: "Prodex",
+    description:
+      "Design and engineering for Prodex’s website, which introduces Dexter, an AI industrial engineer for factories.",
+    date: "2026",
+    url: "https://prodexlabs.com",
+  },
+  {
     name: "Delphi",
     description: "Design work for Delphi, a platform for interactive digital minds.",
     date: "2026",
