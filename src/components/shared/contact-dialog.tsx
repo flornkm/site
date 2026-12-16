@@ -116,9 +116,11 @@ export default function ContactDialog({
     return () => window.removeEventListener("mousedown", handleClick);
   }, [isOpen, close]);
 
-  // In the mobile bottom bar the pill is fully rounded so it nests into the bar's pill shape
-  // and matches the morphing nav pill; standalone (desktop) it keeps its tighter 4px corners.
-  const closedRadius = inBottomBar ? { borderRadius: 9999 } : { borderRadius: 4 };
+  // In the mobile bottom bar the pill is fully rounded (half its 32px height) so it nests into
+  // the bar's pill shape; standalone (desktop) it keeps its tighter 4px corners. The radius is
+  // animated with the layout spring, not set as a style: a style swap snaps in one frame while
+  // the size morphs, and a real pill radius (not 9999) keeps the tween even all the way.
+  const radius = isOpen ? 8 : inBottomBar ? 16 : 4;
   const closedFill = inBottomBar
     ? "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active"
     : "bg-secondary text-primary hover:bg-secondary-hover active:bg-secondary-active";
@@ -142,7 +144,8 @@ export default function ContactDialog({
                   closedFill,
                 ),
           )}
-          style={isOpen ? { borderRadius: 8 } : closedRadius}
+          initial={false}
+          animate={{ borderRadius: radius }}
         >
           <AnimatePresence mode="popLayout" initial={false}>
             {isOpen ? (
