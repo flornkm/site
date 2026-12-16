@@ -1,4 +1,4 @@
-import Tooltip from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@flornkm/ui/components/tooltip";
 import { cn } from "@/lib/utils";
 import { IconCheckmark1Small } from "central-icons/IconCheckmark1Small";
 import { IconCrossSmall } from "central-icons/IconCrossSmall";
@@ -114,41 +114,48 @@ export function CopyAsMarkdown() {
   return (
     // The label lives in the tooltip rather than beside the icon, on the app's default delay.
     // No `title` alongside it: the browser's own tooltip would arrive late and say it twice.
-    <Tooltip content={LABEL[state]} inline className="not-prose align-[-0.3em]">
-      <button
-        type="button"
-        onClick={copy}
-        onPointerEnter={prefetch}
-        onPointerDown={prefetch}
-        onFocus={prefetch}
-        aria-label={LABEL[state]}
-        className={cn(
-          "grid size-6 shrink-0 cursor-pointer place-items-center",
-          "rounded-md text-quaternary transition-colors hover:bg-surface-tertiary hover:text-tertiary",
-          "active:bg-interactive-active active:duration-0",
-          "outline-none focus-visible:ring-2 focus-visible:ring-default",
-          "touch-manipulation select-none",
-        )}
-      >
-        {/* All three stacked in one cell so they cross-fade through each other rather than
-          swapping: the outgoing icon shrinks away under the incoming one, which is what makes
-          a state change read as the same control changing its mind rather than two buttons. */}
-        {(Object.keys(ICONS) as State[]).map((key) => {
-          const Icon = ICONS[key];
-          const active = key === state;
-          return (
-            <Icon
-              key={key}
-              aria-hidden
+    <span className={"not-prose relative inline-flex align-[-0.3em]"}>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <button
+              type="button"
+              onClick={copy}
+              onPointerEnter={prefetch}
+              onPointerDown={prefetch}
+              onFocus={prefetch}
+              aria-label={LABEL[state]}
               className={cn(
-                "col-start-1 row-start-1 size-4 transition-all duration-200 ease-out",
-                "motion-reduce:transition-none",
-                active ? "scale-100 opacity-100" : "scale-50 opacity-0",
+                "grid size-6 shrink-0 cursor-pointer place-items-center",
+                "rounded-md text-quaternary transition-colors hover:bg-surface-tertiary hover:text-tertiary",
+                "active:bg-accent-active active:duration-0",
+                "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                "touch-manipulation select-none",
               )}
             />
-          );
-        })}
-      </button>
-    </Tooltip>
+          }
+        >
+          {/* All three stacked in one cell so they cross-fade through each other rather than
+          swapping: the outgoing icon shrinks away under the incoming one, which is what makes
+          a state change read as the same control changing its mind rather than two buttons. */}
+          {(Object.keys(ICONS) as State[]).map((key) => {
+            const Icon = ICONS[key];
+            const active = key === state;
+            return (
+              <Icon
+                key={key}
+                aria-hidden
+                className={cn(
+                  "col-start-1 row-start-1 size-4 transition-all duration-200 ease-out",
+                  "motion-reduce:transition-none",
+                  active ? "scale-100 opacity-100" : "scale-50 opacity-0",
+                )}
+              />
+            );
+          })}
+        </TooltipTrigger>
+        <TooltipContent render={<span />}>{LABEL[state]}</TooltipContent>
+      </Tooltip>
+    </span>
   );
 }

@@ -1,4 +1,4 @@
-import Tooltip from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@flornkm/ui/components/tooltip";
 import { cn } from "@/lib/utils";
 import { useRouterState } from "@tanstack/react-router";
 import { IconArrowUpRight } from "central-icons/IconArrowUpRight";
@@ -52,23 +52,30 @@ export function IsolateButton({ id, className }: { id: string; className?: strin
   // The bare path: the query could reopen a dialog behind the isolated view.
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   return (
-    <Tooltip content="Open alone" className={cn("not-prose z-20", className)}>
-      <a
-        href={`${pathname}#isolate=${encodeURIComponent(id)}`}
-        target="_blank"
-        rel="noopener"
-        aria-label="Open alone in a new tab"
-        className={cn(
-          "grid size-6 shrink-0 cursor-pointer place-items-center",
-          "rounded-lg text-quaternary transition-colors hover:bg-black/5 hover:text-tertiary dark:hover:bg-white/6",
-          "active:bg-black/8 active:duration-0 dark:active:bg-white/9",
-          "outline-none focus-visible:ring-2 focus-visible:ring-default",
-          "touch-manipulation select-none",
-        )}
-      >
-        <IconArrowUpRight aria-hidden className="size-4" />
-      </a>
-    </Tooltip>
+    <div className={cn("not-prose relative z-20", className)}>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <a
+              href={`${pathname}#isolate=${encodeURIComponent(id)}`}
+              target="_blank"
+              rel="noopener"
+              aria-label="Open alone in a new tab"
+              className={cn(
+                "grid size-6 shrink-0 cursor-pointer place-items-center",
+                "rounded-lg text-quaternary transition-colors hover:bg-black/5 hover:text-tertiary dark:hover:bg-white/6",
+                "active:bg-black/8 active:duration-0 dark:active:bg-white/9",
+                "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                "touch-manipulation select-none",
+              )}
+            />
+          }
+        >
+          <IconArrowUpRight aria-hidden className="size-4" />
+        </TooltipTrigger>
+        <TooltipContent>{"Open alone"}</TooltipContent>
+      </Tooltip>
+    </div>
   );
 }
 

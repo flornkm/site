@@ -1,4 +1,10 @@
-import { Dialog } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogOverlay,
+  DialogTitle,
+  DialogTrigger,
+} from "@flornkm/ui/components/dialog";
 import { imageManifest } from "@/imageMap.gen";
 import { cn } from "@/lib/utils";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
@@ -88,7 +94,7 @@ function DiffSurface({ before, after, beforeLabel, afterLabel, aspectRatio }: Di
         // iOS Safari ignores draggable/user-select on images; the callout has to be killed
         // explicitly or a drag long-presses into the native "open image" preview.
         "[-webkit-touch-callout:none]",
-        "focus-visible:ring-2 focus-visible:ring-default",
+        "focus-visible:ring-2 focus-visible:ring-ring/50",
       )}
       style={{ aspectRatio }}
     >
@@ -114,7 +120,7 @@ function DiffSurface({ before, after, beforeLabel, afterLabel, aspectRatio }: Di
       </motion.div>
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 w-px bg-inverted/40"
+        className="pointer-events-none absolute inset-y-0 w-px bg-contrast/40"
         style={{ left: dividerLeft }}
       />
       <motion.span className={cn(label, "left-3")} style={{ opacity: beforeLabelOpacity }}>
@@ -157,22 +163,22 @@ export function Comparison({
     : "min(92vw, 72rem)";
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={setOpen}>
       {/* Cap the panel to the same "proud" width the wider FigureImages use (720px), so on
           large screens the comparison sits a bit wider than the text column without ballooning
           to the full article width. It's centred by the article's lg:mx-auto on figures. */}
       <figure className="not-prose my-8 first:mt-0 last:mb-0 lg:max-w-[720px]">
         {/* Same overhang as FigureImage: 16px proud of the text below lg, a normal block above. */}
-        <Dialog.Trigger
+        <DialogTrigger
           aria-label={alt ? `Compare: ${alt}` : "Compare images"}
           className={cn(
             "block w-full cursor-zoom-in appearance-none text-left outline-none",
-            "focus-visible:ring-2 focus-visible:ring-default",
+            "focus-visible:ring-2 focus-visible:ring-ring/50",
             "max-md:ml-[50%] max-md:w-[calc(100vw-16px)] max-md:-translate-x-1/2",
             "md:max-lg:-mx-4 md:max-lg:w-[calc(100%+2rem)]",
           )}
         >
-          <div className="bg-tertiary p-4 transition-opacity duration-200 hover:opacity-90 md:p-12">
+          <div className="bg-muted p-4 transition-opacity duration-200 hover:opacity-90 md:p-12">
             {/* The cutouts carry wide transparent margins, so the frames overlap via negative
                 inner margins to pull the products visually together. */}
             <div className="flex items-center">
@@ -192,7 +198,7 @@ export function Comparison({
               />
             </div>
           </div>
-        </Dialog.Trigger>
+        </DialogTrigger>
         {/* Mirrors the body text column: inset via the same margins on mobile (see the prose
             rules in routes/writing/$id.tsx), centred 460px from md up. */}
         {alt && (
@@ -203,25 +209,23 @@ export function Comparison({
         )}
       </figure>
 
-      <Dialog.Portal>
-        <Dialog.Backdrop blur="soft" />
-        <Dialog.Popup variant="headless">
-          <Dialog.Title className="sr-only">{alt || "Image comparison"}</Dialog.Title>
-          <div
-            className="w-full rounded-lg bg-surface p-6 smooth-shadow-ring-lg md:p-10 dark:bg-neutral-950"
-            style={{ width: zoomWidth }}
-          >
-            <DiffSurface
-              before={before}
-              after={after}
-              beforeLabel={beforeLabel}
-              afterLabel={afterLabel}
-              aspectRatio={aspectRatio}
-            />
-          </div>
-          {alt && <AnimatedCaption text={alt} />}
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+      <DialogOverlay blur="soft" />
+      <DialogContent variant="bare" overlay={false} className="not-prose">
+        <DialogTitle className="sr-only">{alt || "Image comparison"}</DialogTitle>
+        <div
+          className="w-full rounded-lg bg-surface p-6 smooth-shadow-ring-lg md:p-10 dark:bg-neutral-950"
+          style={{ width: zoomWidth }}
+        >
+          <DiffSurface
+            before={before}
+            after={after}
+            beforeLabel={beforeLabel}
+            afterLabel={afterLabel}
+            aspectRatio={aspectRatio}
+          />
+        </div>
+        {alt && <AnimatedCaption text={alt} />}
+      </DialogContent>
+    </Dialog>
   );
 }

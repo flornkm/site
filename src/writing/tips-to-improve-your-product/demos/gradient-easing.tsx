@@ -251,7 +251,7 @@ export function GradientEasing() {
               "outline -outline-offset-1 outline-black/15",
               "transition-[outline-color] duration-150 ease-out",
               "hover:outline-black/30",
-              "focus-visible:ring-2 focus-visible:ring-default",
+              "focus-visible:ring-2 focus-visible:ring-ring/50",
             )}
           >
             <motion.span

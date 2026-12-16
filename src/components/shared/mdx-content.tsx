@@ -5,7 +5,7 @@ import { ComponentProps, ComponentType, ReactNode, useMemo, useState } from "rea
 import { thumbhashToDataURL } from "@/lib/thumbhash";
 import { videoManifest } from "@/videoMap.gen";
 import { CodeBlock } from "@/components/shared/code-block";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@flornkm/ui/components/button";
 import { Link } from "@/components/ui/link";
 import { VideoPlayer } from "@/components/ui/video-player";
 import { RunsFeed } from "@/features/writing/components/runs-feed";
@@ -129,7 +129,7 @@ export function Video({
 
   return (
     <div className="not-prose my-8">
-      <div className="rounded-sm bg-secondary p-4 md:p-12">
+      <div className="rounded-sm bg-figure p-4 md:p-12">
         <div
           className="relative overflow-hidden w-full rounded-sm outline -outline-offset-1 outline-black/5 dark:outline-white/15"
           style={entry ? { aspectRatio: `${entry.width} / ${entry.height}` } : undefined}
@@ -213,8 +213,7 @@ function ButtonLink({ href, children }: { href: string; children: ReactNode }) {
         rel="noopener"
         className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full")}
       >
-        {/* Button's own label padding, so the link is the same size as a <Button size="lg">. */}
-        <span className="px-1">{children}</span>
+        {children}
       </Link>
     </p>
   );
@@ -266,7 +265,7 @@ function Anchor({ href, ...props }: ComponentProps<"a">) {
 export function MobileImages({ images }: { images: { src: string; alt: string }[] }) {
   return (
     <div className="not-prose my-8 max-lg:-mx-4">
-      <div className="flex gap-3 bg-secondary p-2 py-4 md:py-12 md:p-10">
+      <div className="flex gap-3 bg-figure p-2 py-4 md:py-12 md:p-10">
         {images.map((img) => (
           <div key={img.src} className="flex-1 min-w-0 px-2 @container">
             <Image
@@ -305,7 +304,7 @@ export function Footnotes({ items }: { items: Footnote[] }) {
     <footer data-footnotes className="not-prose mt-16">
       {/* The rule spans a figure's grey stage, so it matches the media rather than the text:
           the 720px figure cap the articles use, full width below that. */}
-      <div className="mx-auto w-full max-w-[720px] border-t border-primary" />
+      <div className="mx-auto w-full max-w-[720px] border-t border-border" />
       <div
         className={cn(
           "mt-5 space-y-1.5 md:mx-auto md:max-w-[460px]",

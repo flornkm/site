@@ -1,7 +1,7 @@
-import { Body2 } from "@/components/design-system/body";
-import { H3 } from "@/components/design-system/heading";
+import { Small } from "@flornkm/ui/typography/text";
+import { H5 } from "@flornkm/ui/typography/heading";
 import { Link } from "@/components/ui/link";
-import Skeleton from "@/components/ui/skeleton";
+import { Skeleton } from "@flornkm/ui/components/skeleton";
 import { PostIcon } from "@/features/writing/components/post-icon";
 import { fetchNewestRunDate } from "@/features/writing/lib/newest-run-date";
 import { getContent } from "@/lib/mdx";
@@ -115,7 +115,7 @@ function PostDate({
   newestRunDate: Promise<string | null>;
 }) {
   if (item.type !== "live") {
-    return <Body2 className="text-tertiary">{formatDate(item.date)}</Body2>;
+    return <Small className="text-tertiary">{formatDate(item.date)}</Small>;
   }
 
   // Live "runs" date comes from Firebase via a deferred promise; show a skeleton
@@ -123,7 +123,7 @@ function PostDate({
   return (
     <Suspense fallback={<PostDateSkeleton />}>
       <Await promise={newestRunDate}>
-        {(runDate) => <Body2 className="text-tertiary">{formatDate(runDate ?? item.date)}</Body2>}
+        {(runDate) => <Small className="text-tertiary">{formatDate(runDate ?? item.date)}</Small>}
       </Await>
     </Suspense>
   );
@@ -145,8 +145,10 @@ function WritingPage() {
       {sections.map((section) => (
         <section key={section.label} className="md:grid md:grid-cols-9 md:gap-x-6">
           <div className="flex flex-col gap-3 md:col-start-1 md:col-span-7">
-            <H3 className="text-tertiary">{section.label}</H3>
-            <div className="border-t border-primary" />
+            <H5 as="h3" className="text-tertiary">
+              {section.label}
+            </H5>
+            <div className="border-t border-border" />
           </div>
           <div className="mt-4 flex flex-col md:col-start-3 md:col-span-5">
             {section.items.map((item) => (
@@ -159,7 +161,7 @@ function WritingPage() {
                   <PostIcon slug={item.slug} className="size-6" />
                 </div>
                 <div className="flex min-w-0 flex-col gap-0.5">
-                  <H3>{item.title}</H3>
+                  <H5 as="h3">{item.title}</H5>
                   <PostDate item={item} newestRunDate={newestRunDate} />
                 </div>
               </Link>

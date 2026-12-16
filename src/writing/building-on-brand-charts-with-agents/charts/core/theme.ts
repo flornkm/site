@@ -18,6 +18,6 @@ export const CHART_THEME = {
   "--chart-grid": "light-dark(oklch(0.945 0.005 260), oklch(0.22 0.008 260))",
   "--chart-ink": "light-dark(oklch(0.56 0.012 260), oklch(0.68 0.012 260))",
   // What the chart sits on, for halos and rings. A card sets --chart-backdrop to its own fill.
-  "--chart-surface": "var(--chart-backdrop, var(--bg-primary, light-dark(#fdfdfd, #000)))",
+  "--chart-surface": "var(--chart-backdrop, var(--background, light-dark(#fdfdfd, #000)))",
   "--chart-wash": "light-dark(oklch(0.96 0.006 260), oklch(0.2 0.008 260))",
 } as CSSProperties;

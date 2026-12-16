@@ -1,4 +1,4 @@
-import { H1 } from "@/components/design-system/heading";
+import { H5 } from "@flornkm/ui/typography/heading";
 import { DemoIsolation } from "@/components/dev/isolate";
 import { useMdxContent } from "@/components/shared/mdx-content";
 import { Link } from "@/components/ui/link";
@@ -204,7 +204,7 @@ function WritingDetailPage() {
             <Link
               href="/writing"
               aria-label="Go back"
-              className="inline-flex size-6.5 items-center justify-center rounded-sm bg-interactive-secondary text-primary transition-colors hover:bg-interactive-secondary-hover active:bg-interactive-secondary-active active:duration-0"
+              className="inline-flex size-6.5 items-center justify-center rounded-sm bg-secondary text-primary transition-colors hover:bg-secondary-hover active:bg-secondary-active active:duration-0"
             >
               <IconArrowUndoUp mode="raw" className="size-4" />
             </Link>
@@ -215,13 +215,13 @@ function WritingDetailPage() {
             <Link
               href="/writing"
               aria-label="Go back"
-              className="inline-flex size-7.5 shrink-0 items-center justify-center rounded-sm bg-interactive-secondary text-primary transition-colors hover:bg-interactive-secondary-hover active:bg-interactive-secondary-active active:duration-0"
+              className="inline-flex size-7.5 shrink-0 items-center justify-center rounded-sm bg-secondary text-primary transition-colors hover:bg-secondary-hover active:bg-secondary-active active:duration-0"
             >
               <IconArrowUndoUp mode="raw" className="size-4" />
             </Link>
           </div>
           <header className="mb-8 md:-mt-7 md:mb-10">
-            <H1>{item.title}</H1>
+            <H5 as="h1">{item.title}</H5>
             <HeaderDate type={item.type} date={item.date} newestRunDate={item.newestRunDate} />
           </header>
           <div className="pb-16 md:pb-24">

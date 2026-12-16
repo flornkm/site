@@ -1,5 +1,5 @@
 import { cva } from "class-variance-authority";
-import { H4 } from "../design-system/heading";
+import { H5 } from "@flornkm/ui/typography/heading";
 import { Link } from "../ui/link";
 import { FlorianLines } from "./florian-lines";
 import { Tab, TABS } from "./navigation";
@@ -26,11 +26,13 @@ const LEGAL_LINKS: Tab[] = [
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 mt-24 bg-primary pt-12">
+    <footer className="relative z-10 mt-24 bg-background pt-12">
       <div className="mx-auto w-full max-w-[2560px] px-6">
         <div className="grid gap-y-12 md:grid-cols-9 md:gap-x-6">
           <div className="flex flex-col items-start gap-2">
-            <H4 className="mb-1">Pages</H4>
+            <H5 as="h4" className="mb-1">
+              Pages
+            </H5>
             {PAGE_LINKS.map((tab) => (
               <Link
                 key={tab.name}
@@ -43,7 +45,9 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col items-start gap-2 md:col-start-3 md:col-span-2">
-            <H4 className="mb-1">Legal</H4>
+            <H5 as="h4" className="mb-1">
+              Legal
+            </H5>
             {LEGAL_LINKS.map((tab) => (
               <Link
                 key={tab.name}

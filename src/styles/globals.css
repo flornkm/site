@@ -1,14 +1,11 @@
-/* Tailwind, tw-animate-css, shadow-plugin, the shared tokens and the brand fonts all come
-   from @flornkm/ui. The site's own tokens below are imported after it, so where a name
-   overlaps (text ramp, surfaces, accents) the site's value wins; today they are identical. */
+/* Tailwind, tw-animate-css, shadow-plugin, the colour tokens and the brand fonts all come
+   from @flornkm/ui. Dark mode is the package's `.dark` class on <html>, set before first paint
+   by <ThemeScript /> from the visitor's system setting (no toggle on this site). colors.css only
+   adds the few surfaces the package has no step for. */
 @import "@flornkm/ui/styles.css";
 @import "@flornkm/ui/fonts.css";
 @import "./colors.css";
 @import "./text.css";
-
-/* The package switches `dark:` on a `.dark` class. This site follows the visitor's system
-   setting with no toggle, so keep `dark:` on the media query, as Tailwind's default. */
-@custom-variant dark (@media (prefers-color-scheme: dark));
 
 /* The package's base gives every element its --border colour. This site's borders always
    name their colour; the ones that don't (and SVG/prose defaults) stay currentColor. */
@@ -55,7 +52,6 @@
   --animate-fade-in: fade-in 0.5s ease-out;
   --animate-work-reveal: work-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   --animate-mail-sweep: mail-sweep 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-skeleton-shimmer: skeleton-shimmer 1.6s ease-in-out infinite;
   --animate-address-progress: address-progress 2.4s linear forwards;
 
   @keyframes fade-in {
@@ -95,14 +91,6 @@
   }
 
   /* Highlight sweep for skeleton placeholders; the element it runs on is a full-size overlay. */
-  @keyframes skeleton-shimmer {
-    from {
-      transform: translateX(-100%);
-    }
-    to {
-      transform: translateX(100%);
-    }
-  }
 
   /* Safari's address-bar progress: a quick jump, a long creep, then the finish. */
   @keyframes address-progress {
@@ -145,7 +133,7 @@ html {
    track. scrollbar-width doesn't inherit, hence the * selector. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-secondary) transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 /* High-contrast / forced-colors users get the browser's own scrollbar colors back. */
@@ -158,7 +146,7 @@ html {
 body {
   width: 100dvw;
   overflow-x: hidden;
-  background-color: var(--bg-primary);
+  background-color: var(--background);
   color: var(--text-primary);
   font-size: var(--text-sm);
   font-weight: 460;

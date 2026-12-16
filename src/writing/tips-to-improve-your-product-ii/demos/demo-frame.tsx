@@ -51,7 +51,7 @@ export function ModeSwitch<T extends string>({
             aria-pressed={active}
             className={cn(
               "relative w-[5.5rem] cursor-pointer whitespace-nowrap rounded-full py-1.5 text-[12px] font-medium transition-colors",
-              "outline-none focus-visible:ring-2 focus-visible:ring-default",
+              "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
               active ? "text-primary" : "text-tertiary hover:text-secondary",
             )}
           >
@@ -82,6 +82,6 @@ export const KEYCAP = cn(
   "group-data-[pressed=true]/key:translate-y-[2px] group-data-[pressed=true]/key:duration-50 group-data-[pressed=true]/key:[--depth:0.5px]",
 );
 export const KEY_BUTTON =
-  "group/key cursor-pointer rounded-[8px] pb-[3px] outline-none focus-visible:ring-2 focus-visible:ring-default";
+  "group/key cursor-pointer rounded-[8px] pb-[3px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50";
 export const GHOST_BUTTON =
-  "h-7 shrink-0 cursor-pointer rounded-[8px] px-2.5 text-[13px] font-medium text-secondary outline-none transition-colors hover:bg-surface-tertiary hover:text-primary focus-visible:ring-2 focus-visible:ring-default";
+  "h-7 shrink-0 cursor-pointer rounded-[8px] px-2.5 text-[13px] font-medium text-secondary outline-none transition-colors hover:bg-surface-tertiary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50";

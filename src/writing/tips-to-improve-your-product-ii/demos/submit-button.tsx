@@ -105,7 +105,7 @@ export function SubmitButton() {
             className={cn(
               "flex h-9 shrink-0 items-center gap-1 rounded-[10px] px-3.5 text-[13px] font-medium",
               "transition-[background-color,color,scale,filter] duration-200 ease-out active:duration-100",
-              "outline-none focus-visible:ring-2 focus-visible:ring-default",
+              "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
               "cursor-pointer active:scale-[0.96]",
               "aria-disabled:cursor-not-allowed aria-disabled:bg-surface-tertiary aria-disabled:text-quaternary aria-disabled:active:brightness-[0.96]",
               // Depth as in the active-state tip: a darker rim of the fill's own hue and a soft
@@ -161,7 +161,7 @@ export function SubmitButton() {
               aria-pressed={active}
               className={cn(
                 "relative w-[5.5rem] cursor-pointer whitespace-nowrap rounded-full py-1.5 text-[12px] font-medium transition-colors",
-                "outline-none focus-visible:ring-2 focus-visible:ring-default",
+                "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                 active ? "text-primary" : "text-tertiary hover:text-secondary",
               )}
             >

@@ -133,7 +133,7 @@ export function NumberInputScroll() {
               aria-pressed={active}
               className={cn(
                 "relative w-[5.5rem] cursor-pointer whitespace-nowrap rounded-full py-1.5 text-[12px] font-medium transition-colors",
-                "outline-none focus-visible:ring-2 focus-visible:ring-default",
+                "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                 active ? "text-primary" : "text-tertiary hover:text-secondary",
               )}
             >

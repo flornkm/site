@@ -284,10 +284,10 @@ function CheckRow({
           "grid size-[1.125rem] shrink-0 place-items-center rounded-[0.4rem] transition-colors",
           // smooth-shadow-ring-xs already bakes its hairline into the shadow, so the unchecked box gets
           // no separate border on top of it.
-          checked ? "bg-accent-primary" : "bg-surface smooth-shadow-ring-xs",
+          checked ? "bg-primary" : "bg-surface smooth-shadow-ring-xs",
         )}
       >
-        {checked && <IconCheckmark1Small className="size-3.5 text-accent-foreground" />}
+        {checked && <IconCheckmark1Small className="size-3.5 text-primary-foreground" />}
       </span>
       <span className="truncate text-[14px] font-medium text-primary">{option.label}</span>
     </button>

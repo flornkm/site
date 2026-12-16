@@ -1,4 +1,4 @@
-import { RangeSlider } from "@/components/ui/range-slider";
+import { RangeSlider } from "./range-slider";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";

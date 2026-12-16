@@ -1,4 +1,4 @@
-import Skeleton from "@/components/ui/skeleton";
+import { Skeleton } from "@flornkm/ui/components/skeleton";
 import React, { Suspense, useEffect, useState } from "react";
 
 interface CanvasProps {
@@ -175,7 +175,7 @@ export function ModelViewer({
 
   return (
     <div
-      className={`relative cursor-grab active:cursor-grabbing border-secondary rounded-lg overflow-hidden ${className}`}
+      className={`relative cursor-grab active:cursor-grabbing border-border-strong rounded-lg overflow-hidden ${className}`}
       style={{ width, height }}
     >
       <Skeleton className="absolute inset-0 -z-10 rounded-none" />

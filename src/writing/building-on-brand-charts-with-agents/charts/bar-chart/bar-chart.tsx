@@ -71,7 +71,7 @@ export function BarChart({
         aria-label={label}
         aria-valuetext={`${title}: ${series.map((s) => `${s.label} ${format(bucket.values[s.key] ?? 0)}`).join(", ")}.`}
         style={{ height }}
-        className="relative touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-default"
+        className="relative touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         {g && lastBar && (
           <>
@@ -149,7 +149,7 @@ export function BarChart({
                   value={format(bucket.values[s.key] ?? 0)}
                 />
               ))}
-              <div className="mt-1.5 border-t border-primary pt-1.5">
+              <div className="mt-1.5 border-t border-border pt-1.5">
                 <TooltipRow label="Total" value={format(total)} />
               </div>
             </ChartTooltip>

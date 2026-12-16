@@ -1,4 +1,4 @@
-import Skeleton from "@/components/ui/skeleton";
+import { Skeleton } from "@flornkm/ui/components/skeleton";
 import { cn } from "@/lib/utils";
 import { IconPlusSmall } from "central-icons/IconPlusSmall";
 import { useState } from "react";
@@ -89,7 +89,7 @@ function ListItem({ item, onToggle }: { item: Item; onToggle: () => void }) {
       role="checkbox"
       aria-checked={item.done}
       onClick={onToggle}
-      className="flex h-8 w-full cursor-pointer items-center gap-2.5 text-left text-[13px] leading-none outline-none focus-visible:ring-2 focus-visible:ring-default"
+      className="flex h-8 w-full cursor-pointer items-center gap-2.5 text-left text-[13px] leading-none outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
     >
       {/* Checking eases in; unchecking snaps. Undoing is a correction and should not be made to
           wait for a fade, so every transition on the box and the mark is gated on `done`. */}

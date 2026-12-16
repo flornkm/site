@@ -1,4 +1,4 @@
-import Skeleton from "@/components/ui/skeleton";
+import { Skeleton } from "@flornkm/ui/components/skeleton";
 import { cn } from "@/lib/utils";
 
 /* A day view, the way calendars draw one: hour rows with hairlines, and each event a tinted
@@ -44,7 +44,7 @@ export function CalendarPage({
           <div
             key={index}
             style={{ top: index * HOUR_PX }}
-            className="absolute inset-x-0 flex items-start border-t border-primary"
+            className="absolute inset-x-0 flex items-start border-t border-border"
           >
             <span className="-mt-[5px] w-6 bg-surface pr-1 text-[10px] leading-none text-tertiary tabular-nums">
               {FIRST_HOUR + index}

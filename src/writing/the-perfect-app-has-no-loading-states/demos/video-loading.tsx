@@ -1,4 +1,4 @@
-import Button from "@/components/ui/button";
+import { Button } from "@flornkm/ui/components/button";
 import { cn } from "@/lib/utils";
 import { IconArrowRotateClockwise } from "central-icons/IconArrowRotateClockwise";
 import { IconPause } from "central-icons-filled/IconPause";
@@ -67,21 +67,15 @@ export function VideoLoading() {
       </div>
 
       <div className="mt-8 flex justify-center">
-        <Button
-          variant="tertiary"
-          size="sm"
-          className="smooth-shadow-ring-xs"
-          onClick={reload}
-          prefix={
-            <motion.span
-              className="inline-flex"
-              animate={{ rotate: reduceMotion ? 0 : run * 360 }}
-              transition={{ duration: 0.55, ease: [0.3, 0, 0.2, 1] }}
-            >
-              <IconArrowRotateClockwise />
-            </motion.span>
-          }
-        >
+        <Button variant="tertiary" size="sm" className="smooth-shadow-ring-xs" onClick={reload}>
+          <motion.span
+            aria-hidden
+            className="inline-flex"
+            animate={{ rotate: reduceMotion ? 0 : run * 360 }}
+            transition={{ duration: 0.55, ease: [0.3, 0, 0.2, 1] }}
+          >
+            <IconArrowRotateClockwise />
+          </motion.span>
           Reload
         </Button>
       </div>

@@ -1,3 +1,5 @@
+/* The demo drives this input's value on every animation frame, which is why it is a plain range
+   input rather than the package's (React-controlled) Slider. */
 import { cn } from "@/lib/utils";
 import { InputHTMLAttributes, PointerEvent, forwardRef, useEffect, useState } from "react";
 
@@ -41,7 +43,7 @@ export const RangeSlider = forwardRef<HTMLInputElement, RangeSliderProps>(functi
         "[&::-webkit-slider-thumb]:h-3",
         "[&::-webkit-slider-thumb]:rounded-full",
         "[&::-webkit-slider-thumb]:bg-[var(--text-quaternary)]",
-        "[&::-webkit-slider-thumb]:shadow-[0_0_0_2px_var(--bg-primary)]",
+        "[&::-webkit-slider-thumb]:shadow-[0_0_0_2px_var(--background)]",
         "[&::-webkit-slider-thumb]:transition-transform",
         "[&::-webkit-slider-thumb]:duration-300",
         "[&::-webkit-slider-thumb]:[transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]",
@@ -52,7 +54,7 @@ export const RangeSlider = forwardRef<HTMLInputElement, RangeSliderProps>(functi
         "[&::-moz-range-thumb]:bg-[var(--text-quaternary)]",
         "[&::-moz-range-thumb]:border-[2px]",
         "[&::-moz-range-thumb]:border-solid",
-        "[&::-moz-range-thumb]:[border-color:var(--bg-primary)]",
+        "[&::-moz-range-thumb]:[border-color:var(--background)]",
         "[&::-moz-range-thumb]:transition-transform",
         "[&::-moz-range-thumb]:duration-300",
         "[&::-moz-range-thumb]:[transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]",

@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { IconChevronRight } from "central-icons/IconChevronRight";
 import { useRef, useState } from "react";
 import { IconChevronLeft } from "central-icons/IconChevronLeft";
-import Skeleton from "@/components/ui/skeleton";
+import { Skeleton } from "@flornkm/ui/components/skeleton";
 import { CALENDAR_DATE, CALENDAR_PARTS, CalendarPage } from "./calendar";
 
 /* Figure for "Prefetch and cache content".
@@ -100,7 +100,7 @@ function NavigatingPanel({ label, prefetch }: { label: string; prefetch: boolean
                 className={cn(
                   "-ml-1 flex size-6 cursor-pointer items-center justify-center rounded-md text-secondary",
                   "transition-colors hover:bg-black/5 dark:hover:bg-white/5",
-                  "outline-none focus-visible:ring-2 focus-visible:ring-default",
+                  "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                 )}
               >
                 <IconChevronLeft size={12} mode="raw" />
@@ -142,8 +142,8 @@ function Home({ onOpen, onIntent }: { onOpen: () => void; onIntent?: () => void 
       onTouchStart={onIntent}
       className={cn(
         "-mx-2 flex h-9 w-[calc(100%+1rem)] items-center rounded-lg bg-surface-tertiary px-2 text-[13px] leading-none",
-        "cursor-pointer transition-colors duration-150 hover:bg-quaternary dark:hover:bg-interactive-active",
-        "outline-none focus-visible:ring-2 focus-visible:ring-default",
+        "cursor-pointer transition-colors duration-150 hover:bg-muted-active dark:hover:bg-accent-active",
+        "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
       )}
     >
       <DayRow day={TODAY} />

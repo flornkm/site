@@ -1,4 +1,4 @@
-import { selectStyles } from "@/components/ui/select";
+import { selectStyles } from "@flornkm/ui/components/select";
 import { cn } from "@/lib/utils";
 import { IconCheckmark1Small } from "central-icons/IconCheckmark1Small";
 import { IconChevronGrabberVertical } from "central-icons/IconChevronGrabberVertical";
@@ -165,7 +165,7 @@ export function StackingOrder() {
                     // flex item's min-content floor would push its cell past half the track — so the
                     // pill (exactly half) would never line up with either label.
                     "relative w-[4.75rem] cursor-pointer whitespace-nowrap rounded-full py-1 text-[12px] font-medium transition-colors",
-                    "outline-none focus-visible:ring-2 focus-visible:ring-default",
+                    "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                     active ? "text-primary" : "text-tertiary hover:text-secondary",
                   )}
                 >
@@ -200,7 +200,7 @@ function Toolbar({
   onSelect,
 }: ToolbarProps) {
   // Which row is lit. Held here rather than read off :hover so a resting cursor and the keyboard
-  // cannot light two rows at once — the same single-highlight rule Base UI enforces on the
+  // cannot light two rows at once — the same single-highlight rule the Select enforces on the
   // article's other dropdown, which is what lets both share one highlight selector.
   const [highlighted, setHighlighted] = useState<Option | null>(null);
 
@@ -235,7 +235,7 @@ function Toolbar({
             // stage. Only the menu below is shared.
             "flex cursor-pointer items-center gap-1.5 rounded-[0.625rem] bg-surface py-1.5 pl-3 pr-2",
             "text-[14px] font-medium text-primary smooth-shadow-ring-xs",
-            "outline-none transition-colors hover:bg-surface-secondary focus-visible:ring-2 focus-visible:ring-default",
+            "outline-none transition-colors hover:bg-surface-secondary focus-visible:ring-2 focus-visible:ring-ring/50",
             // Promoted up front so the scale spring never waits on a layer being created mid-press.
             // Note this makes the button its own stacking context — harmless here only because the
             // menu is its *sibling*, not its child. Nested inside, it would be trapped exactly like
@@ -260,7 +260,7 @@ function Toolbar({
               role="listbox"
               // The number everyone reaches for, kept honest: it is a real 9999 and it really
               // does not help.
-              // --anchor-width is what Base UI would set from the measured trigger; here the menu
+              // --anchor-width is what the Select would set from the measured trigger; here the menu
               // is absolutely positioned inside a wrapper that *is* the trigger, so 100% resolves
               // to the same number and the shared width rule applies unchanged.
               style={
@@ -280,7 +280,7 @@ function Toolbar({
                 transition: reduceMotion ? { duration: 0 } : MENU_OUT,
               }}
               transition={reduceMotion ? { duration: 0 } : MENU_IN}
-              className={cn(selectStyles.popup, "absolute right-0 top-[calc(100%+0.5rem)]")}
+              className={cn(selectStyles.content, "absolute right-0 top-[calc(100%+0.5rem)]")}
             >
               {OPTIONS.map((option) => (
                 <button
@@ -289,7 +289,7 @@ function Toolbar({
                   role="option"
                   aria-selected={option === selected}
                   onClick={() => onSelect(option)}
-                  // The attribute Base UI would set on its own items, driven by hand here so the
+                  // The attribute the Select sets on its own items, driven by hand here so the
                   // shared highlight rule is the same selector in both menus — and so only one
                   // row can be lit, whichever input moved it there.
                   data-highlighted={option === highlighted ? "" : undefined}
@@ -297,7 +297,7 @@ function Toolbar({
                   onPointerLeave={() => setHighlighted(null)}
                   onFocus={() => setHighlighted(option)}
                   onBlur={() => setHighlighted(null)}
-                  className={cn(selectStyles.item, "transition-colors")}
+                  className={cn(selectStyles.item, "cursor-pointer transition-colors")}
                 >
                   {option}
                   {option === selected && (
@@ -329,7 +329,7 @@ function Content({ mode }: { mode: Mode }) {
           <div
             className={cn(
               "flex flex-1 items-center justify-between gap-3 py-2 text-[15px]",
-              index < ROWS.length - 1 && "border-b border-primary",
+              index < ROWS.length - 1 && "border-b border-border",
             )}
           >
             <span className="truncate text-primary">{row.title}</span>

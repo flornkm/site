@@ -1,7 +1,7 @@
-import { Body2 } from "@/components/design-system/body";
-import Button, { buttonVariants } from "@/components/ui/button";
-import Skeleton from "@/components/ui/skeleton";
-import Tooltip from "@/components/ui/tooltip";
+import { Small } from "@flornkm/ui/typography/text";
+import { Button, buttonVariants } from "@flornkm/ui/components/button";
+import { Skeleton } from "@flornkm/ui/components/skeleton";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@flornkm/ui/components/tooltip";
 import { ColorLegend, RouteCanvas } from "@/features/writing/components/route-canvas";
 import {
   formatDate,
@@ -191,21 +191,22 @@ function RunItem({ run }: { run: Run }) {
           heartRates={drawing.heartRates}
           replayToken={replayToken}
           bottomChrome={CHROME_HEIGHT}
-          className="mt-5 h-[26rem] w-full bg-secondary p-3 md:h-[34rem] md:p-5"
+          className="mt-5 h-[26rem] w-full bg-figure p-3 md:h-[34rem] md:p-5"
         >
           {/* Map-style controls in the box corners: toggle + replay left, color key right. */}
           <div className="absolute bottom-3 left-3 flex items-center gap-2 md:bottom-5 md:left-5">
             {metrics.length > 1 && <MetricSwitch metric={metric} onChange={setMetric} />}
-            {/* flex: the trigger div is otherwise a block wrapper whose inline-flex child leaves
-                baseline space below, knocking the button out of line with the select. */}
-            <Tooltip content="Replay" className="flex">
-              <Button
-                variant="tertiary"
-                size="sm"
-                iconOnly
-                aria-label="Replay route animation"
-                className="smooth-shadow-ring-xs"
-                onClick={() => setReplayToken((token) => token + 1)}
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="tertiary"
+                    size="icon-sm"
+                    aria-label="Replay route animation"
+                    className="smooth-shadow-ring-xs"
+                    onClick={() => setReplayToken((token) => token + 1)}
+                  />
+                }
               >
                 {/* Each click adds a full turn, so rapid clicks keep spinning forward instead
                     of snapping back. */}
@@ -216,7 +217,8 @@ function RunItem({ run }: { run: Run }) {
                 >
                   <IconArrowRotateClockwise />
                 </motion.span>
-              </Button>
+              </TooltipTrigger>
+              <TooltipContent>Replay</TooltipContent>
             </Tooltip>
           </div>
           {metrics.length > 0 && (
@@ -254,13 +256,13 @@ export function RunsFeed() {
   if (isPending) return <RunsSkeleton />;
   if (isError && !runs) {
     return (
-      <Body2 className="not-prose text-tertiary">
+      <Small className="not-prose text-tertiary">
         Runs are taking a breather. Check back soon.
-      </Body2>
+      </Small>
     );
   }
   if (runs.length === 0) {
-    return <Body2 className="not-prose text-tertiary">No runs synced yet.</Body2>;
+    return <Small className="not-prose text-tertiary">No runs synced yet.</Small>;
   }
 
   // fetchNextPage cancels and restarts an in-flight page by default, so ignore repeat triggers.

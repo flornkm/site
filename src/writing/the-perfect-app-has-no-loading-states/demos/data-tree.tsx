@@ -122,7 +122,7 @@ export function DataTree() {
                 aria-pressed={active}
                 className={cn(
                   "relative w-[6.25rem] cursor-pointer whitespace-nowrap rounded-full py-1 text-[13px] font-medium transition-colors",
-                  "outline-none focus-visible:ring-2 focus-visible:ring-default",
+                  "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                   active ? "text-primary" : "text-tertiary hover:text-secondary",
                 )}
               >
@@ -148,7 +148,7 @@ function Node({ x, y, r, lit }: { x: number; y: number; r: number; lit: boolean 
       r={r}
       style={{
         fill: lit ? BLUE : "var(--surface)",
-        stroke: lit ? BLUE : "var(--border-secondary)",
+        stroke: lit ? BLUE : "var(--border-strong)",
       }}
       strokeWidth={1.25}
       className={SWAP}
@@ -175,7 +175,7 @@ function Edge({
       y1={y1}
       x2={x2}
       y2={y2}
-      style={{ stroke: lit ? BLUE : "var(--border-primary)" }}
+      style={{ stroke: lit ? BLUE : "var(--border)" }}
       strokeWidth={1}
       className={SWAP}
     />

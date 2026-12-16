@@ -1,6 +1,6 @@
 import { CONTACT_TRIGGER_PROPS, openContactDialog } from "@/components/shared/contact-dialog";
 import { Link } from "@/components/ui/link";
-import Tooltip from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@flornkm/ui/components/tooltip";
 import { CONTACTS } from "@/const/contacts";
 import { PROJECTS } from "@/features/work/projects";
 import { absoluteUrl, canonicalLink } from "@/lib/site";
@@ -52,32 +52,37 @@ function CopyEmailLink() {
 
   return (
     <>
-      <Tooltip
-        inline
-        content={copied ? "Copied" : EMAIL}
-        // Forced open while "Copied" shows, so touch and keyboard users see it too. Base UI
-        // dismisses a tooltip when its trigger is pressed; here the press is the copy action.
-        open={hovered || copied}
-        onOpenChange={(open, details) => {
-          if (!open && details.reason === "trigger-press") return;
-          setHovered(open);
-        }}
-      >
-        <a
-          href={`mailto:${EMAIL}`}
-          onClick={(e) => {
-            if (!navigator.clipboard) return;
-            e.preventDefault();
-            void navigator.clipboard.writeText(EMAIL);
-            setCopied(true);
-            clearTimeout(resetTimeout.current);
-            resetTimeout.current = setTimeout(() => setCopied(false), 2000);
+      <span className="relative inline-flex">
+        <Tooltip
+          // Forced open while "Copied" shows, so touch and keyboard users see it too. A tooltip
+          // closes when its trigger is pressed; here the press is the copy action.
+          open={hovered || copied}
+          onOpenChange={(open, details) => {
+            if (!open && details.reason === "trigger-press") return;
+            setHovered(open);
           }}
-          className={INLINE_LINK}
         >
-          email
-        </a>
-      </Tooltip>
+          <TooltipTrigger
+            render={
+              <a
+                href={`mailto:${EMAIL}`}
+                onClick={(e) => {
+                  if (!navigator.clipboard) return;
+                  e.preventDefault();
+                  void navigator.clipboard.writeText(EMAIL);
+                  setCopied(true);
+                  clearTimeout(resetTimeout.current);
+                  resetTimeout.current = setTimeout(() => setCopied(false), 2000);
+                }}
+                className={INLINE_LINK}
+              />
+            }
+          >
+            email
+          </TooltipTrigger>
+          <TooltipContent render={<span />}>{copied ? "Copied" : EMAIL}</TooltipContent>
+        </Tooltip>
+      </span>
       <span className="sr-only" aria-live="polite">
         {copied ? "Email address copied" : ""}
       </span>

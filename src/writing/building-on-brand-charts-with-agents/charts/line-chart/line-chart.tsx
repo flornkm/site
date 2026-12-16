@@ -91,7 +91,7 @@ export function LineChart({
             .map((row) => `${row.s.label} ${format(row.value)}${row.projected ? " projected" : ""}`)
             .join(", ")}.`}
           style={{ height }}
-          className="relative cursor-crosshair touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-default"
+          className="relative cursor-crosshair touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           {g && (
             <>
