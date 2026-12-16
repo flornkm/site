@@ -1,59 +1,32 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadow-plugin";
+/* Tailwind, tw-animate-css, shadow-plugin, the shared tokens and the brand fonts all come
+   from @flornkm/ui. The site's own tokens below are imported after it, so where a name
+   overlaps (text ramp, surfaces, accents) the site's value wins; today they are identical. */
+@import "@flornkm/ui/styles.css";
+@import "@flornkm/ui/fonts.css";
 @import "./colors.css";
 @import "./text.css";
+
+/* The package switches `dark:` on a `.dark` class. This site follows the visitor's system
+   setting with no toggle, so keep `dark:` on the media query, as Tailwind's default. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+/* The package's base gives every element its --border colour. This site's borders always
+   name their colour; the ones that don't (and SVG/prose defaults) stay currentColor. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: currentColor;
+  }
+}
 
 @plugin "@tailwindcss/typography";
 @plugin 'tailwind-scrollbar';
 
 @source "../../node_modules/streamdown/dist/index.js";
 
-/* Brand fonts are served from cdn.floriankiem.com (private repo flornkm/cdn) so the
-   licensed binaries stay out of this public repo. The CDN only grants CORS to
-   *.floriankiem.com origins and localhost. */
-@font-face {
-  font-family: "Commit Mono";
-  font-weight: 400 600;
-  font-style: normal;
-  font-display: swap;
-  src: url(https://cdn.floriankiem.com/fonts/commit-mono/v1/commit-mono-var.woff2) format("woff2");
-}
-
-/* Wagram (licensed, D0UBLE ZER0) — the serif. Ships italic styles only (Regular/Medium), which is
-   all the site needs since the serif is used exclusively in italic contexts (em/i, captions, colophon).
-   Upright serif falls back to Georgia via --font-serif in text.css. */
-@font-face {
-  font-family: "Wagram";
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-  src:
-    url(https://cdn.floriankiem.com/fonts/wagram/v1/Wagram-Italic.woff2) format("woff2"),
-    url(https://cdn.floriankiem.com/fonts/wagram/v1/Wagram-Italic.woff) format("woff");
-}
-
-@font-face {
-  font-family: "Wagram";
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-  src:
-    url(https://cdn.floriankiem.com/fonts/wagram/v1/Wagram-MediumItalic.woff2) format("woff2"),
-    url(https://cdn.floriankiem.com/fonts/wagram/v1/Wagram-MediumItalic.woff) format("woff");
-}
-
-/* Haas Recast (licensed, Dalton Maag — Host & Link web) as sans. The active sans (see --font-sans
-   in text.css). This is the 2-axis web variable font: weight (wght 100–900) + tracking (TRAK -35–0).
-   Default instance is neutral tracking (TRAK 0), so standard CSS weights map normally (400=Regular,
-   500=Medium, 700=Bold). woff2-only — the licensed package ships no ttf, and woff2 is universal. */
-@font-face {
-  font-family: "Haas Recast";
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  src: url(https://cdn.floriankiem.com/fonts/haas-recast/v1/HaasRecastVF.woff2) format("woff2");
-}
+/* Haas Recast, Commit Mono and Wagram come from @flornkm/ui/fonts.css (served from
+   cdn.floriankiem.com, which only grants CORS to *.floriankiem.com and localhost). */
 
 /* Pretendard (variable) — first fallback in --font-sans (behind Haas Recast) and used
    directly inside writing demos via the font-pretendard utility. */
@@ -84,13 +57,6 @@
   --animate-mail-sweep: mail-sweep 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   --animate-skeleton-shimmer: skeleton-shimmer 1.6s ease-in-out infinite;
   --animate-address-progress: address-progress 2.4s linear forwards;
-
-  --shadow-xs: var(--smooth-shadow-xs);
-  --shadow-sm: var(--smooth-shadow-sm);
-  --shadow-md: var(--smooth-shadow-md);
-  --shadow-lg: var(--smooth-shadow-lg);
-  --shadow-xl: var(--smooth-shadow-xl);
-  --shadow-2xl: var(--smooth-shadow-2xl);
 
   @keyframes fade-in {
     0% {
@@ -199,6 +165,8 @@ body {
   /* Haas Recast defaults to tabular figures (every digit shares one advance), which pads
      narrow digits and makes dates/numbers in prose read loosely tracked. Proportional is the
      right default for running text; the few spots needing aligned digits opt into tabular-nums. */
+  /* The package's base sets a fixed body line-height; this site's text inherits html's 1.5. */
+  line-height: inherit;
   font-variant-numeric: proportional-nums;
   /* Inherited by all text: avoids single-word last lines without balance's ragged short lines. */
   text-wrap: pretty;
