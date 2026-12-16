@@ -1,4 +1,4 @@
-import { H1 } from "@/components/design-system/heading";
+import { H5 } from "@flornkm/ui/typography/heading";
 import { DemoIsolation } from "@/components/dev/isolate";
 import { useMdxContent } from "@/components/shared/mdx-content";
 import { Link } from "@/components/ui/link";
@@ -221,7 +221,7 @@ function WritingDetailPage() {
             </Link>
           </div>
           <header className="mb-8 md:-mt-7 md:mb-10">
-            <H1>{item.title}</H1>
+            <H5 as="h1">{item.title}</H5>
             <HeaderDate type={item.type} date={item.date} newestRunDate={item.newestRunDate} />
           </header>
           <div className="pb-16 md:pb-24">

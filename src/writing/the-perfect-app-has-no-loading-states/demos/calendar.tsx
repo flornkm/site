@@ -1,4 +1,4 @@
-import Skeleton from "@/components/ui/skeleton";
+import { Skeleton } from "@flornkm/ui/components/skeleton";
 import { cn } from "@/lib/utils";
 
 /* A day view, the way calendars draw one: hour rows with hairlines, and each event a tinted

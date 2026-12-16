@@ -1,4 +1,4 @@
-import Tooltip from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@flornkm/ui/components/tooltip";
 import { cn } from "@/lib/utils";
 import { IconCheckmark1Small } from "central-icons/IconCheckmark1Small";
 import { IconCrossSmall } from "central-icons/IconCrossSmall";
@@ -84,35 +84,42 @@ function CopyCode({
   };
 
   return (
-    <Tooltip content={LABEL[state]} className={cn("not-prose", className)}>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={LABEL[state]}
-        className={cn(
-          "grid size-6 shrink-0 cursor-pointer place-items-center",
-          "rounded-lg text-quaternary transition-colors hover:bg-black/5 hover:text-tertiary dark:hover:bg-white/6",
-          "active:bg-black/8 active:duration-0 dark:active:bg-white/9",
-          "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-          "touch-manipulation select-none",
-        )}
-      >
-        {(Object.keys(ICONS) as State[]).map((key) => {
-          const Icon = ICONS[key];
-          const active = key === state;
-          return (
-            <Icon
-              key={key}
-              aria-hidden
+    <div className={cn("not-prose relative", className)}>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <button
+              type="button"
+              onClick={copy}
+              aria-label={LABEL[state]}
               className={cn(
-                "col-start-1 row-start-1 size-4 transition-all duration-200 ease-out",
-                "motion-reduce:transition-none",
-                active ? "scale-100 opacity-100" : "scale-50 opacity-0",
+                "grid size-6 shrink-0 cursor-pointer place-items-center",
+                "rounded-lg text-quaternary transition-colors hover:bg-black/5 hover:text-tertiary dark:hover:bg-white/6",
+                "active:bg-black/8 active:duration-0 dark:active:bg-white/9",
+                "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                "touch-manipulation select-none",
               )}
             />
-          );
-        })}
-      </button>
-    </Tooltip>
+          }
+        >
+          {(Object.keys(ICONS) as State[]).map((key) => {
+            const Icon = ICONS[key];
+            const active = key === state;
+            return (
+              <Icon
+                key={key}
+                aria-hidden
+                className={cn(
+                  "col-start-1 row-start-1 size-4 transition-all duration-200 ease-out",
+                  "motion-reduce:transition-none",
+                  active ? "scale-100 opacity-100" : "scale-50 opacity-0",
+                )}
+              />
+            );
+          })}
+        </TooltipTrigger>
+        <TooltipContent>{LABEL[state]}</TooltipContent>
+      </Tooltip>
+    </div>
   );
 }

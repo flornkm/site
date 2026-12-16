@@ -1,4 +1,4 @@
-import Skeleton from "@/components/ui/skeleton";
+import { Skeleton } from "@flornkm/ui/components/skeleton";
 import React, { Suspense, useEffect, useState } from "react";
 
 interface CanvasProps {

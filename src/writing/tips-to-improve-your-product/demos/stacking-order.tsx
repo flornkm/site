@@ -1,4 +1,4 @@
-import { selectStyles } from "@/components/ui/select";
+import { selectStyles } from "@flornkm/ui/components/select";
 import { cn } from "@/lib/utils";
 import { IconCheckmark1Small } from "central-icons/IconCheckmark1Small";
 import { IconChevronGrabberVertical } from "central-icons/IconChevronGrabberVertical";
@@ -200,7 +200,7 @@ function Toolbar({
   onSelect,
 }: ToolbarProps) {
   // Which row is lit. Held here rather than read off :hover so a resting cursor and the keyboard
-  // cannot light two rows at once — the same single-highlight rule Base UI enforces on the
+  // cannot light two rows at once — the same single-highlight rule the Select enforces on the
   // article's other dropdown, which is what lets both share one highlight selector.
   const [highlighted, setHighlighted] = useState<Option | null>(null);
 
@@ -260,7 +260,7 @@ function Toolbar({
               role="listbox"
               // The number everyone reaches for, kept honest: it is a real 9999 and it really
               // does not help.
-              // --anchor-width is what Base UI would set from the measured trigger; here the menu
+              // --anchor-width is what the Select would set from the measured trigger; here the menu
               // is absolutely positioned inside a wrapper that *is* the trigger, so 100% resolves
               // to the same number and the shared width rule applies unchanged.
               style={
@@ -280,7 +280,7 @@ function Toolbar({
                 transition: reduceMotion ? { duration: 0 } : MENU_OUT,
               }}
               transition={reduceMotion ? { duration: 0 } : MENU_IN}
-              className={cn(selectStyles.popup, "absolute right-0 top-[calc(100%+0.5rem)]")}
+              className={cn(selectStyles.content, "absolute right-0 top-[calc(100%+0.5rem)]")}
             >
               {OPTIONS.map((option) => (
                 <button
@@ -289,7 +289,7 @@ function Toolbar({
                   role="option"
                   aria-selected={option === selected}
                   onClick={() => onSelect(option)}
-                  // The attribute Base UI would set on its own items, driven by hand here so the
+                  // The attribute the Select sets on its own items, driven by hand here so the
                   // shared highlight rule is the same selector in both menus — and so only one
                   // row can be lit, whichever input moved it there.
                   data-highlighted={option === highlighted ? "" : undefined}
@@ -297,7 +297,7 @@ function Toolbar({
                   onPointerLeave={() => setHighlighted(null)}
                   onFocus={() => setHighlighted(option)}
                   onBlur={() => setHighlighted(null)}
-                  className={cn(selectStyles.item, "transition-colors")}
+                  className={cn(selectStyles.item, "cursor-pointer transition-colors")}
                 >
                   {option}
                   {option === selected && (

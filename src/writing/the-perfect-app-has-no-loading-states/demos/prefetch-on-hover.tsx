@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import { IconChevronRight } from "central-icons/IconChevronRight";
 import { useRef, useState } from "react";
 import { IconChevronLeft } from "central-icons/IconChevronLeft";
-import Skeleton from "@/components/ui/skeleton";
+import { Skeleton } from "@flornkm/ui/components/skeleton";
 import { CALENDAR_DATE, CALENDAR_PARTS, CalendarPage } from "./calendar";
 
 /* Figure for "Prefetch and cache content".

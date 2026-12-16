@@ -5,7 +5,7 @@ import { ComponentProps, ComponentType, ReactNode, useMemo, useState } from "rea
 import { thumbhashToDataURL } from "@/lib/thumbhash";
 import { videoManifest } from "@/videoMap.gen";
 import { CodeBlock } from "@/components/shared/code-block";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@flornkm/ui/components/button";
 import { Link } from "@/components/ui/link";
 import { VideoPlayer } from "@/components/ui/video-player";
 import { RunsFeed } from "@/features/writing/components/runs-feed";
@@ -213,8 +213,7 @@ function ButtonLink({ href, children }: { href: string; children: ReactNode }) {
         rel="noopener"
         className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full")}
       >
-        {/* Button's own label padding, so the link is the same size as a <Button size="lg">. */}
-        <span className="px-1">{children}</span>
+        {children}
       </Link>
     </p>
   );

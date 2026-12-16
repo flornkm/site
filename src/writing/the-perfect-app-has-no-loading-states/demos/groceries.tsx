@@ -1,4 +1,4 @@
-import Skeleton from "@/components/ui/skeleton";
+import { Skeleton } from "@flornkm/ui/components/skeleton";
 import { cn } from "@/lib/utils";
 import { IconPlusSmall } from "central-icons/IconPlusSmall";
 import { useState } from "react";

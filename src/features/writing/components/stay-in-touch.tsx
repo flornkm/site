@@ -1,4 +1,4 @@
-import Button from "@/components/ui/button";
+import { Button } from "@flornkm/ui/components/button";
 import { IconCheckmark1Small } from "central-icons/IconCheckmark1Small";
 import { AnimatePresence, motion } from "motion/react";
 import { useState, type FormEvent } from "react";

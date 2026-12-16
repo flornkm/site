@@ -1,4 +1,12 @@
-import { Select } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@flornkm/ui/components/select";
+import { IconCheckmark1Small } from "central-icons/IconCheckmark1Small";
+import { IconChevronGrabberVertical } from "central-icons/IconChevronGrabberVertical";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 
@@ -148,9 +156,9 @@ export function ActiveState() {
             Continue
           </button>
 
-          <Select.Root
+          <Select
             value={press}
-            // Null is Base UI's "cleared" value, which nothing in here can produce: there is no
+            // Null is the select's "cleared" value, which nothing in here can produce: there is no
             // clear affordance and one of the three is always selected.
             onValueChange={(value) => value && setPress(value)}
             items={PRESS_OPTIONS}
@@ -161,26 +169,35 @@ export function ActiveState() {
             {/* 16px off the card's visible edge, not the stage floor: the stage sits inside the
                 card padding, so at md the control has to reach 32px into it to land there. At the
                 small size the padding is 16px, and the stage floor already is that line. */}
-            <Select.Trigger aria-label="Press behaviour" className="row-start-3 self-end md:-mb-8">
-              <Select.Value />
-            </Select.Trigger>
+            <SelectTrigger
+              aria-label="Press behaviour"
+              icon={<IconChevronGrabberVertical />}
+              className="row-start-3 min-w-27.5 self-end md:-mb-8"
+            >
+              <SelectValue />
+            </SelectTrigger>
 
-            <Select.Content
+            <SelectContent
               // No overlay in the figure — the popup opening over the trigger reads as the
               // control jumping. Open upwards instead, into the empty half of the stage the
               // button is standing in, rather than over the article.
               alignItemWithTrigger={false}
               side="top"
+              sideOffset={8}
               // Portalled out of the figure, so the article's font has to come along with it.
               className="font-pretendard"
             >
               {PRESS_OPTIONS.map((option) => (
-                <Select.Item key={option.value} value={option.value}>
+                <SelectItem
+                  key={option.value}
+                  value={option.value}
+                  indicator={<IconCheckmark1Small />}
+                >
                   {option.label}
-                </Select.Item>
+                </SelectItem>
               ))}
-            </Select.Content>
-          </Select.Root>
+            </SelectContent>
+          </Select>
         </div>
       </div>
     </figure>

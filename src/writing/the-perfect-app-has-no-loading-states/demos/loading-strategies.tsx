@@ -1,4 +1,4 @@
-import Button from "@/components/ui/button";
+import { Button } from "@flornkm/ui/components/button";
 import { cn } from "@/lib/utils";
 import { IconArrowRotateClockwise } from "central-icons/IconArrowRotateClockwise";
 import { motion, useReducedMotion } from "motion/react";
@@ -89,23 +89,17 @@ export function LoadingStrategies() {
 
         <div className="mt-8 flex justify-center">
           {/* Same button as the replay control on the runs feed, with its label kept. */}
-          <Button
-            variant="tertiary"
-            size="sm"
-            className="smooth-shadow-ring-xs"
-            onClick={reload}
-            prefix={
-              // Each click adds a full turn, so rapid clicks keep spinning forward instead of
-              // snapping back.
-              <motion.span
-                className="inline-flex"
-                animate={{ rotate: reduceMotion ? 0 : run * 360 }}
-                transition={{ duration: 0.55, ease: [0.3, 0, 0.2, 1] }}
-              >
-                <IconArrowRotateClockwise />
-              </motion.span>
-            }
-          >
+          <Button variant="tertiary" size="sm" className="smooth-shadow-ring-xs" onClick={reload}>
+            {/* Each click adds a full turn, so rapid clicks keep spinning forward instead of
+                snapping back. */}
+            <motion.span
+              aria-hidden
+              className="inline-flex"
+              animate={{ rotate: reduceMotion ? 0 : run * 360 }}
+              transition={{ duration: 0.55, ease: [0.3, 0, 0.2, 1] }}
+            >
+              <IconArrowRotateClockwise />
+            </motion.span>
             Reload
           </Button>
         </div>

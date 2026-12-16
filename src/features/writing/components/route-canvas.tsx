@@ -13,7 +13,7 @@ import {
   type Metric,
   type RoutePath,
 } from "@/features/writing/lib/runs";
-import { Body3 } from "@/components/design-system/body";
+import { Small } from "@flornkm/ui/typography/text";
 import { cn } from "@/lib/utils";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import { arc } from "motion";
@@ -126,7 +126,7 @@ function EndpointMarker({
               "data-[ending-style]:opacity-0 data-[ending-style]:scale-95 data-[ending-style]:translate-y-1",
             )}
           >
-            <Body3 className="text-inverted whitespace-nowrap">{label}</Body3>
+            <Small className="text-inverted whitespace-nowrap">{label}</Small>
           </BaseTooltip.Popup>
         </BaseTooltip.Positioner>
       </BaseTooltip.Portal>

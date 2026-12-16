@@ -1,4 +1,4 @@
-import { H1 } from "@/components/design-system/heading";
+import { H5 } from "@flornkm/ui/typography/heading";
 import { Link } from "@/components/ui/link";
 import { getContent } from "@/lib/mdx";
 import { canonicalLink } from "@/lib/site";
@@ -35,7 +35,9 @@ function SitemapPage() {
   return (
     <div className="grid grid-cols-6 gap-x-3 md:grid-cols-9 md:gap-x-6">
       <div className="col-start-1 col-span-6 md:col-start-3 md:col-span-4">
-        <H1 className="mb-6">Sitemap</H1>
+        <H5 as="h1" className="mb-6">
+          Sitemap
+        </H5>
         <ul className="space-y-1">
           {paths.map((path) => (
             <li key={path}>

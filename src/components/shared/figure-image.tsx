@@ -1,4 +1,10 @@
-import { Dialog } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogOverlay,
+  DialogTitle,
+  DialogTrigger,
+} from "@flornkm/ui/components/dialog";
 import { cn } from "@/lib/utils";
 import { imageManifest } from "@/imageMap.gen";
 import type { CSSProperties } from "react";
@@ -47,7 +53,7 @@ export function FigureImage({
   const dims = imageManifest[src];
 
   return (
-    <Dialog.Root open={zoom.open} onOpenChange={zoom.onOpenChange}>
+    <Dialog open={zoom.open} onOpenChange={zoom.onOpenChange}>
       <figure
         data-no-isolate
         className={cn("not-prose mx-auto my-8 first:mt-0 last:mb-0", isDiagram && "max-w-[640px]")}
@@ -58,7 +64,7 @@ export function FigureImage({
             (the root layout's px-6 minus the overhang), on tablets it overhangs the column by
             its own padding. From lg up it's a normal block. The breakout is clamped to `width`
             so a capped figure stays capped instead of being blown up and centred off-screen. */}
-        <Dialog.Trigger
+        <DialogTrigger
           ref={zoom.trigger}
           aria-label={alt ? `Open image: ${alt}` : "Open image"}
           style={{ "--figure-w": width ? `${width}px` : "100vw" } as CSSProperties}
@@ -106,7 +112,7 @@ export function FigureImage({
               />
             )}
           </div>
-        </Dialog.Trigger>
+        </DialogTrigger>
         {/* Mirrors the body text column, so the caption's left edge is the text's left edge
             while the image above it overhangs: full column below lg (see the prose rules in
             routes/writing/$id.tsx), centred 460px from lg up. */}
@@ -118,64 +124,63 @@ export function FigureImage({
         )}
       </figure>
 
-      <Dialog.Portal>
-        <Dialog.Backdrop ref={zoom.backdrop} blur="soft" className="duration-200" />
-        {/* Clicking anywhere on the zoomed figure dismisses it (the zoom-out cursor
-            promises this); base-ui only closes on backdrop/Escape on its own. */}
-        <Dialog.Popup
-          variant="headless"
-          motion="none"
-          className="cursor-zoom-out"
-          onClick={zoom.requestClose}
-        >
-          <Dialog.Title className="sr-only">{alt || "Image"}</Dialog.Title>
-          {/* SVGs are vector, so the dialog scales them UP to a fixed zoom width. Rasters
-              shrink-wrap to their natural size (capped) so the dialog is never wider than the
-              image and never upscales a bitmap past its resolution. */}
-          {/* The card zooms out of the inline figure (see useFigureZoom); its surface is a
-              separate layer so it can fade in while the image scales. */}
-          <div
-            ref={zoom.cardRef}
-            className={cn(
-              "relative isolate origin-top-left p-6 md:p-10",
-              isDiagram ? "w-[min(92vw,60rem)]" : "w-fit max-w-[min(92vw,76rem)]",
-            )}
-          >
-            <div
-              ref={zoom.decor}
-              aria-hidden="true"
-              className="absolute inset-0 -z-10 rounded-lg bg-surface smooth-shadow-ring-lg dark:bg-neutral-950"
-            />
-            {/* Plain <img>: the source is already decoded from the inline figure, so no
-                thumbhash blur-up is needed. */}
-            <picture>
-              {darkSrc && <source srcSet={darkSrc} media="(prefers-color-scheme: dark)" />}
-              <img
-                ref={zoom.image}
-                src={src}
-                alt={alt}
-                // Intrinsic size up front, so the zoom can measure the image before it loads.
-                width={dims?.width}
-                height={dims?.height}
-                decoding="async"
-                // Cap the image height against the dialog's max-h (92vh) minus a fixed
-                // allowance for the card padding and the caption beneath it, so the
-                // figcaption always stays on screen even for tall portrait images.
-                className={cn(
-                  "block h-auto max-h-[calc(92vh_-_10rem)] object-contain",
-                  isDiagram ? "w-full" : "w-auto max-w-full",
-                  !isDiagram && ring && "rounded-sm",
-                )}
-              />
-            </picture>
-          </div>
-          {alt && (
-            <div ref={zoom.caption}>
-              <AnimatedCaption text={alt} />
-            </div>
+      <DialogOverlay ref={zoom.backdrop} blur="soft" className="duration-200" />
+      {/* Clicking anywhere on the zoomed figure dismisses it (the zoom-out cursor
+          promises this); the dialog only closes on backdrop/Escape on its own. */}
+      <DialogContent
+        variant="bare"
+        motion="none"
+        overlay={false}
+        className="not-prose cursor-zoom-out"
+        onClick={zoom.requestClose}
+      >
+        <DialogTitle className="sr-only">{alt || "Image"}</DialogTitle>
+        {/* SVGs are vector, so the dialog scales them UP to a fixed zoom width. Rasters
+            shrink-wrap to their natural size (capped) so the dialog is never wider than the
+            image and never upscales a bitmap past its resolution. */}
+        {/* The card zooms out of the inline figure (see useFigureZoom); its surface is a
+            separate layer so it can fade in while the image scales. */}
+        <div
+          ref={zoom.cardRef}
+          className={cn(
+            "relative isolate origin-top-left p-6 md:p-10",
+            isDiagram ? "w-[min(92vw,60rem)]" : "w-fit max-w-[min(92vw,76rem)]",
           )}
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+        >
+          <div
+            ref={zoom.decor}
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 rounded-lg bg-surface smooth-shadow-ring-lg dark:bg-neutral-950"
+          />
+          {/* Plain <img>: the source is already decoded from the inline figure, so no
+              thumbhash blur-up is needed. */}
+          <picture>
+            {darkSrc && <source srcSet={darkSrc} media="(prefers-color-scheme: dark)" />}
+            <img
+              ref={zoom.image}
+              src={src}
+              alt={alt}
+              // Intrinsic size up front, so the zoom can measure the image before it loads.
+              width={dims?.width}
+              height={dims?.height}
+              decoding="async"
+              // Cap the image height against the dialog's max-h (92vh) minus a fixed
+              // allowance for the card padding and the caption beneath it, so the
+              // figcaption always stays on screen even for tall portrait images.
+              className={cn(
+                "block h-auto max-h-[calc(92vh_-_10rem)] object-contain",
+                isDiagram ? "w-full" : "w-auto max-w-full",
+                !isDiagram && ring && "rounded-sm",
+              )}
+            />
+          </picture>
+        </div>
+        {alt && (
+          <div ref={zoom.caption}>
+            <AnimatedCaption text={alt} />
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -1,4 +1,4 @@
-import Button from "@/components/ui/button";
+import { Button } from "@flornkm/ui/components/button";
 import { IconArrowDown } from "central-icons/IconArrowDown";
 import { IconCheckmark1Small } from "central-icons/IconCheckmark1Small";
 import { IconClipboard2 } from "central-icons/IconClipboard2";
@@ -202,12 +202,8 @@ export function SkillGate({
               </span>
             )}
             {unlocked && (
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={copy}
-                prefix={copied ? <IconCheckmark1Small /> : <IconClipboard2 />}
-              >
+              <Button size="sm" variant="secondary" onClick={copy}>
+                {copied ? <IconCheckmark1Small aria-hidden /> : <IconClipboard2 aria-hidden />}
                 {copied ? "Copied" : "Copy"}
               </Button>
             )}

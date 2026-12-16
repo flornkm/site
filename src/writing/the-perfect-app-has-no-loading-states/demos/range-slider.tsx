@@ -1,3 +1,5 @@
+/* The demo drives this input's value on every animation frame, which is why it is a plain range
+   input rather than the package's (React-controlled) Slider. */
 import { cn } from "@/lib/utils";
 import { InputHTMLAttributes, PointerEvent, forwardRef, useEffect, useState } from "react";
 

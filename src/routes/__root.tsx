@@ -9,9 +9,8 @@ import type { ReactNode } from "react";
 
 import Footer from "@/components/shared/footer";
 import Navigation from "@/components/shared/navigation";
-import { TooltipProvider } from "@/components/ui/tooltip";
 
-import Button, { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@flornkm/ui/components/button";
 import { Link } from "@/components/ui/link";
 import ScissorsCursor, { CutText } from "@/components/shared/scissors-cursor";
 import { queryClient } from "@/lib/query-client";
@@ -152,13 +151,11 @@ function RootLayout() {
           for prefers-reduced-motion; opacity/blur reveals are
           gated per component via useReducedMotion. */}
       <MotionConfig reducedMotion="user">
-        <TooltipProvider>
-          <Navigation />
-          <main className="mx-auto w-full max-w-[2560px] min-h-screen px-6 pt-4 pb-16">
-            <Outlet />
-          </main>
-          <Footer />
-        </TooltipProvider>
+        <Navigation />
+        <main className="mx-auto w-full max-w-[2560px] min-h-screen px-6 pt-4 pb-16">
+          <Outlet />
+        </main>
+        <Footer />
       </MotionConfig>
     </QueryClientProvider>
   );
