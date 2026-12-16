@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@base-ui/react": "1.2.0",
+    "@flornkm/ui": "^0.3.1",
     "@mdx-js/react": "^3.1.1",
     "@mdx-js/rollup": "^3.1.1",
     "@number-flow/react": "^0.6.1",
@@ -46,7 +47,6 @@
     "remark-frontmatter": "^5.0.0",
     "remark-mdx-frontmatter": "^5.2.0",
     "remark-rehype": "^11.1.2",
-    "shadow-plugin": "2.1.1",
     "super-hover": "^0.2.1",
     "tailwind-merge": "^3.3.1",
     "three": "^0.178.0",
@@ -71,7 +71,6 @@
     "sharp": "^0.34.5",
     "tailwind-scrollbar": "^4.0.2",
     "tailwindcss": "^4.1.13",
-    "tw-animate-css": "^1.3.8",
     "typescript": "^5.9.2",
     "vite": "^8.0.0"
   },
