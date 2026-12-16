@@ -134,7 +134,7 @@ export function ActiveState() {
               "text-[15px] font-medium [-webkit-tap-highlight-color:transparent]",
               BUTTON_FILL,
               BUTTON_DEPTH,
-              "outline-none focus-visible:ring-2 focus-visible:ring-default",
+              "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
               SPRING_VAR,
               // Promoted up front so the spring never waits on a layer being created mid-press.
               "will-change-transform",

@@ -88,7 +88,7 @@ function DiffSurface({ before, after, beforeLabel, afterLabel, aspectRatio }: Di
         // iOS Safari ignores draggable/user-select on images; the callout has to be killed
         // explicitly or a drag long-presses into the native "open image" preview.
         "[-webkit-touch-callout:none]",
-        "focus-visible:ring-2 focus-visible:ring-default",
+        "focus-visible:ring-2 focus-visible:ring-ring/50",
       )}
       style={{ aspectRatio }}
     >
@@ -114,7 +114,7 @@ function DiffSurface({ before, after, beforeLabel, afterLabel, aspectRatio }: Di
       </motion.div>
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 w-px bg-inverted/40"
+        className="pointer-events-none absolute inset-y-0 w-px bg-contrast/40"
         style={{ left: dividerLeft }}
       />
       <motion.span className={cn(label, "left-3")} style={{ opacity: beforeLabelOpacity }}>
@@ -167,12 +167,12 @@ export function Comparison({
           aria-label={alt ? `Compare: ${alt}` : "Compare images"}
           className={cn(
             "block w-full cursor-zoom-in appearance-none text-left outline-none",
-            "focus-visible:ring-2 focus-visible:ring-default",
+            "focus-visible:ring-2 focus-visible:ring-ring/50",
             "max-md:ml-[50%] max-md:w-[calc(100vw-16px)] max-md:-translate-x-1/2",
             "md:max-lg:-mx-4 md:max-lg:w-[calc(100%+2rem)]",
           )}
         >
-          <div className="bg-tertiary p-4 transition-opacity duration-200 hover:opacity-90 md:p-12">
+          <div className="bg-muted p-4 transition-opacity duration-200 hover:opacity-90 md:p-12">
             {/* The cutouts carry wide transparent margins, so the frames overlap via negative
                 inner margins to pull the products visually together. */}
             <div className="flex items-center">

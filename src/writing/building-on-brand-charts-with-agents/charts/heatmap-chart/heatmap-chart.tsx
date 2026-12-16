@@ -87,7 +87,7 @@ export function HeatmapChart({
         aria-label={label}
         aria-valuetext={`${cellTitle(row, column)}: ${format(value)}`}
         style={{ height: Math.max(height, 60) }}
-        className="relative touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-default"
+        className="relative touch-pan-y rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         {cell > 0 && (
           <>

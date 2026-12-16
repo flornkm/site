@@ -30,7 +30,7 @@ export function CodeBlock({ className, children, ...props }: ComponentPropsWitho
         className={cn(
           // Wrapped, not scrolled: a line that runs off the edge is a line nobody reads, and
           // the blocks on this site are prose for agents more often than they are code.
-          "rounded-lg bg-tertiary px-4 py-3.5 pr-12 whitespace-pre-wrap [overflow-wrap:anywhere]",
+          "rounded-lg bg-muted px-4 py-3.5 pr-12 whitespace-pre-wrap [overflow-wrap:anywhere]",
           "font-mono text-xs leading-relaxed text-secondary",
           className,
         )}
@@ -93,7 +93,7 @@ function CopyCode({
           "grid size-6 shrink-0 cursor-pointer place-items-center",
           "rounded-lg text-quaternary transition-colors hover:bg-black/5 hover:text-tertiary dark:hover:bg-white/6",
           "active:bg-black/8 active:duration-0 dark:active:bg-white/9",
-          "outline-none focus-visible:ring-2 focus-visible:ring-default",
+          "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
           "touch-manipulation select-none",
         )}
       >

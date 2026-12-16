@@ -26,7 +26,7 @@ const LEGAL_LINKS: Tab[] = [
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 mt-24 bg-primary pt-12">
+    <footer className="relative z-10 mt-24 bg-background pt-12">
       <div className="mx-auto w-full max-w-[2560px] px-6">
         <div className="grid gap-y-12 md:grid-cols-9 md:gap-x-6">
           <div className="flex flex-col items-start gap-2">

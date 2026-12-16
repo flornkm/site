@@ -204,7 +204,7 @@ export function DonutChart({
                   onBlur={() => setHighlighted(null)}
                   onClick={() => setHighlighted(isActive ? null : arc.id)}
                   style={{ background: isActive ? "var(--chart-wash)" : "transparent" }}
-                  className="flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 outline-none focus-visible:ring-2 focus-visible:ring-default"
+                  className="flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <SeriesKey color={arc.color} />
                   <span className="text-secondary">{arc.label}</span>

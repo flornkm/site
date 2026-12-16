@@ -15,11 +15,11 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-accent-primary text-sm text-accent-foreground hover:bg-accent-primary-hover active:bg-accent-primary-active",
+          "bg-primary text-sm text-primary-foreground hover:bg-primary-hover active:bg-primary-active",
         secondary:
-          "bg-interactive-secondary text-sm text-primary hover:bg-interactive-secondary-hover active:bg-interactive-secondary-active",
+          "bg-secondary text-sm text-primary hover:bg-secondary-hover active:bg-secondary-active",
         tertiary:
-          "text-tertiary text-sm hover:text-secondary hover:bg-interactive-hover active:bg-interactive-active",
+          "text-tertiary text-sm hover:text-secondary hover:bg-accent active:bg-accent-active",
       },
       size: sizeVariants,
       iconOnly: {

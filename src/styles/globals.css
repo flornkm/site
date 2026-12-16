@@ -1,7 +1,7 @@
-/* Tailwind, tw-animate-css, shadow-plugin, the shared tokens and the brand fonts all come
+/* Tailwind, tw-animate-css, shadow-plugin, the colour tokens and the brand fonts all come
    from @flornkm/ui. Dark mode is the package's `.dark` class on <html>, set before first paint
-   by <ThemeScript /> from the visitor's system setting (no toggle on this site). The site's own tokens below are imported after it, so where a name
-   overlaps (text ramp, surfaces, accents) the site's value wins; today they are identical. */
+   by <ThemeScript /> from the visitor's system setting (no toggle on this site). colors.css only
+   adds the few surfaces the package has no step for. */
 @import "@flornkm/ui/styles.css";
 @import "@flornkm/ui/fonts.css";
 @import "./colors.css";
@@ -142,7 +142,7 @@ html {
    track. scrollbar-width doesn't inherit, hence the * selector. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-secondary) transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 /* High-contrast / forced-colors users get the browser's own scrollbar colors back. */
@@ -155,7 +155,7 @@ html {
 body {
   width: 100dvw;
   overflow-x: hidden;
-  background-color: var(--bg-primary);
+  background-color: var(--background);
   color: var(--text-primary);
   font-size: var(--text-sm);
   font-weight: 460;

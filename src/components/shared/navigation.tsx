@@ -40,7 +40,7 @@ export default function Navigation() {
       : pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <nav className="relative z-50 bg-primary">
+    <nav className="relative z-50 bg-background">
       <div className="mx-auto grid w-full max-w-[2560px] grid-cols-9 items-center gap-x-6 px-6 pt-6 pb-4">
         {/* w-fit keeps the link hugging the logo so its footprint isn't the whole 2-column track. */}
         <Link
@@ -82,7 +82,7 @@ export default function Navigation() {
 
       {/* Mobile-only floating bar; on desktop the tabs and Contact live in the top nav above. */}
       <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center md:hidden">
-        <div className="flex items-center gap-1 rounded-full bg-primary p-1.5 smooth-shadow-ring-lg">
+        <div className="flex items-center gap-1 rounded-full bg-background p-1.5 smooth-shadow-ring-lg">
           {TABS.map((tab) => {
             const active = isActive(tab.href);
             return (

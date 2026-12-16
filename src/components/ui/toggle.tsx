@@ -29,12 +29,12 @@ export default function Toggle({ checked, onCheckedChange, className, ...props }
       <div
         className={cn(
           "p-0.5 transition-all cursor-pointer duration-200 ease-out relative w-8 rounded-full h-5",
-          checked ? "bg-accent-primary" : "bg-(--border-primary)",
+          checked ? "bg-primary" : "bg-(--border-primary)",
         )}
       >
         <div
           className={cn(
-            "size-4 rounded-full bg-primary transition-all duration-200 z-10 ease-out absolute top-1/2 -translate-y-1/2",
+            "size-4 rounded-full bg-background transition-all duration-200 z-10 ease-out absolute top-1/2 -translate-y-1/2",
             checked ? "right-0.5" : "right-3.5",
           )}
         />

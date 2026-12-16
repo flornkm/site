@@ -46,7 +46,7 @@ const MARKER_OFFSET = PLATE / 2 + 6;
 // (text-primary, used when a run has no data for the metric) it would vanish — flip the
 // glyph to the card background there instead.
 function glyphColor(fill: string): string {
-  return fill === NEUTRAL ? "var(--bg-secondary)" : INK;
+  return fill === NEUTRAL ? "var(--figure)" : INK;
 }
 
 function MarkerPlate({ fill }: { fill: string }) {
@@ -119,7 +119,7 @@ function EndpointMarker({
         <BaseTooltip.Positioner sideOffset={8}>
           <BaseTooltip.Popup
             className={cn(
-              "z-50 font-medium bg-surface-inverted text-inverted px-2 py-1 rounded-lg",
+              "z-50 font-medium bg-inverted text-inverted px-2 py-1 rounded-lg",
               "origin-[var(--transform-origin)]",
               "transition-all duration-50 ease-out",
               "data-[starting-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:translate-y-1",

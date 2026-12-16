@@ -160,7 +160,7 @@ export function SkillGate({
         animate={{ scale: floating && !reduceMotion ? 0.97 : 1 }}
         transition={{ type: "spring", visualDuration: 0.45, bounce: 0.25 }}
         style={{ transformOrigin: "50% 100%" }}
-        className="not-prose sticky bottom-18 z-20 md:bottom-[max(16px,env(safe-area-inset-bottom))] my-12 rounded-[14px] bg-tertiary p-1.5 transition-shadow duration-300 data-floating:smooth-shadow-ring-md lg:mx-auto lg:max-w-[560px]"
+        className="not-prose sticky bottom-18 z-20 md:bottom-[max(16px,env(safe-area-inset-bottom))] my-12 rounded-[14px] bg-muted p-1.5 transition-shadow duration-300 data-floating:smooth-shadow-ring-md lg:mx-auto lg:max-w-[560px]"
       >
         {/* On lg the card is wider than the 460px text measure: the icon moves to the card's top-left
           corner and the title starts on the text's left edge (half the leftover width, minus the
@@ -195,7 +195,7 @@ export function SkillGate({
                 {LOCKED_BARS.map((width, i) => (
                   <span
                     key={i}
-                    className="h-2 shrink-0 rounded-full bg-quaternary dark:bg-(--border-secondary)"
+                    className="h-2 shrink-0 rounded-full bg-muted-active dark:bg-border-strong"
                     style={{ width }}
                   />
                 ))}
@@ -213,8 +213,8 @@ export function SkillGate({
             )}
           </div>
 
-          {/* In dark mode border-primary is the same grey as the card, so it steps up a shade. */}
-          <div className="flex h-9 items-center border-t border-primary p-1 dark:border-secondary">
+          {/* In dark mode border-border is the same grey as the card, so it steps up a shade. */}
+          <div className="flex h-9 items-center border-t border-border p-1 dark:border-border-strong">
             <AnimatePresence mode="wait" initial={false}>
               {unlocked ? (
                 <motion.div
@@ -227,7 +227,7 @@ export function SkillGate({
                   </p>
                   <a
                     href={downloadUrl}
-                    className="inline-flex h-7 shrink-0 items-center gap-1 rounded-sm bg-accent-primary px-2.5 text-sm font-medium text-accent-foreground transition-colors duration-150 hover:bg-accent-primary-hover active:bg-accent-primary-active"
+                    className="inline-flex h-7 shrink-0 items-center gap-1 rounded-sm bg-primary px-2.5 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary-hover active:bg-primary-active"
                   >
                     <IconArrowDown className="size-4" aria-hidden />
                     Download

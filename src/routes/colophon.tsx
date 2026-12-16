@@ -58,7 +58,7 @@ function ColophonPage() {
       <div className="mb-16 grid grid-cols-9 gap-x-6">
         <H1 className="col-start-1 col-span-9 md:col-start-3 md:col-span-2">Colophon</H1>
       </div>
-      <div className="sticky top-[calc(100dvh-6.75rem)] border border-black/10 z-20 mx-auto -mb-16 flex w-fit rounded-[10px] bg-surface-inverted shadow-xl md:top-[calc(100dvh-4.5rem)] md:max-w-[calc(100%-27rem)] md:justify-self-end md:flex-col">
+      <div className="sticky top-[calc(100dvh-6.75rem)] border border-black/10 z-20 mx-auto -mb-16 flex w-fit rounded-[10px] bg-inverted shadow-xl md:top-[calc(100dvh-4.5rem)] md:max-w-[calc(100%-27rem)] md:justify-self-end md:flex-col">
         <div className="flex gap-0.5 p-0.5">
           <Link
             href="https://github.com/flornkm/florians-site"

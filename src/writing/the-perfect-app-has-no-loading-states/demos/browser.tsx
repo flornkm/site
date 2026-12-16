@@ -42,7 +42,7 @@ export function Browser({
 }: BrowserProps) {
   return (
     <div>
-      <div className="overflow-hidden rounded-xl bg-tertiary smooth-shadow-ring-sm dark:bg-surface-secondary dark:smooth-ring-white/10">
+      <div className="overflow-hidden rounded-xl bg-muted smooth-shadow-ring-sm dark:bg-surface-secondary dark:smooth-ring-white/10">
         <div className="flex items-center gap-1 px-2 pt-2 pb-1.5">
           {onBack && (
             <button
@@ -53,7 +53,7 @@ export function Browser({
               className={cn(
                 "flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-secondary",
                 "transition-colors hover:bg-black/5 disabled:cursor-default disabled:text-quaternary disabled:hover:bg-transparent dark:hover:bg-white/5",
-                "outline-none focus-visible:ring-2 focus-visible:ring-default",
+                "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
               )}
             >
               <IconChevronLeft size={12} mode="raw" />

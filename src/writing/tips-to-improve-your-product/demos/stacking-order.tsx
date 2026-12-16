@@ -165,7 +165,7 @@ export function StackingOrder() {
                     // flex item's min-content floor would push its cell past half the track — so the
                     // pill (exactly half) would never line up with either label.
                     "relative w-[4.75rem] cursor-pointer whitespace-nowrap rounded-full py-1 text-[12px] font-medium transition-colors",
-                    "outline-none focus-visible:ring-2 focus-visible:ring-default",
+                    "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                     active ? "text-primary" : "text-tertiary hover:text-secondary",
                   )}
                 >
@@ -235,7 +235,7 @@ function Toolbar({
             // stage. Only the menu below is shared.
             "flex cursor-pointer items-center gap-1.5 rounded-[0.625rem] bg-surface py-1.5 pl-3 pr-2",
             "text-[14px] font-medium text-primary smooth-shadow-ring-xs",
-            "outline-none transition-colors hover:bg-surface-secondary focus-visible:ring-2 focus-visible:ring-default",
+            "outline-none transition-colors hover:bg-surface-secondary focus-visible:ring-2 focus-visible:ring-ring/50",
             // Promoted up front so the scale spring never waits on a layer being created mid-press.
             // Note this makes the button its own stacking context — harmless here only because the
             // menu is its *sibling*, not its child. Nested inside, it would be trapped exactly like
@@ -329,7 +329,7 @@ function Content({ mode }: { mode: Mode }) {
           <div
             className={cn(
               "flex flex-1 items-center justify-between gap-3 py-2 text-[15px]",
-              index < ROWS.length - 1 && "border-b border-primary",
+              index < ROWS.length - 1 && "border-b border-border",
             )}
           >
             <span className="truncate text-primary">{row.title}</span>

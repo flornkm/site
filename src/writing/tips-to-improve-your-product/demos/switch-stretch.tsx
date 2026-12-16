@@ -56,7 +56,7 @@ export function SwitchStretch() {
               "transition-colors duration-200 ease-out motion-reduce:transition-none",
               // No ring-offset: Tailwind's offset colour is a hard white, and with no card behind
               // the switch any more that would halo in dark mode.
-              "outline-none focus-visible:ring-2 focus-visible:ring-default",
+              "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
               // Content artwork, so it stays out of the token palette: blue for on, and a track
               // that has to read as *empty* against both a white page and a near-black one. The
               // press does not touch the colour — the stretch is the whole feedback.
@@ -104,7 +104,7 @@ export function SwitchStretch() {
                   aria-pressed={active}
                   className={cn(
                     "relative w-[4.75rem] cursor-pointer whitespace-nowrap rounded-full py-1 text-[12px] font-medium transition-colors",
-                    "outline-none focus-visible:ring-2 focus-visible:ring-default",
+                    "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                     active ? "text-primary" : "text-tertiary hover:text-secondary",
                   )}
                 >

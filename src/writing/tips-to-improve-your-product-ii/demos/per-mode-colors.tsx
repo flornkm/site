@@ -110,7 +110,7 @@ export function PerModeColors() {
           type="button"
           aria-label={dark ? "Switch to light" : "Switch to dark"}
           onClick={() => setTheme(dark ? "light" : "dark")}
-          className="grid size-[38px] shrink-0 cursor-pointer place-items-center rounded-full bg-surface-tertiary text-secondary outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-default"
+          className="grid size-[38px] shrink-0 cursor-pointer place-items-center rounded-full bg-surface-tertiary text-secondary outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           <IconMoon className={cn(ICON, !dark && "scale-50 opacity-0 blur-[2px]")} />
           <IconSun className={cn(ICON, dark && "scale-50 opacity-0 blur-[2px]")} />

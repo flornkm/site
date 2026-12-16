@@ -38,7 +38,7 @@ export function StayInTouch({ source }: { source: string }) {
   return (
     <section
       aria-labelledby="stay-in-touch"
-      className="mt-24 rounded-[14px] bg-tertiary p-1.5 md:mt-32 lg:mx-auto lg:max-w-[560px]"
+      className="mt-24 rounded-[14px] bg-muted p-1.5 md:mt-32 lg:mx-auto lg:max-w-[560px]"
     >
       {/* px-2.5 inside the card's p-1.5 lands the text 16px in, on the same line as the
           placeholder (field p-1 + input px-1.5 inside the same p-1.5). */}

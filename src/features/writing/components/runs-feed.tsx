@@ -191,7 +191,7 @@ function RunItem({ run }: { run: Run }) {
           heartRates={drawing.heartRates}
           replayToken={replayToken}
           bottomChrome={CHROME_HEIGHT}
-          className="mt-5 h-[26rem] w-full bg-secondary p-3 md:h-[34rem] md:p-5"
+          className="mt-5 h-[26rem] w-full bg-figure p-3 md:h-[34rem] md:p-5"
         >
           {/* Map-style controls in the box corners: toggle + replay left, color key right. */}
           <div className="absolute bottom-3 left-3 flex items-center gap-2 md:bottom-5 md:left-5">

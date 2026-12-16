@@ -120,8 +120,8 @@ export default function ContactDialog({
   // and matches the morphing nav pill; standalone (desktop) it keeps its tighter 4px corners.
   const closedRadius = inBottomBar ? { borderRadius: 9999 } : { borderRadius: 4 };
   const closedFill = inBottomBar
-    ? "bg-accent-primary text-accent-foreground hover:bg-accent-primary-hover active:bg-accent-primary-active"
-    : "bg-interactive-secondary text-primary hover:bg-interactive-secondary-hover active:bg-interactive-secondary-active";
+    ? "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active"
+    : "bg-secondary text-primary hover:bg-secondary-hover active:bg-secondary-active";
 
   return (
     <MotionConfig transition={{ type: "spring", visualDuration: 0.2, bounce: 0 }}>
@@ -136,7 +136,7 @@ export default function ContactDialog({
             isOpen
               ? // Mobile: pin to the viewport, capped at 380px and centered (mx-auto, not a transform, so it doesn't fight the layout animation) so it never grows too wide or overflows. Desktop: anchored top-right like before.
                 // 286px makes the featured tile square: its width matches the 4-row link column's height.
-                "bg-interactive-secondary text-primary fixed inset-x-0 bottom-20 mx-auto w-[286px] max-w-[calc(100vw-1rem)] md:absolute md:inset-x-auto md:mx-0 md:bottom-auto md:right-0 md:top-0 md:w-[286px] md:max-w-none"
+                "bg-secondary text-primary fixed inset-x-0 bottom-20 mx-auto w-[286px] max-w-[calc(100vw-1rem)] md:absolute md:inset-x-auto md:mx-0 md:bottom-auto md:right-0 md:top-0 md:w-[286px] md:max-w-none"
               : cn(
                   "absolute right-0 bottom-0 md:bottom-auto md:top-0 active:duration-0",
                   closedFill,

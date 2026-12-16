@@ -34,15 +34,15 @@ Rules:
 
 ## Use design tokens, not raw values
 
-Colors, fills, strokes, borders, and shadows are CSS variables exposed as Tailwind utilities via the `@theme inline` block in `colors.css`. **Never** hardcode `#fff`, `rgb(...)`, or a palette utility like `bg-neutral-900` for UI chrome.
+Colour tokens come from `@flornkm/ui` (its `styles.css`); `colors.css` only adds the surfaces the package has no step for. **Never** hardcode `#fff`, `rgb(...)`, or a palette utility like `bg-neutral-900` for UI chrome.
 
 Token families (all light/dark aware):
 
-- Text: `text-primary`, `text-secondary`, `text-tertiary`, `text-quaternary`, `text-inverted`, `text-destructive`, `text-warning`, `text-success`
-- Background: `bg-primary`, `bg-secondary`, `bg-tertiary`, `bg-surface`, `bg-surface-secondary`, `bg-surface-tertiary`, `bg-image-card`, `bg-accent-primary` (+`-hover`), `bg-interactive-hover`, `bg-interactive-active`, `bg-inverted`
-- Border / outline / ring: `border-primary|secondary|tertiary|accent-primary`, `outline-*`, `ring-default|primary`
-- SVG: `fill-primary|secondary|tertiary|quaternary|inverted`, `stroke-primary|secondary|tertiary` — prefer these over `style={{ fill: "var(--…)" }}` for icons that should track theme text colors
-- Shadows: `shadow-muted`, `shadow-emphasis`
+- Text: `text-primary`, `text-secondary`, `text-tertiary`, `text-quaternary`, `text-inverted`, `text-primary-foreground` (on `bg-primary`), `text-destructive`, `text-warning`, `text-success`
+- Background: `bg-background` (page), `bg-muted`, `bg-muted-active`, `bg-surface`, `bg-surface-secondary`, `bg-surface-tertiary`, `bg-card`, `bg-popover`, `bg-primary` (+`-hover`/`-active`, the primary action fill), `bg-secondary` (+`-hover`/`-active`), `bg-accent` / `bg-accent-active` (ghost hover/press), `bg-inverted`, `bg-elevated`
+- Site-only: `bg-figure` (wash behind figures and demos), `bg-image-card`, `bg-contrast` (pure black/white)
+- Border / outline / ring: `border-border`, `border-border-strong`, `border-border-subtle`, `ring-ring/50` (focus), `ring-primary`
+- Note `bg-primary` is the button fill and `text-primary` the text colour: they never mix.
 
 If a needed token does not exist, **add it to `colors.css` / `text.css`** (under `@theme inline`) rather than hardcoding the value in JSX.
 

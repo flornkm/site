@@ -18,7 +18,7 @@ const PRIMARY_BUTTON = cn(
   "h-7 shrink-0 cursor-pointer rounded-[7px] px-2.5 text-[12px] font-medium text-white outline-none dark:text-[oklch(0.2_0_0)]",
   "bg-[oklch(0.32_0_0)] hover:bg-[oklch(0.28_0_0)] active:bg-[oklch(0.24_0_0)] dark:bg-[oklch(0.88_0_0)] dark:hover:bg-[oklch(0.84_0_0)] dark:active:bg-[oklch(0.8_0_0)]",
   "transition-[background-color,scale] duration-200 ease-out active:scale-[0.97] active:duration-100",
-  "focus-visible:ring-2 focus-visible:ring-default",
+  "focus-visible:ring-2 focus-visible:ring-ring/50",
 );
 
 const POP = { opacity: 0, scale: 0.97 };
@@ -164,7 +164,7 @@ export function EscapeLayers() {
                       aria-haspopup="menu"
                       aria-expanded={menuOpen}
                       onClick={() => (menuOpen ? closeMenu() : openMenu())}
-                      className="flex h-6 cursor-pointer items-center gap-1 rounded-[6px] pr-1 pl-1.5 font-medium text-primary outline-none transition-colors hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-default dark:hover:bg-white/8"
+                      className="flex h-6 cursor-pointer items-center gap-1 rounded-[6px] pr-1 pl-1.5 font-medium text-primary outline-none transition-colors hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-ring/50 dark:hover:bg-white/8"
                     >
                       {repeat}
                       <IconChevronBottom

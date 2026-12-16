@@ -146,7 +146,7 @@ function WritingPage() {
         <section key={section.label} className="md:grid md:grid-cols-9 md:gap-x-6">
           <div className="flex flex-col gap-3 md:col-start-1 md:col-span-7">
             <H3 className="text-tertiary">{section.label}</H3>
-            <div className="border-t border-primary" />
+            <div className="border-t border-border" />
           </div>
           <div className="mt-4 flex flex-col md:col-start-3 md:col-span-5">
             {section.items.map((item) => (

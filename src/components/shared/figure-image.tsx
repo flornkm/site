@@ -64,7 +64,7 @@ export function FigureImage({
           style={{ "--figure-w": width ? `${width}px` : "100vw" } as CSSProperties}
           className={cn(
             "block w-full cursor-zoom-in appearance-none text-left outline-none",
-            "focus-visible:ring-2 focus-visible:ring-default",
+            "focus-visible:ring-2 focus-visible:ring-ring/50",
             "max-md:ml-[50%] max-md:w-[min(calc(100vw-16px),var(--figure-w))] max-md:-translate-x-1/2",
             "md:max-lg:-mx-4 md:max-lg:w-[calc(100%+2rem)]",
           )}
@@ -72,7 +72,7 @@ export function FigureImage({
           <div
             className={cn(
               "transition-opacity duration-200 hover:opacity-90",
-              isDiagram ? "p-4 md:p-8" : bleed ? "" : "bg-tertiary p-4 md:p-12",
+              isDiagram ? "p-4 md:p-8" : bleed ? "" : "bg-muted p-4 md:p-12",
             )}
           >
             <Image

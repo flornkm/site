@@ -93,7 +93,7 @@ export default function Tooltip({
               context, so a number on its only child has nothing left to be ranked against. */}
           <BaseTooltip.Popup
             className={cn(
-              "font-medium bg-surface-inverted text-inverted px-2 py-1 rounded-lg",
+              "font-medium bg-inverted text-inverted px-2 py-1 rounded-lg",
               "origin-[var(--transform-origin)]",
               "transition-all duration-150 ease-out",
               "data-[starting-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:translate-y-1",
@@ -145,7 +145,7 @@ export function TooltipGroup({ children }: TooltipGroupProps) {
             >
               <BaseTooltip.Popup
                 className={cn(
-                  "relative font-medium bg-surface-inverted text-inverted rounded-lg",
+                  "relative font-medium bg-inverted text-inverted rounded-lg",
                   "h-[var(--popup-height,auto)] w-[var(--popup-width,auto)]",
                   `origin-[var(--transform-origin)]`,
                   `transition-[width,height,opacity,scale] duration-[0.1s] ease-[${easing}]`,
@@ -300,7 +300,7 @@ export function RichTooltip({ children, content, className, maxWidth = 360 }: Ri
           <BaseTooltip.Popup
             data-rich-tooltip
             className={cn(
-              "bg-primary border border-primary rounded-lg shadow-lg p-3 overflow-hidden",
+              "bg-background border border-border rounded-lg shadow-lg p-3 overflow-hidden",
               "origin-[var(--transform-origin)]",
               "transition-all duration-100 ease-out",
               "data-[starting-style]:opacity-0 data-[starting-style]:scale-95",

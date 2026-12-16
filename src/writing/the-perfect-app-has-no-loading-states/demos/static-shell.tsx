@@ -55,7 +55,7 @@ export function StaticShell() {
             Arriving content fades in; on replay it is gone at once. */}
         <div
           aria-hidden
-          className="mb-8 flex h-68 w-full max-w-[28rem] flex-col overflow-hidden rounded-xl bg-tertiary text-[14px] leading-none smooth-shadow-ring-sm dark:bg-surface-secondary dark:smooth-ring-white/10"
+          className="mb-8 flex h-68 w-full max-w-[28rem] flex-col overflow-hidden rounded-xl bg-muted text-[14px] leading-none smooth-shadow-ring-sm dark:bg-surface-secondary dark:smooth-ring-white/10"
         >
           <div
             className={cn(
@@ -112,7 +112,7 @@ export function StaticShell() {
                 aria-pressed={active}
                 className={cn(
                   "relative w-[7.5rem] cursor-pointer whitespace-nowrap rounded-full py-1 text-[13px] font-medium transition-colors",
-                  "outline-none focus-visible:ring-2 focus-visible:ring-default",
+                  "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                   active ? "text-primary" : "text-tertiary hover:text-secondary",
                 )}
               >
