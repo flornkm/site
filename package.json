@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@base-ui/react": "1.2.0",
-    "@flornkm/ui": "^0.3.1",
+    "@flornkm/ui": "^0.3.2",
     "@mdx-js/react": "^3.1.1",
     "@mdx-js/rollup": "^3.1.1",
     "@number-flow/react": "^0.6.1",
