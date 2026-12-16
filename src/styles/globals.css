@@ -1,14 +1,11 @@
 /* Tailwind, tw-animate-css, shadow-plugin, the shared tokens and the brand fonts all come
-   from @flornkm/ui. The site's own tokens below are imported after it, so where a name
+   from @flornkm/ui. Dark mode is the package's `.dark` class on <html>, set before first paint
+   by <ThemeScript /> from the visitor's system setting (no toggle on this site). The site's own tokens below are imported after it, so where a name
    overlaps (text ramp, surfaces, accents) the site's value wins; today they are identical. */
 @import "@flornkm/ui/styles.css";
 @import "@flornkm/ui/fonts.css";
 @import "./colors.css";
 @import "./text.css";
-
-/* The package switches `dark:` on a `.dark` class. This site follows the visitor's system
-   setting with no toggle, so keep `dark:` on the media query, as Tailwind's default. */
-@custom-variant dark (@media (prefers-color-scheme: dark));
 
 /* The package's base gives every element its --border colour. This site's borders always
    name their colour; the ones that don't (and SVG/prose defaults) stay currentColor. */

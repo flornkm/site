@@ -1,9 +1,11 @@
 import { IsolateHead } from "@/components/dev/isolate";
+import { ThemeScript } from "@flornkm/ui/components/theme-script";
 import "@/styles/globals.css";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import { Analytics } from "@vercel/analytics/react";
 import { MotionConfig } from "motion/react";
+import type { ReactNode } from "react";
 
 import Footer from "@/components/shared/footer";
 import Navigation from "@/components/shared/navigation";
@@ -101,16 +103,21 @@ export const Route = createRootRoute({
       { type: "application/ld+json", children: structuredDataJson() },
     ],
   }),
+  // The document lives in the shell so the root's error and not-found pages get <head> too
+  // (theme script, styles, meta); without it they render outside the document.
+  shellComponent: RootDocument,
   component: RootLayout,
   notFoundComponent: NotFoundPage,
   errorComponent: ErrorPage,
 });
 
-function RootLayout() {
+function RootDocument({ children }: { children: ReactNode }) {
   return (
-    // Dev only: the #isolate script below sets an attribute on <html> before hydration.
-    <html lang="en" suppressHydrationWarning={import.meta.env.DEV}>
+    // <ThemeScript /> sets the .dark/.light class and color-scheme on <html> before hydration
+    // (and in dev the #isolate script sets an attribute), so React must not flag the difference.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <ThemeScript />
         {import.meta.env.DEV && <IsolateHead />}
         <HeadContent />
       </head>
@@ -130,24 +137,30 @@ function RootLayout() {
             )}));`,
           }}
         />
-        <QueryClientProvider client={queryClient}>
-          {/* reducedMotion="user" kills transform/layout animations site-wide (nav pill)
-              for prefers-reduced-motion; opacity/blur reveals are
-              gated per component via useReducedMotion. */}
-          <MotionConfig reducedMotion="user">
-            <TooltipProvider>
-              <Navigation />
-              <main className="mx-auto w-full max-w-[2560px] min-h-screen px-6 pt-4 pb-16">
-                <Outlet />
-              </main>
-              <Footer />
-            </TooltipProvider>
-          </MotionConfig>
-        </QueryClientProvider>
+        {children}
         <Analytics />
         <Scripts />
       </body>
     </html>
+  );
+}
+
+function RootLayout() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      {/* reducedMotion="user" kills transform/layout animations site-wide (nav pill)
+          for prefers-reduced-motion; opacity/blur reveals are
+          gated per component via useReducedMotion. */}
+      <MotionConfig reducedMotion="user">
+        <TooltipProvider>
+          <Navigation />
+          <main className="mx-auto w-full max-w-[2560px] min-h-screen px-6 pt-4 pb-16">
+            <Outlet />
+          </main>
+          <Footer />
+        </TooltipProvider>
+      </MotionConfig>
+    </QueryClientProvider>
   );
 }
 

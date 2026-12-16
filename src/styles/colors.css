@@ -64,54 +64,52 @@
  * naive inversion of the light scale — a raised control at #171717 is 23/255 off a black page,
  * which reads as flat no matter how large the shadow under it is.
  */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-primary: #000000;
-    --bg-secondary: #0d0d0d;
-    --bg-image-card: #141414;
-    --bg-tertiary: #1c1c1c;
-    --bg-quaternary: #2e2e2e;
-    --bg-inverted: #ffffff;
+.dark {
+  --bg-primary: #000000;
+  --bg-secondary: #0d0d0d;
+  --bg-image-card: #141414;
+  --bg-tertiary: #1c1c1c;
+  --bg-quaternary: #2e2e2e;
+  --bg-inverted: #ffffff;
 
-    /* surface-secondary is the *recessed* one here (trays, wells) — it has to stay readable as a
-       step down from a black page, which #0a0a0a never was. */
-    --surface: #1c1c1c;
-    --surface-secondary: #111111;
-    --surface-tertiary: #2e2e2e;
-    --surface-inverted: #ffffff;
+  /* surface-secondary is the *recessed* one here (trays, wells) — it has to stay readable as a
+     step down from a black page, which #0a0a0a never was. */
+  --surface: #1c1c1c;
+  --surface-secondary: #111111;
+  --surface-tertiary: #2e2e2e;
+  --surface-inverted: #ffffff;
 
-    --text-primary: #ffffff;
-    --text-secondary: #bdbdbd;
-    --text-tertiary: #969696;
-    --text-quaternary: #7a7a7a;
-    --text-inverted: #000000;
-    --text-inverted-secondary: #525252;
+  --text-primary: #ffffff;
+  --text-secondary: #bdbdbd;
+  --text-tertiary: #969696;
+  --text-quaternary: #7a7a7a;
+  --text-inverted: #000000;
+  --text-inverted-secondary: #525252;
 
-    --border-primary: #2e2e2e;
-    --border-secondary: #474747;
-    --border-tertiary: #1c1c1c;
+  --border-primary: #2e2e2e;
+  --border-secondary: #474747;
+  --border-tertiary: #1c1c1c;
 
-    --interactive-hover: #2e2e2e;
-    --interactive-active: #3d3d3d;
+  --interactive-hover: #2e2e2e;
+  --interactive-active: #3d3d3d;
 
-    --interactive-secondary: #404040;
-    --interactive-secondary-hover: #4a4a4a;
-    --interactive-secondary-active: #555555;
+  --interactive-secondary: #404040;
+  --interactive-secondary-hover: #4a4a4a;
+  --interactive-secondary-active: #555555;
 
-    --accent-primary: #ffffff;
-    --accent-primary-hover: #e5e5e5;
-    /* Pressing continues the hover's direction: there is nothing brighter than a white fill. */
-    --accent-primary-active: #d4d4d4;
-    --accent-foreground: #000000;
+  --accent-primary: #ffffff;
+  --accent-primary-hover: #e5e5e5;
+  /* Pressing continues the hover's direction: there is nothing brighter than a white fill. */
+  --accent-primary-active: #d4d4d4;
+  --accent-foreground: #000000;
 
-    --destructive: #ef4444;
-    --warning: #f59e0b;
-    --success: #22c55e;
+  --destructive: #ef4444;
+  --warning: #f59e0b;
+  --success: #22c55e;
 
-    --ring: rgba(59, 130, 246, 0.5);
-    --shadow: rgba(255, 255, 255, 0.05);
-    --shadow-lg: rgba(255, 255, 255, 0.1);
-  }
+  --ring: rgba(59, 130, 246, 0.5);
+  --shadow: rgba(255, 255, 255, 0.05);
+  --shadow-lg: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
