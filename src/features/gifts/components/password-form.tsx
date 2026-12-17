@@ -1,5 +1,5 @@
-import { Body1 } from "@/components/design-system/body";
-import Button from "@/components/ui/button";
+import { Button } from "@flornkm/ui/components/button";
+import { Small } from "@flornkm/ui/typography/text";
 import { IconArrowRight } from "central-icons/IconArrowRight";
 import { cn } from "@/lib/utils";
 import { useAnimate } from "motion/react";
@@ -66,18 +66,17 @@ export function PasswordForm({
         <Button
           type="submit"
           aria-label="Open"
-          size="md"
-          iconOnly
-          rounded
+          variant="primary"
+          size="icon"
           disabled={status === "checking"}
           className="rounded-full"
         >
           <IconArrowRight />
         </Button>
       </form>
-      <Body1 aria-live="polite" className="mt-3 h-5 text-center text-pretty text-tertiary">
+      <Small aria-live="polite" className="mt-3 h-5 text-center text-pretty text-tertiary">
         {STATUS[status]}
-      </Body1>
+      </Small>
     </div>
   );
 }
