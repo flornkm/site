@@ -67,7 +67,7 @@ export function CardScene({
   useEffect(() => {
     const renderer = rendererRef.current;
     if (!renderer || !assets) return;
-    const face = { w: width, h: height, scale: Math.min(window.devicePixelRatio, 2) * 1.5, ring };
+    const face = { w: width, h: height, scale: renderer.faceScale(width, height), ring };
     renderer.setCard(width, height, cover.paper);
     renderer.setFaces(drawFront(cover, face, assets), drawBack(cover, gift, year, face, assets));
     renderer.setTurn(turn.get());

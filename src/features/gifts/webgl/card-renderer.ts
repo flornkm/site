@@ -25,6 +25,12 @@ const KEY = 0.28;
 const BEVEL = 1.4;
 const BEVEL_SLOPE = 1.1;
 
+// Phones run at 3x; drawing at 2x and letting the browser upscale softens the type.
+const MAX_PIXEL_RATIO = 3;
+// Faces are printed this much finer than the screen shows them, so the type stays crisp
+// while the card turns and foreshortens.
+const SUPERSAMPLE = 1.5;
+
 const deg = (value: number) => (value * Math.PI) / 180;
 
 function faceTexture(canvas: HTMLCanvasElement, renderer: THREE.WebGLRenderer) {
@@ -81,7 +87,15 @@ export class CardRenderer {
     for (const material of [this.materials.front, this.materials.back]) {
       material.normalMap = this.normalMap;
       material.normalScale.set(0.09, 0.09);
-      material.onBeforeCompile = (shader) => this.roundEdges(shader);
+      material.onBeforeCompile = (shader) => {
+        this.roundEdges(shader);
+        // Lying flat the face is minified by SUPERSAMPLE, which trilinear filtering answers
+        // by blending in the next, half-size mip level: biasing by its log2 keeps the full one.
+        shader.fragmentShader = shader.fragmentShader.replace(
+          "texture2D( map, vMapUv )",
+          `texture2D( map, vMapUv, ${(-Math.log2(SUPERSAMPLE)).toFixed(3)} )`,
+        );
+      };
     }
   }
 
@@ -103,7 +117,7 @@ export class CardRenderer {
   }
 
   setViewport(width: number, height: number, pixelRatio: number) {
-    this.renderer.setPixelRatio(Math.min(pixelRatio, 2));
+    this.renderer.setPixelRatio(Math.min(pixelRatio, MAX_PIXEL_RATIO));
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     // At this distance one world unit on the table is one CSS px on screen.
@@ -113,6 +127,12 @@ export class CardRenderer {
     this.camera.lookAt(0, 0, 0);
     this.camera.updateProjectionMatrix();
     this.requestRender();
+  }
+
+  // How many canvas px per CSS px to print a `width`×`height` face at.
+  faceScale(width: number, height: number) {
+    const limit = this.renderer.capabilities.maxTextureSize / Math.max(width, height);
+    return Math.min(this.renderer.getPixelRatio() * SUPERSAMPLE, limit);
   }
 
   setCard(width: number, height: number, paper: string) {

@@ -38,7 +38,7 @@ export function CssCard({
     let cancelled = false;
     void loadPaperAssets().then((assets) => {
       if (cancelled) return;
-      const face = { w: width, h: height, scale: Math.min(window.devicePixelRatio, 2), ring };
+      const face = { w: width, h: height, scale: Math.min(window.devicePixelRatio, 3), ring };
       setFaces({
         front: drawFront(cover, face, assets).toDataURL("image/webp", 0.92),
         back: drawBack(cover, gift, year, face, assets).toDataURL("image/webp", 0.92),
