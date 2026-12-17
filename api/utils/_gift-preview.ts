@@ -1,7 +1,7 @@
 import { ImageResponse } from "@vercel/og";
 import { createElement as h } from "react";
 import sharp from "sharp";
-import { SCAN_STRENGTH, luminance, typeSize } from "../../src/features/gifts/print/paper";
+import { SCAN_STRENGTH, luminance, typeSize } from "../../src/features/gifts/print/paper.js";
 
 // A gift's link preview, drawn from its front alone (paper, ink, title): the top of the
 // card close up, rising out of the bottom of the frame. Printed like the card itself, the

@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { previewVersion } from "../src/features/gifts/lib/preview-version";
-import { renderGiftPreview, type PreviewCover } from "./utils/_gift-preview";
-import { db } from "./utils/_firebase";
+import { previewVersion } from "../src/features/gifts/lib/preview-version.js";
+import { renderGiftPreview, type PreviewCover } from "./utils/_gift-preview.js";
+import { db } from "./utils/_firebase.js";
 
 // A gift's link preview, drawn on request from its front (paper, ink, title), which the
 // gift page shows anyone with the link anyway. Nothing of the sealed message is read.
