@@ -154,8 +154,8 @@ export function drawBack(
 
 // Headline and year across the top row; the message in the right four columns from a
 // little above the middle, the recipient beside its first line; the gift in the same
-// columns on the bottom margin, labelled beside it. On a small card a long message won't
-// fit at the usual size, so the type steps down until everything sits in its place.
+// columns on the bottom margin, labelled beside it. The type is the front's size; only a
+// message too long for a small card steps it down until everything sits in its place.
 function printBack(
   ctx: CanvasRenderingContext2D,
   cover: GiftCover,
@@ -187,23 +187,29 @@ function layBack(
   const giftLines = gift.gift
     ? [...wrap(ctx, gift.gift.detail, body), ...(gift.gift.code ? [gift.gift.code] : [])]
     : [];
-  const giftRow = g.rows - giftLines.length + 1;
+  const headlineWidth = width(gift.back.headline);
+
+  // Labels and the year are details: measured and printed in the italic. A label wider than
+  // its two columns wraps onto more lines rather than shrinking the type.
+  detailType(ctx, g.size);
+  const recipientLines = wrap(ctx, gift.recipient, labelSpan);
+  const giftLabelLines = gift.gift ? wrap(ctx, gift.gift.label, labelSpan) : [];
+  const yearWidth = width(year);
+  textType(ctx, g.size);
+
+  const giftRows = Math.max(giftLines.length, giftLabelLines.length);
+  const giftRow = g.rows - giftRows + 1;
 
   // Paragraphs separated by an empty line, the signature after another.
   const blocks = [...gift.back.message, gift.back.signature].map((text) => wrap(ctx, text, body));
   const bodyRows = blocks.reduce((sum, lines) => sum + lines.length, 0) + blocks.length - 1;
-  const lastFree = (gift.gift ? giftRow - 2 : g.rows) - bodyRows + 1;
+  const usedRows = Math.max(bodyRows, recipientLines.length);
+  const lastFree = (gift.gift ? giftRow - 2 : g.rows) - usedRows + 1;
   const start = Math.max(2, Math.min(Math.round(g.rows * 0.36), lastFree));
 
-  const headlineWidth = width(gift.back.headline);
-  // Labels and the year are details: measured and printed in the italic.
-  detailType(ctx, g.size);
-  const labels = [gift.recipient, ...(gift.gift ? [gift.gift.label] : [])];
-  const fits =
-    lastFree >= 2 &&
-    labels.every((text) => width(text) <= labelSpan) &&
-    headlineWidth + width(year) + g.span(0, 0) <= g.w - 2 * g.margin;
-  textType(ctx, g.size);
+  // Only a message too long for the card steps the type down; everything else holds the
+  // front's size.
+  const fits = lastFree >= 2 && headlineWidth + yearWidth + g.span(0, 0) <= g.w - 2 * g.margin;
 
   function draw() {
     const detail = (text: string, x: number, row: number) => {
@@ -213,21 +219,22 @@ function layBack(
       ctx.globalAlpha = 1;
       textType(ctx, g.size);
     };
-    const label = (text: string, row: number) => detail(text, g.x(0), row);
+    const label = (lines: string[], row: number) =>
+      lines.forEach((line, index) => detail(line, g.x(0), row + index));
     ctx.fillText(gift.back.headline, g.x(0), g.baseline(0));
     ctx.textAlign = "right";
     detail(year, g.w - g.margin, 0);
     ctx.textAlign = "left";
 
     giftLines.forEach((line, index) => ctx.fillText(line, g.x(2), g.baseline(giftRow + index)));
-    if (gift.gift) label(gift.gift.label, giftRow);
+    label(giftLabelLines, giftRow);
 
     let row = start;
     for (const lines of blocks) {
       for (const line of lines) ctx.fillText(line, g.x(2), g.baseline(row++));
       row++;
     }
-    label(gift.recipient, start);
+    label(recipientLines, start);
   }
 
   return { fits, draw };
