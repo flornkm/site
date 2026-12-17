@@ -67,7 +67,7 @@ export function GiftPage({
     };
   }, [sealed, storageKey]);
 
-  if (!size) return <div className="fixed inset-0 bg-primary" />;
+  if (!size) return <div className="fixed inset-0 bg-background" />;
 
   const password = (
     <AnimatePresence>
@@ -87,7 +87,7 @@ export function GiftPage({
 
   const card = { size, cover: sealed.cover, gift, year };
   return (
-    <div className="fixed inset-0 overflow-hidden bg-primary">
+    <div className="fixed inset-0 overflow-hidden bg-background">
       {webgl ? (
         <CardScene {...card} lightAngle={lightAngle} onUnsupported={() => setWebgl(false)}>
           {password}

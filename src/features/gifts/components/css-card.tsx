@@ -77,7 +77,7 @@ export function CssCard({
         </motion.div>
         <div
           {...bind}
-          className="absolute inset-0 cursor-grab touch-none outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-primary active:cursor-grabbing aria-disabled:cursor-default"
+          className="absolute inset-0 cursor-grab touch-none outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-border active:cursor-grabbing aria-disabled:cursor-default"
         />
         {gift ? <TurnHint text={gift.hint ?? DEFAULT_HINT} aside={size.aside} /> : null}
         {children}

@@ -45,7 +45,7 @@ export function PasswordForm({
       <form
         ref={scope}
         onSubmit={onSubmit}
-        className="flex items-center gap-1.5 rounded-full bg-tertiary p-1 pl-4 transition-colors duration-150 focus-within:bg-quaternary"
+        className="flex items-center gap-1.5 rounded-full bg-muted p-1 pl-4 transition-colors duration-150 focus-within:bg-muted-active"
       >
         {/* 16px keeps iOS from zooming the page on focus. */}
         <input
