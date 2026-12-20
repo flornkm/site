@@ -3,7 +3,6 @@ import {
   SERIF,
   createSheet,
   finishSheet,
-  luminance,
   typeSize,
   type PaperAssets,
 } from "@/features/gifts/print/paper";
@@ -90,9 +89,6 @@ function ring(ctx: CanvasRenderingContext2D, { w, h, ring }: FaceSize) {
   ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
 }
 
-// A soft halo around the type, so it lifts off the textured stock: a shade of the paper for
-// light ink, a light one for dark ink. Canvas shadows ignore the transform, so blur and
-// offset are given in device pixels.
 // The text in upright Wagram, set a little tight; details in the italic, unspaced.
 function textType(ctx: CanvasRenderingContext2D, size: number) {
   ctx.font = `400 ${size}px ${UPRIGHT}`;
@@ -109,12 +105,7 @@ function setType(ctx: CanvasRenderingContext2D, size: number, cover: GiftCover) 
   ctx.fillStyle = cover.ink;
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
-  const scale = ctx.getTransform().a;
-  const lightInk = luminance(cover.ink) > luminance(cover.paper);
-  ctx.shadowColor = lightInk ? "rgba(0,0,0,0.32)" : "rgba(255,255,255,0.55)";
-  ctx.shadowBlur = size * 0.28 * scale;
-  ctx.shadowOffsetX = 0;
-  ctx.shadowOffsetY = size * 0.04 * scale;
+  // No halo: the ink is printed into the stock, not floating over it.
 }
 
 export function drawFront(cover: GiftCover, face: FaceSize, assets: PaperAssets) {

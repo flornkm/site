@@ -68,7 +68,7 @@ export function CardScene({
     const renderer = rendererRef.current;
     if (!renderer || !assets) return;
     const face = { w: width, h: height, scale: renderer.faceScale(width, height), ring };
-    renderer.setCard(width, height, cover.paper);
+    renderer.setCard(width, height, cover.paper, cover.ink, wearOf(cover));
     renderer.setFaces(drawFront(cover, face, assets), drawBack(cover, gift, year, face, assets));
     renderer.setTurn(turn.get());
     setReady(true);
@@ -96,6 +96,15 @@ export function CardScene({
       </div>
     </motion.div>
   );
+}
+
+// Which way round the card's folds lie, fixed per cover so a card always looks the same.
+function wearOf(cover: GiftCover) {
+  let hash = 0;
+  for (const char of `${cover.paper}${cover.ink}${cover.title}`) {
+    hash = (hash * 31 + char.charCodeAt(0)) | 0;
+  }
+  return Math.abs(hash) % 4;
 }
 
 export function TurnHint({ text, aside }: { text: string; aside: boolean }) {

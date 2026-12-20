@@ -2,10 +2,9 @@
 // these same canvases, so there is one source of truth for how the paper looks.
 //
 // The stock is one scanned sheet (paper-scan.webp), multiplied over the whole face at a
-// low strength so the colour stays the cover's own. TILE is the grain of the WebGL normal
-// map, baked by scripts/gifts/bake-paper.py.
+// low strength so the colour stays the cover's own. Its relief is lit in WebGL
+// (webgl/paper-material.ts).
 
-export const TILE = 768;
 export const SCAN_STRENGTH = 0.2;
 
 export const UPRIGHT = '"Wagram Upright", Georgia, "Times New Roman", serif';

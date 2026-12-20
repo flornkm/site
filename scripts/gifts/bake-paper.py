@@ -9,7 +9,6 @@ tiles repeat without a visible edge.
                      works over any paper colour.
   paper-fine.webp    the same sheet, smoother and better closed, for pale stock.
   paper-flecks.webp  sparse dark inclusions on transparent, applied with multiply.
-  paper-normal.webp  the sheet's relief as a normal map, for the lit WebGL card.
 
 Run: python3 scripts/gifts/bake-paper.py [out_dir]
 """
@@ -141,7 +140,7 @@ def build():
             points.append((x * SS, y * SS))
         draw.line(points, fill=int(rng.uniform(120, 255)), width=round(rng.uniform(0.8, 1.6) * SS), joint="curve")
     flecks = np.clip(wrap_fold(np.asarray(img.resize((N + 2 * pad,) * 2, Image.BOX), dtype=np.float64) / 255, pad), 0, 1)
-    return tone, fine, flecks, normalise(height)
+    return tone, fine, flecks
 
 
 def encode(tone: np.ndarray, flecks: np.ndarray, contrast: float):
@@ -155,20 +154,11 @@ def encode(tone: np.ndarray, flecks: np.ndarray, contrast: float):
 if __name__ == "__main__":
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "public/textures/gifts")
     out.mkdir(parents=True, exist_ok=True)
-    tone, fine, flecks, height = build()
+    tone, fine, flecks = build()
     tone_img, fleck_img = encode(tone, flecks, contrast=0.085)
     fine_img, _ = encode(fine, flecks, contrast=0.085)
     tone_img.save(out / "paper-tone.webp", quality=88, method=6)
     fine_img.save(out / "paper-fine.webp", quality=88, method=6)
     fleck_img.save(out / "paper-flecks.webp", quality=90, method=6)
 
-    # Tangent-space normals of the sheet's relief (OpenGL convention: green points up),
-    # for the WebGL card, where real light rakes across the tooth.
-    gx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) / 2
-    gy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) / 2
-    normal = np.dstack([-gx * 1.6, gy * 1.6, np.ones_like(height)])
-    normal /= np.linalg.norm(normal, axis=2, keepdims=True)
-    Image.fromarray(((normal * 0.5 + 0.5) * 255).astype(np.uint8), "RGB").save(
-        out / "paper-normal.webp", quality=78, method=6
-    )
     print("wrote", out)

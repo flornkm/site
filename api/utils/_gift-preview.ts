@@ -1,7 +1,7 @@
 import { ImageResponse } from "@vercel/og";
 import { createElement as h } from "react";
 import sharp from "sharp";
-import { SCAN_STRENGTH, luminance, typeSize } from "../../src/features/gifts/print/paper.js";
+import { SCAN_STRENGTH, typeSize } from "../../src/features/gifts/print/paper.js";
 
 // A gift's link preview, drawn from its front alone (paper, ink, title): the top of the
 // card close up, rising out of the bottom of the frame. Printed like the card itself, the
@@ -31,15 +31,13 @@ async function loadFont(): Promise<ArrayBuffer> {
 
 let fontPromise: Promise<ArrayBuffer> | null = null;
 
-// The title printed on plain stock, its halo as on the card (print/faces.ts setType).
+// The title printed on plain stock, without a halo, as on the card (print/faces.ts setType).
 async function printTitle(cover: PreviewCover, width: number, height: number) {
   fontPromise ??= loadFont().catch((error) => {
     fontPromise = null;
     throw error;
   });
   const size = typeSize(CARD_WIDTH) * TITLE_SCALE * SCALE;
-  const lightInk = luminance(cover.ink) > luminance(cover.paper);
-  const halo = lightInk ? "rgba(0,0,0,0.32)" : "rgba(255,255,255,0.55)";
   const image = new ImageResponse(
     h(
       "div",
@@ -65,7 +63,6 @@ async function printTitle(cover: PreviewCover, width: number, height: number) {
             color: cover.ink,
             textAlign: "center",
             maxWidth: width * 0.84,
-            textShadow: `0 ${size * 0.04}px ${size * 0.28}px ${halo}`,
           },
         },
         cover.title,
