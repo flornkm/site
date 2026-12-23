@@ -11,11 +11,11 @@ import Footer from "@/components/shared/footer";
 import Navigation from "@/components/shared/navigation";
 
 import { Button } from "@flornkm/ui/components/button";
-import { Link } from "@/components/ui/link";
-import ScissorsCursor, { CutText } from "@/components/shared/scissors-cursor";
+import { INLINE_LINK, Link } from "@/components/ui/link";
 import { queryClient } from "@/lib/query-client";
 import { initSelectionDots } from "@/lib/selection-dots";
 import { absoluteUrl } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { structuredDataJson } from "@/lib/structured-data";
 
 if (typeof window !== "undefined") {
@@ -174,10 +174,7 @@ function NotFoundPage() {
   return (
     <div className="w-full h-[calc(100vh-4rem)] md:h-[calc(100vh-10rem)] flex flex-col items-center justify-center text-center text-sm">
       <h1 className="font-medium mb-0.5">Page not found.</h1>
-      <Link
-        href="/"
-        className="text-tertiary underline decoration-tertiary/30 underline-offset-[3px] transition-colors duration-200 hover:text-primary"
-      >
+      <Link href="/" className={cn(INLINE_LINK, "text-tertiary")}>
         Go home
       </Link>
     </div>
@@ -187,17 +184,11 @@ function NotFoundPage() {
 function ErrorPage() {
   return (
     <div className="w-full h-[calc(100vh-4rem)] md:h-[calc(100vh-10rem)] flex flex-col items-start justify-center max-w-sm mx-auto px-8">
-      <ScissorsCursor>
-        <h1 className="text-sm font-medium mb-0.5">
-          <CutText text="500 Error" />
-        </h1>
-        <p className="text-sm text-tertiary mb-5">
-          <CutText text="Internal server error. Please try again later." />
-        </p>
-        <Button variant="primary" onClick={() => window.location.reload()}>
-          Reload
-        </Button>
-      </ScissorsCursor>
+      <h1 className="text-sm font-medium mb-0.5">500 Error</h1>
+      <p className="text-sm text-tertiary mb-5">Internal server error. Please try again later.</p>
+      <Button variant="primary" onClick={() => window.location.reload()}>
+        Reload
+      </Button>
     </div>
   );
 }

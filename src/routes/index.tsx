@@ -1,5 +1,5 @@
 import { CONTACT_TRIGGER_PROPS, openContactDialog } from "@/components/shared/contact-dialog";
-import { Link } from "@/components/ui/link";
+import { INLINE_LINK, Link } from "@/components/ui/link";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@flornkm/ui/components/tooltip";
 import { CONTACTS } from "@/const/contacts";
 import { PROJECTS } from "@/features/work/projects";
@@ -35,9 +35,6 @@ export const Route = createFileRoute("/")({
   }),
   component: IndexPage,
 });
-
-const INLINE_LINK =
-  "underline decoration-tertiary/30 decoration-1 underline-offset-[3px] transition-all duration-200 hover:decoration-tertiary/70 active:no-underline";
 
 const EMAIL = CONTACTS.find((contact) => contact.name === "Email")?.handle ?? "";
 
