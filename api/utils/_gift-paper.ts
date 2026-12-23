@@ -19,7 +19,10 @@ import {
 export type ReadTexture = (name: string) => Promise<Buffer>;
 
 type Field = { data: Uint8Array | Float32Array; width: number; height: number; channels: number };
-export type PaperTextures = { relief: Field; around: Field; folds: Field; bend: Field };
+// `surface` tiles, a texel each: height, slope along u and v, and the height around it.
+// `folds` and `bend` cover the card once: the creases (slope, slope, curve), and the slope
+// of its broad bends.
+export type PaperTextures = { surface: Field; folds: Field; bend: Field };
 
 async function decode(image: sharp.Sharp, channels: 1 | 3): Promise<Field> {
   const pixels = channels === 1 ? image.extractChannel(0) : image.removeAlpha();
@@ -49,22 +52,47 @@ function slopes(heights: Field): Field {
   return { data: out, width, height, channels: 2 };
 }
 
+// Everything the light needs of the relief in one lookup. The shader takes its slope over a
+// texel each way, which can be worked out per texel up front.
+function packSurface(relief: Field, around: Field): Field {
+  const { data, width, height } = relief;
+  const out = new Float32Array(width * height * 4);
+  const slope = RELIEF_DEPTH / ((2 * RELIEF_TILE) / RELIEF_TEXELS) / 255;
+  for (let y = 0; y < height; y++) {
+    const row = y * width;
+    const above = ((y + height - 1) % height) * width;
+    const below = ((y + 1) % height) * width;
+    for (let x = 0; x < width; x++) {
+      const i = (row + x) * 4;
+      out[i] = data[row + x] / 255;
+      out[i + 1] = (data[row + ((x + 1) % width)] - data[row + ((x + width - 1) % width)]) * slope;
+      out[i + 2] = (data[above + x] - data[below + x]) * slope;
+      out[i + 3] = around.data[row + x] / 255;
+    }
+  }
+  return { data: out, width, height, channels: 4 };
+}
+
 export async function loadPaperTextures(read: ReadTexture): Promise<PaperTextures> {
   const [relief, folds, bend] = await Promise.all(
     ["paper-relief.webp", "paper-folds.webp", "paper-folds-height.png"].map(read),
   );
+  // The shader reads the surroundings from about the third mip level.
+  const mip = await sharp(relief)
+    .resize(RELIEF_TEXELS / 8)
+    .png()
+    .toBuffer();
   const [reliefField, around, foldField, heights] = await Promise.all([
     decode(sharp(relief), 1),
-    // The shader reads the surroundings from about the third mip level.
-    decode(sharp(relief).resize(RELIEF_TEXELS / 8), 1),
+    decode(sharp(mip).resize(RELIEF_TEXELS, RELIEF_TEXELS, { kernel: "linear" }), 1),
     decode(sharp(folds), 3),
     decode(sharp(bend), 3),
   ]);
-  return { relief: reliefField, around, folds: foldField, bend: slopes(heights) };
+  return { surface: packSurface(reliefField, around), folds: foldField, bend: slopes(heights) };
 }
 
-// Bilinear, v up like the shader's.
-function sample(field: Field, u: number, v: number, channel: number, wrap: boolean): number {
+// Bilinear, v up like the shader's: every channel at once, into `out`.
+function sample(field: Field, u: number, v: number, wrap: boolean, out: Float32Array) {
   const { data, width, height, channels } = field;
   const x = u * width - 0.5;
   const y = (1 - v) * height - 0.5;
@@ -80,18 +108,22 @@ function sample(field: Field, u: number, v: number, channel: number, wrap: boole
     y0 = ((y0 % height) + height) % height;
     y1 = ((y1 % height) + height) % height;
   } else {
-    x0 = Math.min(Math.max(x0, 0), width - 1);
-    x1 = Math.min(Math.max(x1, 0), width - 1);
-    y0 = Math.min(Math.max(y0, 0), height - 1);
-    y1 = Math.min(Math.max(y1, 0), height - 1);
+    x0 = Math.max(x0, 0);
+    x1 = Math.min(x1, width - 1);
+    y0 = Math.max(y0, 0);
+    y1 = Math.min(y1, height - 1);
   }
-  const top =
-    data[(y0 * width + x0) * channels + channel] * (1 - fx) +
-    data[(y0 * width + x1) * channels + channel] * fx;
-  const bottom =
-    data[(y1 * width + x0) * channels + channel] * (1 - fx) +
-    data[(y1 * width + x1) * channels + channel] * fx;
-  return top * (1 - fy) + bottom * fy;
+  const a = (y0 * width + x0) * channels;
+  const b = (y0 * width + x1) * channels;
+  const c = (y1 * width + x0) * channels;
+  const d = (y1 * width + x1) * channels;
+  const wa = (1 - fx) * (1 - fy);
+  const wb = fx * (1 - fy);
+  const wc = (1 - fx) * fy;
+  const wd = fx * fy;
+  for (let i = 0; i < channels; i++) {
+    out[i] = data[a + i] * wa + data[b + i] * wb + data[c + i] * wc + data[d + i] * wd;
+  }
 }
 
 const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1);
@@ -124,7 +156,7 @@ export function lightPaper(
     wear: number;
     lightAngle: number;
   },
-  { relief, around, folds, bend }: PaperTextures,
+  { surface, folds, bend }: PaperTextures,
 ) {
   const { width, height, cardWidth, wear } = options;
   const scale = width / cardWidth;
@@ -143,10 +175,9 @@ export function lightPaper(
     1e-4,
   );
 
-  const heightAt = (x: number, y: number) =>
-    sample(relief, x / RELIEF_TILE, y / RELIEF_TILE, 0, true) / 255;
-  const e = Math.max(RELIEF_TILE / RELIEF_TEXELS, 1 / scale);
-  const depth = RELIEF_DEPTH / (2 * e);
+  const grain = new Float32Array(4);
+  const crease = new Float32Array(3);
+  const lean = new Float32Array(2);
 
   for (let row = 0; row < height; row++) {
     const y = cardHeight - (row + 0.5) / scale;
@@ -157,16 +188,12 @@ export function lightPaper(
       const u = x / cardWidth;
       const foldU = wearX < 0 ? 1 - u : u;
 
-      const h = heightAt(x, y);
-      const foldX = sample(folds, foldU, foldV, 0, false) / 127.5 - 1;
-      const foldY = sample(folds, foldU, foldV, 1, false) / 127.5 - 1;
-      const curve = sample(folds, foldU, foldV, 2, false) / 127.5 - 1;
-      const slopeX =
-        (heightAt(x + e, y) - heightAt(x - e, y)) * depth +
-        (foldX * 0.5 + sample(bend, foldU, foldV, 0, false)) * wearX;
-      const slopeY =
-        (heightAt(x, y + e) - heightAt(x, y - e)) * depth +
-        (foldY * 0.5 + sample(bend, foldU, foldV, 1, false)) * wearY;
+      sample(surface, x / RELIEF_TILE, y / RELIEF_TILE, true, grain);
+      sample(folds, foldU, foldV, false, crease);
+      sample(bend, foldU, foldV, false, lean);
+      const curve = crease[2] / 127.5 - 1;
+      const slopeX = grain[1] + ((crease[0] / 127.5 - 1) * 0.5 + lean[0]) * wearX;
+      const slopeY = grain[2] + ((crease[1] / 127.5 - 1) * 0.5 + lean[1]) * wearY;
 
       const edgeX = 1 - smoothstep(0, BEVEL, Math.min(x, cardWidth - x));
       const edgeY = 1 - smoothstep(0, BEVEL, Math.min(y, cardHeight - y));
@@ -176,14 +203,14 @@ export function lightPaper(
       nx *= nz;
       ny *= nz;
 
-      const nearby = sample(around, x / RELIEF_TILE, y / RELIEF_TILE, 0, true) / 255;
-      const raised = h - nearby;
+      const raised = grain[0] - grain[3];
       const cavity = clamp01(-raised * 2.4);
       const ao = 1 - 0.08 * cavity - 0.12 * Math.max(-curve, 0);
       const diffuse = Math.max(nx * lx + ny * ly + nz * lz, 0) / lz;
       const light = AMBIENT * (0.82 + 0.18 * nz) * ao + KEY * diffuse * (1 + (ao - 1) * 0.4);
       const fresnel = (1 - nz) ** 5;
-      const sheen = Math.max(nx * hx + ny * hy + nz * hz, 0) ** 12 * (0.01 + 0.08 * fresnel);
+      const glint = Math.max(nx * hx + ny * hy + nz * hz, 0) ** 4;
+      const sheen = glint * glint * glint * (0.01 + 0.08 * fresnel);
 
       const i = (row * width + col) * 3;
       const r = LINEAR[face[i]];

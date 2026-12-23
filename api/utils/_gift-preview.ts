@@ -3,7 +3,12 @@ import { createElement as h } from "react";
 import sharp from "sharp";
 import { wearOf } from "../../src/features/gifts/print/light.js";
 import { SCAN_STRENGTH, typeSize } from "../../src/features/gifts/print/paper.js";
-import { lightPaper, loadPaperTextures, type ReadTexture } from "./_gift-paper.js";
+import {
+  lightPaper,
+  loadPaperTextures,
+  type PaperTextures,
+  type ReadTexture,
+} from "./_gift-paper.js";
 
 // A gift's link preview, drawn from its front alone (paper, ink, title): the top of the
 // card close up, rising out of the bottom of the frame. Printed like the card itself, the
@@ -18,7 +23,8 @@ const HEIGHT = 630;
 const SCALE = 2;
 const CARD_WIDTH = 700;
 const CARD_TOP = 58;
-const BACKGROUND = "#fdfdfd";
+// The page, #fdfdfd, in every channel.
+const BACKGROUND = 0xfd;
 // Seen at a few hundred pixels wide in a chat: the title larger than on the card, as in a
 // close-up.
 const TITLE_SCALE = 1.7;
@@ -36,6 +42,7 @@ async function loadFont(): Promise<ArrayBuffer> {
 }
 
 let fontPromise: Promise<ArrayBuffer> | null = null;
+let texturesPromise: Promise<PaperTextures> | null = null;
 
 // The title printed on plain stock, without a halo, as on the card (print/faces.ts setType).
 async function printTitle(cover: PreviewCover, width: number, height: number) {
@@ -121,10 +128,15 @@ export async function renderGiftPreview(
   const width = px(CARD_WIDTH);
   const height = px(HEIGHT - CARD_TOP);
 
+  // Kept between requests, like the font.
+  texturesPromise ??= loadPaperTextures(readTexture).catch((error) => {
+    texturesPromise = null;
+    throw error;
+  });
   const [title, scan, textures] = await Promise.all([
     printTitle(cover, width, height),
     readTexture("paper-scan.webp").then((buffer) => scanLayer(buffer, width, height)),
-    loadPaperTextures(readTexture),
+    texturesPromise,
   ]);
   const printed = await sharp(title).removeAlpha().raw().toBuffer();
   blend(printed, scan, SCAN_STRENGTH, (backdrop, source) => backdrop * source);
@@ -154,28 +166,52 @@ export async function renderGiftPreview(
     },
     textures,
   );
-  const card = await sharp(paper, { raw }).png().toBuffer();
-
-  // The contact shadow of the card lying on the table, light from the upper left: a wide
-  // faint one leaning away from the light and a tight line where paper meets table.
+  const page = table();
   const left = px((WIDTH - CARD_WIDTH) / 2);
   const top = px(CARD_TOP);
-  const shadow = (sigma: number, dx: number, dy: number, id: string) =>
-    `<filter id="${id}" x="-20%" y="-20%" width="140%" height="140%">` +
-    `<feGaussianBlur stdDeviation="${px(sigma)}"/></filter>` +
-    `<rect x="${left + px(dx)}" y="${top + px(dy)}" width="${width}" height="${height * 2}" ` +
-    `fill="rgba(0,0,0,0.1)" filter="url(#${id})"/>`;
-  const shadows = Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${px(WIDTH)}" height="${px(HEIGHT)}">` +
-      shadow(11, 4, 7, "wide") +
-      shadow(1, 0.6, 1, "tight") +
-      `</svg>`,
-  );
+  for (let row = 0; row < height; row++) {
+    paper.copy(page, ((top + row) * px(WIDTH) + left) * 3, row * width * 3, (row + 1) * width * 3);
+  }
 
-  return sharp({
-    create: { width: px(WIDTH), height: px(HEIGHT), channels: 3, background: BACKGROUND },
-  })
-    .composite([{ input: shadows }, { input: card, left, top }])
-    .jpeg({ quality: 90, mozjpeg: true })
+  return sharp(page, { raw: { width: px(WIDTH), height: px(HEIGHT), channels: 3 } })
+    .jpeg({ quality: 90, chromaSubsampling: "4:2:0" })
     .toBuffer();
+}
+
+// How much of a blurred edge-to-edge band covers each pixel: a logistic stand-in for the
+// Gaussian's integral, within 1% of it.
+function band(length: number, from: number, to: number, sigma: number): Float32Array {
+  const step = (distance: number) => 1 / (1 + Math.exp((-1.702 * distance) / sigma));
+  return Float32Array.from({ length }, (_, i) => step(i + 0.5 - from) - step(i + 0.5 - to));
+}
+
+// The page with the contact shadow of the card lying on it, light from the upper left: a wide
+// faint one leaning away from the light and a tight line where paper meets table. A blurred
+// rectangle is one band across times one down, so no image needs blurring (an SVG filter
+// here took most of the function's time).
+function table(): Buffer {
+  const width = px(WIDTH);
+  const height = px(HEIGHT);
+  const left = px((WIDTH - CARD_WIDTH) / 2);
+  const top = px(CARD_TOP);
+  const shadow = (sigma: number, dx: number, dy: number) => ({
+    across: band(width, left + px(dx), left + px(dx) + px(CARD_WIDTH), px(sigma)),
+    // The card carries on below the frame.
+    down: band(height, top + px(dy), height * 3, px(sigma)),
+  });
+  const wide = shadow(11, 4, 7);
+  const tight = shadow(1, 0.6, 1);
+  const page = Buffer.alloc(width * height * 3);
+  let i = 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const light =
+        (1 - 0.1 * wide.across[x] * wide.down[y]) * (1 - 0.1 * tight.across[x] * tight.down[y]);
+      const value = Math.round(BACKGROUND * light);
+      page[i++] = value;
+      page[i++] = value;
+      page[i++] = value;
+    }
+  }
+  return page;
 }
