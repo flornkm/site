@@ -1,4 +1,4 @@
-import { linkRuns, parseLinks } from "@/features/gifts/print/links";
+import { fileLink, linkRuns, parseLinks } from "@/features/gifts/print/links";
 import { describe, expect, test } from "bun:test";
 
 describe("parseLinks", () => {
@@ -45,5 +45,13 @@ describe("linkRuns", () => {
         "https://example.com and [more](https://b.co)",
       ),
     ).toEqual([["https://exam", "ple.com"], ["more"]]);
+  });
+
+  test("links every line of the text that opens a file", () => {
+    const { links } = fileLink("Open your voucher here");
+    expect(linkRuns(["Open your", "voucher here"], links[0])).toEqual([
+      { line: 0, from: 0, to: 9 },
+      { line: 1, from: 0, to: 12 },
+    ]);
   });
 });

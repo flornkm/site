@@ -6,7 +6,7 @@ import { useFlipGesture } from "@/features/gifts/lib/use-flip-gesture";
 import { drawBack, drawFront, type BackLink } from "@/features/gifts/print/faces";
 import { wearOf } from "@/features/gifts/print/light";
 import { loadPaperAssets, type PaperAssets } from "@/features/gifts/print/paper";
-import { DEFAULT_HINT, type Gift } from "@/features/gifts/types";
+import type { Gift } from "@/features/gifts/types";
 import { CardRenderer } from "@/features/gifts/webgl/card-renderer";
 import { cn } from "@/lib/utils";
 import { motion, useMotionValueEvent } from "motion/react";
@@ -18,6 +18,8 @@ export function CardScene({
   size,
   cover,
   gift,
+  hint,
+  fileUrl,
   year,
   lightAngle,
   onUnsupported,
@@ -26,6 +28,10 @@ export function CardScene({
   size: CardSize;
   cover: GiftCover;
   gift: Gift | null;
+  // The line under the open card.
+  hint: string | null;
+  // The attached file, once it's decrypted.
+  fileUrl: string | null;
   year: string;
   lightAngle: number;
   onUnsupported: () => void;
@@ -95,8 +101,8 @@ export function CardScene({
             {...bind}
             className="absolute inset-0 cursor-grab touch-none outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-border active:cursor-grabbing aria-disabled:cursor-default"
           />
-          {backAtRest ? <BackLinks links={links} /> : null}
-          {gift ? <TurnHint text={gift.hint ?? DEFAULT_HINT} aside={size.aside} /> : null}
+          {backAtRest ? <BackLinks links={links} fileUrl={fileUrl} /> : null}
+          {hint ? <TurnHint text={hint} aside={size.aside} /> : null}
           {children}
         </div>
       </div>

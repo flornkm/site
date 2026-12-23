@@ -13,6 +13,10 @@ export type SealedGift = {
 export type GiftCover = { paper: string; ink: string; title: string };
 export type StoredGift = SealedGift & { cover: GiftCover };
 
+// A file attached to a gift. This part is sealed into the card, so only its password leads
+// to the file's key; the ciphertext is stored apart, under `id`.
+export type GiftFile = { id: string; type: string; key: string; iv: string };
+
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
@@ -93,4 +97,30 @@ export async function unseal<T>(sealed: SealedGift, password: string): Promise<T
   } catch {
     return null;
   }
+}
+
+export async function sealFile(
+  bytes: Uint8Array<ArrayBuffer>,
+  type: string,
+): Promise<{ file: GiftFile; data: string }> {
+  const rawKey = crypto.getRandomValues(new Uint8Array(32));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await crypto.subtle.importKey("raw", rawKey, "AES-GCM", false, ["encrypt"]);
+  const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, bytes);
+  return {
+    file: { id: crypto.randomUUID(), type, key: toBase64(rawKey), iv: toBase64(iv) },
+    data: toBase64(new Uint8Array(data)),
+  };
+}
+
+export async function unsealFile(data: string, file: GiftFile): Promise<Blob> {
+  const key = await crypto.subtle.importKey("raw", fromBase64(file.key), "AES-GCM", false, [
+    "decrypt",
+  ]);
+  const bytes = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: fromBase64(file.iv) },
+    key,
+    fromBase64(data),
+  );
+  return new Blob([bytes], { type: file.type });
 }

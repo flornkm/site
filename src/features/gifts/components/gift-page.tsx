@@ -3,7 +3,8 @@ import { CssCard } from "@/features/gifts/components/css-card";
 import { PasswordForm } from "@/features/gifts/components/password-form";
 import { useCardSize } from "@/features/gifts/lib/layout";
 import { unseal, type StoredGift } from "@/features/gifts/lib/seal";
-import type { Gift } from "@/features/gifts/types";
+import { useGiftFile } from "@/features/gifts/lib/use-gift-file";
+import { DEFAULT_HINT, type Gift } from "@/features/gifts/types";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
@@ -17,6 +18,8 @@ function savedPasswords(storageKey: string): string[] {
   ].filter(Boolean);
 }
 
+const FILE_FAILED = "The attachment didn't load. Reload the page to try again.";
+
 // The room's light comes from above and to the left, a little different on each visit:
 // its direction across the table, in degrees (counter-clockwise from the right).
 function randomLightAngle(): number {
@@ -25,15 +28,18 @@ function randomLightAngle(): number {
 
 export function GiftPage({
   sealed,
+  collection,
   storageKey,
   year,
 }: {
   sealed: StoredGift;
+  collection: string;
   storageKey: string;
   year: string;
 }) {
   const size = useCardSize();
   const [gift, setGift] = useState<Gift | null>(null);
+  const file = useGiftFile(collection, gift?.gift?.file);
   const [lightAngle] = useState(randomLightAngle);
   const [webgl, setWebgl] = useState(true);
   // While a saved password is being checked the field stays hidden, so a returning
@@ -85,7 +91,8 @@ export function GiftPage({
     </AnimatePresence>
   );
 
-  const card = { size, cover: sealed.cover, gift, year };
+  const hint = gift && (file.failed ? FILE_FAILED : (gift.hint ?? DEFAULT_HINT));
+  const card = { size, cover: sealed.cover, gift, hint, fileUrl: file.url, year };
   return (
     <div className="fixed inset-0 overflow-hidden bg-background">
       {webgl ? (

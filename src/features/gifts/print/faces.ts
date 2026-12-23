@@ -1,4 +1,4 @@
-import { linkRuns, parseLinks, type TextLink } from "@/features/gifts/print/links";
+import { fileLink, linkRuns, parseLinks, type TextLink } from "@/features/gifts/print/links";
 import {
   UPRIGHT,
   SERIF,
@@ -19,7 +19,7 @@ export type FaceSize = { w: number; h: number; scale: number; ring: string };
 
 // A link printed on the back, with the areas (CSS px of the face) that open it.
 export type BackLink = {
-  href: string;
+  href: TextLink["href"];
   label: string;
   rects: { x: number; y: number; w: number; h: number }[];
 };
@@ -187,13 +187,16 @@ function layBack(
   const labelSpan = g.span(0, 1);
   const width = (text: string) => ctx.measureText(text).width;
 
-  const block = (source: string): Block => {
-    const { text, links } = parseLinks(source);
+  const block = (source: string, parse = parseLinks): Block => {
+    const { text, links } = parse(source);
     return { lines: wrap(ctx, text, body), links };
   };
-  const giftBlocks = [gift.gift?.detail, gift.gift?.code].flatMap((text) =>
-    text ? [block(text)] : [],
-  );
+  const giftBlocks: Block[] = [];
+  if (gift.gift) {
+    const { detail, code, file } = gift.gift;
+    giftBlocks.push(block(detail, file ? fileLink : parseLinks));
+    if (code) giftBlocks.push(block(code));
+  }
   const headlineWidth = width(gift.back.headline);
 
   // Labels and the year are details: measured and printed in the italic. A label wider than
@@ -211,7 +214,7 @@ function layBack(
   const giftRow = g.rows - giftRows + 1;
 
   // Paragraphs separated by an empty line, the signature after another.
-  const blocks = [...gift.back.message, gift.back.signature].map(block);
+  const blocks = [...gift.back.message, gift.back.signature].map((text) => block(text));
   const bodyRows = blocks.reduce((sum, { lines }) => sum + lines.length, 0) + blocks.length - 1;
   const usedRows = Math.max(bodyRows, recipientLines.length);
   const lastFree = (gift.gift ? giftRow - 2 : g.rows) - usedRows + 1;

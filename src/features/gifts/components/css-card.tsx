@@ -6,7 +6,7 @@ import { useDarkScheme } from "@/features/gifts/lib/use-dark-scheme";
 import { useFlipGesture } from "@/features/gifts/lib/use-flip-gesture";
 import { drawBack, drawFront, type BackLink } from "@/features/gifts/print/faces";
 import { loadPaperAssets } from "@/features/gifts/print/paper";
-import { DEFAULT_HINT, type Gift } from "@/features/gifts/types";
+import type { Gift } from "@/features/gifts/types";
 import { motion, useTransform } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -18,12 +18,18 @@ export function CssCard({
   size,
   cover,
   gift,
+  hint,
+  fileUrl,
   year,
   children,
 }: {
   size: CardSize;
   cover: GiftCover;
   gift: Gift | null;
+  // The line under the open card.
+  hint: string | null;
+  // The attached file, once it's decrypted.
+  fileUrl: string | null;
   year: string;
   children?: ReactNode;
 }) {
@@ -86,8 +92,8 @@ export function CssCard({
           {...bind}
           className="absolute inset-0 cursor-grab touch-none outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-border active:cursor-grabbing aria-disabled:cursor-default"
         />
-        {faces && backAtRest ? <BackLinks links={faces.links} /> : null}
-        {gift ? <TurnHint text={gift.hint ?? DEFAULT_HINT} aside={size.aside} /> : null}
+        {faces && backAtRest ? <BackLinks links={faces.links} fileUrl={fileUrl} /> : null}
+        {hint ? <TurnHint text={hint} aside={size.aside} /> : null}
         {children}
       </div>
     </motion.div>

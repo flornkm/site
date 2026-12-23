@@ -48,5 +48,12 @@ function GiftRoute() {
   const sealed = Route.useLoaderData();
   const { id } = Route.useParams();
 
-  return <GiftPage sealed={sealed} storageKey={`gift:${COLLECTION}/${id}`} year={YEAR} />;
+  return (
+    <GiftPage
+      sealed={sealed}
+      collection={COLLECTION}
+      storageKey={`gift:${COLLECTION}/${id}`}
+      year={YEAR}
+    />
+  );
 }

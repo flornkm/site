@@ -1,3 +1,5 @@
+import type { GiftFile } from "@/features/gifts/lib/seal";
+
 // The decrypted shape of a gift. Validated by scripts/seal-gifts.ts before sealing.
 // One card in one stock: `cover` prints the front, `back` and `gift` the reverse.
 export type Gift = {
@@ -18,6 +20,8 @@ export type Gift = {
     label: string;
     detail: string;
     code?: string;
+    // Opened by `detail`, which then prints as a link.
+    file?: GiftFile;
   };
 };
 
