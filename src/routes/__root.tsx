@@ -10,7 +10,7 @@ import type { ReactNode } from "react";
 import Footer from "@/components/shared/footer";
 import Navigation from "@/components/shared/navigation";
 
-import { Button, buttonVariants } from "@flornkm/ui/components/button";
+import { Button } from "@flornkm/ui/components/button";
 import { Link } from "@/components/ui/link";
 import ScissorsCursor, { CutText } from "@/components/shared/scissors-cursor";
 import { queryClient } from "@/lib/query-client";
@@ -170,40 +170,16 @@ function RootLayout() {
   );
 }
 
-// Sitemap and llms.txt are recovery routes for agents that land on a dead URL.
-const errorLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Sitemap", href: "/sitemap" },
-  { label: "llms.txt", href: "/llms.txt" },
-];
-
 function NotFoundPage() {
   return (
-    <div className="w-full h-[calc(100vh-4rem)] md:h-[calc(100vh-10rem)] flex flex-col items-start justify-center max-w-sm mx-auto px-8">
-      <ScissorsCursor>
-        <h1 className="text-sm font-medium mb-0.5">
-          <CutText text="Looks like this page came loose." />
-        </h1>
-        <p className="text-sm text-tertiary mb-5">
-          <CutText text="These are still attached:" />
-        </p>
-        <ul className="space-x-2 flex flex-wrap">
-          {errorLinks.map((link, index) => (
-            <li className="text-sm" key={link.href}>
-              <Link
-                href={link.href}
-                className={buttonVariants({
-                  variant: index === 0 ? "primary" : "secondary",
-                  size: "md",
-                })}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </ScissorsCursor>
+    <div className="w-full h-[calc(100vh-4rem)] md:h-[calc(100vh-10rem)] flex flex-col items-center justify-center text-center text-sm">
+      <h1 className="font-medium mb-0.5">Page not found.</h1>
+      <Link
+        href="/"
+        className="text-tertiary underline decoration-tertiary/30 underline-offset-[3px] transition-colors duration-200 hover:text-primary"
+      >
+        Go home
+      </Link>
     </div>
   );
 }
