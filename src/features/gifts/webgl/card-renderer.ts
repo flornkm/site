@@ -1,3 +1,13 @@
+import {
+  AMBIENT,
+  BEVEL,
+  BEVEL_SLOPE,
+  FOLD_RANGE,
+  FOLD_WIDTH,
+  KEY,
+  LIGHT_HEIGHT,
+  lightDirection,
+} from "@/features/gifts/print/light";
 import { createPaperMaterial, type PaperMaterial } from "@/features/gifts/webgl/paper-material";
 import { createTableShadow } from "@/features/gifts/webgl/table-shadow";
 import * as THREE from "three";
@@ -14,27 +24,12 @@ const THICKNESS = 1.6; // ~0.45mm board on an A6 card at this scale
 const SEGMENTS = 128;
 // How far the wear lifts the sheet, as a share of the baked height (fold px, 1024 across).
 const WEAR_DEPTH = 1;
-const FOLD_WIDTH = 1024;
-// paper-folds-height.png's full scale in fold px: GEO_RANGE in bake-relief.py.
-const FOLD_RANGE = 16;
 // How far the middle sags while the card is held up by one edge, as a share of its width.
 const SAG = 0.03;
 
 const FOV = 22;
 // Not quite straight down, like a photo taken by hand: the near cut edge shows as a hairline.
 const CAMERA_TILT = 4;
-// A room has far more bounce than direct sun: shade only takes the key away.
-const AMBIENT = 0.66;
-const KEY = 0.34;
-// The window's height above the table: the sine of the light's elevation. Low enough
-// that the paper's relief reads, high enough that the face stays evenly lit.
-const LIGHT_HEIGHT = 0.84;
-
-// Seen from above the cut edges hide behind the face, so the depth comes from light instead:
-// within BEVEL px of the edge the face rounds over, by up to BEVEL_SLOPE (1 = 45°), and the
-// edges turned from the window shade into a soft dark rim.
-const BEVEL = 1.4;
-const BEVEL_SLOPE = 1.1;
 
 // Phones run at 3x; drawing at 2x and letting the browser upscale softens the type.
 const MAX_PIXEL_RATIO = 3;
@@ -119,17 +114,11 @@ export class CardRenderer {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NoToneMapping;
 
-    const azimuth = deg(lightAngle);
-    const across = Math.sqrt(1 - LIGHT_HEIGHT ** 2);
-    this.light = new THREE.Vector3(
-      Math.cos(azimuth) * across,
-      Math.sin(azimuth) * across,
-      LIGHT_HEIGHT,
-    );
+    this.light = new THREE.Vector3(...lightDirection(lightAngle));
 
     // Three's Lambert divides by π, so a light of π·k contributes k of the albedo: ambient
     // plus the key on a card lying flat add up to the stock's true colour.
-    const key = new THREE.DirectionalLight(0xffffff, (KEY * Math.PI) / this.light.z);
+    const key = new THREE.DirectionalLight(0xffffff, (KEY * Math.PI) / LIGHT_HEIGHT);
     key.position.copy(this.light).multiplyScalar(1000);
     this.scene.add(new THREE.AmbientLight(0xffffff, AMBIENT * Math.PI), key, key.target);
 

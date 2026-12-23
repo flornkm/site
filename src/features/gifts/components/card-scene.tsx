@@ -1,8 +1,10 @@
+import { BackLinks } from "@/features/gifts/components/back-links";
 import type { CardSize } from "@/features/gifts/lib/layout";
 import type { GiftCover } from "@/features/gifts/lib/seal";
 import { useDarkScheme } from "@/features/gifts/lib/use-dark-scheme";
 import { useFlipGesture } from "@/features/gifts/lib/use-flip-gesture";
-import { drawBack, drawFront } from "@/features/gifts/print/faces";
+import { drawBack, drawFront, type BackLink } from "@/features/gifts/print/faces";
+import { wearOf } from "@/features/gifts/print/light";
 import { loadPaperAssets, type PaperAssets } from "@/features/gifts/print/paper";
 import { DEFAULT_HINT, type Gift } from "@/features/gifts/types";
 import { CardRenderer } from "@/features/gifts/webgl/card-renderer";
@@ -35,7 +37,8 @@ export function CardScene({
   const rendererRef = useRef<CardRenderer | null>(null);
   const [assets, setAssets] = useState<PaperAssets | null>(null);
   const [ready, setReady] = useState(false);
-  const { turn, bind } = useFlipGesture(width, gift !== null);
+  const [links, setLinks] = useState<BackLink[]>([]);
+  const { turn, backAtRest, bind } = useFlipGesture(width, gift !== null);
   const ring = useDarkScheme() ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)";
 
   // The renderer is an external system: created once per canvas, fed below.
@@ -69,7 +72,9 @@ export function CardScene({
     if (!renderer || !assets) return;
     const face = { w: width, h: height, scale: renderer.faceScale(width, height), ring };
     renderer.setCard(width, height, cover.paper, cover.ink, wearOf(cover));
-    renderer.setFaces(drawFront(cover, face, assets), drawBack(cover, gift, year, face, assets));
+    const back = drawBack(cover, gift, year, face, assets);
+    renderer.setFaces(drawFront(cover, face, assets), back.canvas);
+    setLinks(back.links);
     renderer.setTurn(turn.get());
     setReady(true);
   }, [assets, width, height, cover, gift, year, turn, ring]);
@@ -90,21 +95,13 @@ export function CardScene({
             {...bind}
             className="absolute inset-0 cursor-grab touch-none outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-border active:cursor-grabbing aria-disabled:cursor-default"
           />
+          {backAtRest ? <BackLinks links={links} /> : null}
           {gift ? <TurnHint text={gift.hint ?? DEFAULT_HINT} aside={size.aside} /> : null}
           {children}
         </div>
       </div>
     </motion.div>
   );
-}
-
-// Which way round the card's folds lie, fixed per cover so a card always looks the same.
-function wearOf(cover: GiftCover) {
-  let hash = 0;
-  for (const char of `${cover.paper}${cover.ink}${cover.title}`) {
-    hash = (hash * 31 + char.charCodeAt(0)) | 0;
-  }
-  return Math.abs(hash) % 4;
 }
 
 export function TurnHint({ text, aside }: { text: string; aside: boolean }) {

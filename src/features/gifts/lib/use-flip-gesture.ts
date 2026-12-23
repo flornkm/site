@@ -28,7 +28,13 @@ export function useFlipGesture(width: number, enabled = true) {
   // Whether the card is resting lifted under a mouse, so leaving only undoes that lift.
   const lifted = useRef(false);
   const [showingBack, setShowingBack] = useState(false);
-  useMotionValueEvent(turn, "change", (value) => setShowingBack(Math.round(value) % 2 !== 0));
+  // Lying on its front, give or take the hover lift: only then is the back where it's drawn.
+  const [backAtRest, setBackAtRest] = useState(false);
+  useMotionValueEvent(turn, "change", (value) => {
+    const back = Math.round(value) % 2 !== 0;
+    setShowingBack(back);
+    setBackAtRest(back && Math.abs(value - Math.round(value)) < 0.1);
+  });
 
   function settle(target: number, gentle = false) {
     lifted.current = false;
@@ -104,5 +110,5 @@ export function useFlipGesture(width: number, enabled = true) {
     },
   };
 
-  return { turn, showingBack, bind };
+  return { turn, showingBack, backAtRest, bind };
 }

@@ -31,7 +31,8 @@ const giftSchema = z
     back: z.object({
       headline: z.string().min(1),
       message: z.array(z.string().min(1)).min(1),
-      signature: z.string().min(1),
+      // May be empty: a card can go unsigned.
+      signature: z.string(),
     }),
     hint: z.string().min(1).max(80).optional(),
     gift: z
@@ -93,8 +94,8 @@ for (const collection of fs.readdirSync(SOURCE, { withFileTypes: true })) {
   await db.ref(`gifts/${collection.name}`).set(sealedGifts);
 
   for (const [id, { cover }] of Object.entries(sealedGifts)) {
-    const image = await renderGiftPreview(cover, () =>
-      fs.promises.readFile(path.join(ROOT, "public/textures/gifts/paper-scan.webp")),
+    const image = await renderGiftPreview(cover, (name) =>
+      fs.promises.readFile(path.join(ROOT, "public/textures/gifts", name)),
     );
     const file = path.join(SOURCE, collection.name, `${id}.preview.jpg`);
     fs.writeFileSync(file, image);

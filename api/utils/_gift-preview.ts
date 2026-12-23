@@ -1,12 +1,14 @@
 import { ImageResponse } from "@vercel/og";
 import { createElement as h } from "react";
 import sharp from "sharp";
+import { wearOf } from "../../src/features/gifts/print/light.js";
 import { SCAN_STRENGTH, typeSize } from "../../src/features/gifts/print/paper.js";
+import { lightPaper, loadPaperTextures, type ReadTexture } from "./_gift-paper.js";
 
 // A gift's link preview, drawn from its front alone (paper, ink, title): the top of the
 // card close up, rising out of the bottom of the frame. Printed like the card itself, the
-// title with its halo first, then the scanned paper multiplied over everything, the way
-// print/paper.ts finishes a sheet in the browser.
+// title first, then the scanned paper multiplied over everything, the way print/paper.ts
+// finishes a sheet in the browser, then lit like the WebGL card (_gift-paper.ts).
 
 export type PreviewCover = { paper: string; ink: string; title: string };
 
@@ -20,6 +22,10 @@ const BACKGROUND = "#fdfdfd";
 // Seen at a few hundred pixels wide in a chat: the title larger than on the card, as in a
 // close-up.
 const TITLE_SCALE = 1.7;
+// The card in close-up is the page's at its largest (lib/layout.ts), so its relief and folds
+// are magnified with it. The window is at the upper left, as on the page.
+const LIT_WIDTH = 380;
+const LIGHT_ANGLE = 135;
 
 const px = (value: number) => Math.round(value * SCALE);
 
@@ -110,17 +116,18 @@ function blend(
 
 export async function renderGiftPreview(
   cover: PreviewCover,
-  readScan: () => Promise<Buffer>,
+  readTexture: ReadTexture,
 ): Promise<Buffer> {
   const width = px(CARD_WIDTH);
   const height = px(HEIGHT - CARD_TOP);
 
-  const [title, scan] = await Promise.all([
+  const [title, scan, textures] = await Promise.all([
     printTitle(cover, width, height),
-    readScan().then((buffer) => scanLayer(buffer, width, height)),
+    readTexture("paper-scan.webp").then((buffer) => scanLayer(buffer, width, height)),
+    loadPaperTextures(readTexture),
   ]);
-  const paper = await sharp(title).removeAlpha().raw().toBuffer();
-  blend(paper, scan, SCAN_STRENGTH, (backdrop, source) => backdrop * source);
+  const printed = await sharp(title).removeAlpha().raw().toBuffer();
+  blend(printed, scan, SCAN_STRENGTH, (backdrop, source) => backdrop * source);
 
   // A 1px hairline just inside the edge, as on the card in light mode.
   const ring = Buffer.from(
@@ -128,10 +135,26 @@ export async function renderGiftPreview(
       `<rect x="${SCALE / 2}" y="${SCALE / 2}" width="${width - SCALE}" height="${height + SCALE}" ` +
       `fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="${SCALE}"/></svg>`,
   );
-  const card = await sharp(paper, { raw: { width, height, channels: 3 } })
+  const raw = { width, height, channels: 3 } as const;
+  const paper = await sharp(printed, { raw })
     .composite([{ input: ring }])
-    .png()
+    .removeAlpha()
+    .raw()
     .toBuffer();
+  lightPaper(
+    paper,
+    {
+      width,
+      height,
+      cardWidth: LIT_WIDTH,
+      paper: cover.paper,
+      ink: cover.ink,
+      wear: wearOf(cover),
+      lightAngle: LIGHT_ANGLE,
+    },
+    textures,
+  );
+  const card = await sharp(paper, { raw }).png().toBuffer();
 
   // The contact shadow of the card lying on the table, light from the upper left: a wide
   // faint one leaning away from the light and a tight line where paper meets table.

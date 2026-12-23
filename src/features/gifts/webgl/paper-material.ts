@@ -1,3 +1,4 @@
+import { RELIEF_DEPTH, RELIEF_TEXELS, RELIEF_TILE } from "@/features/gifts/print/light";
 import * as THREE from "three";
 
 // The printed face of the card, lit the way a game fakes depth on a flat surface. Nothing
@@ -11,15 +12,8 @@ import * as THREE from "three";
 //   - a barely-there broad sheen, where uncoated stock catches grazing light,
 //   - ink taken unevenly by the fibres, so the print sits in the paper, not on it.
 // The face's own canvas is the albedo: at rest, lying flat, it shows exactly that colour.
+// The link preview runs the same steps on the CPU (api/utils/_gift-paper.ts): change both.
 
-// The relief tile spans this many CSS px of card; its 1024 px map gives two texels per px.
-export const RELIEF_TILE = 512;
-const RELIEF_TEXELS = 1024;
-
-// How deep the relief is, in CSS px, from the bottom of a groove to the top of a segment.
-// Real cotton stock is nearer a tenth of a pixel; this is drawn the way a raking light
-// photograph shows it.
-const RELIEF_DEPTH = 0.45;
 // How far self-shadow is traced toward the light, in CSS px.
 const SHADOW_REACH = 6;
 

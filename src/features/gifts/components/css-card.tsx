@@ -1,9 +1,10 @@
+import { BackLinks } from "@/features/gifts/components/back-links";
 import { TurnHint } from "@/features/gifts/components/card-scene";
 import type { CardSize } from "@/features/gifts/lib/layout";
 import type { GiftCover } from "@/features/gifts/lib/seal";
 import { useDarkScheme } from "@/features/gifts/lib/use-dark-scheme";
 import { useFlipGesture } from "@/features/gifts/lib/use-flip-gesture";
-import { drawBack, drawFront } from "@/features/gifts/print/faces";
+import { drawBack, drawFront, type BackLink } from "@/features/gifts/print/faces";
 import { loadPaperAssets } from "@/features/gifts/print/paper";
 import { DEFAULT_HINT, type Gift } from "@/features/gifts/types";
 import { motion, useTransform } from "motion/react";
@@ -27,8 +28,12 @@ export function CssCard({
   children?: ReactNode;
 }) {
   const { width, height } = size;
-  const [faces, setFaces] = useState<{ front: string; back: string } | null>(null);
-  const { turn, bind } = useFlipGesture(width, gift !== null);
+  const [faces, setFaces] = useState<{
+    front: string;
+    back: string;
+    links: BackLink[];
+  } | null>(null);
+  const { turn, backAtRest, bind } = useFlipGesture(width, gift !== null);
   const ring = useDarkScheme() ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)";
   const rotateY = useTransform(turn, (value) => value * -180);
   const lift = useTransform(turn, (value) => Math.abs(Math.sin(Math.PI * value)) * width * 0.5);
@@ -39,9 +44,11 @@ export function CssCard({
     void loadPaperAssets().then((assets) => {
       if (cancelled) return;
       const face = { w: width, h: height, scale: Math.min(window.devicePixelRatio, 3), ring };
+      const back = drawBack(cover, gift, year, face, assets);
       setFaces({
         front: drawFront(cover, face, assets).toDataURL("image/webp", 0.92),
-        back: drawBack(cover, gift, year, face, assets).toDataURL("image/webp", 0.92),
+        back: back.canvas.toDataURL("image/webp", 0.92),
+        links: back.links,
       });
     });
     return () => {
@@ -79,6 +86,7 @@ export function CssCard({
           {...bind}
           className="absolute inset-0 cursor-grab touch-none outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-border active:cursor-grabbing aria-disabled:cursor-default"
         />
+        {faces && backAtRest ? <BackLinks links={faces.links} /> : null}
         {gift ? <TurnHint text={gift.hint ?? DEFAULT_HINT} aside={size.aside} /> : null}
         {children}
       </div>
