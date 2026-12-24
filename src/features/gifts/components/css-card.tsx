@@ -2,6 +2,7 @@ import { BackLinks } from "@/features/gifts/components/back-links";
 import { TurnHint } from "@/features/gifts/components/card-scene";
 import type { CardSize } from "@/features/gifts/lib/layout";
 import type { GiftCover } from "@/features/gifts/lib/seal";
+import { retry } from "@/features/gifts/lib/retry";
 import { useDarkScheme } from "@/features/gifts/lib/use-dark-scheme";
 import { useFlipGesture } from "@/features/gifts/lib/use-flip-gesture";
 import { drawBack, drawFront, type BackLink } from "@/features/gifts/print/faces";
@@ -47,7 +48,7 @@ export function CssCard({
   // Printing waits on the paper images and the typeface, both outside React.
   useEffect(() => {
     let cancelled = false;
-    void loadPaperAssets().then((assets) => {
+    void retry(loadPaperAssets).then((assets) => {
       if (cancelled) return;
       const face = { w: width, h: height, scale: Math.min(window.devicePixelRatio, 3), ring };
       const back = drawBack(cover, gift, year, face, assets);

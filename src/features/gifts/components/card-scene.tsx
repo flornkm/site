@@ -1,6 +1,7 @@
 import { BackLinks } from "@/features/gifts/components/back-links";
 import type { CardSize } from "@/features/gifts/lib/layout";
 import type { GiftCover } from "@/features/gifts/lib/seal";
+import { retry } from "@/features/gifts/lib/retry";
 import { useDarkScheme } from "@/features/gifts/lib/use-dark-scheme";
 import { useFlipGesture } from "@/features/gifts/lib/use-flip-gesture";
 import { drawBack, drawFront, type BackLink } from "@/features/gifts/print/faces";
@@ -62,7 +63,7 @@ export function CardScene({
     resize();
     window.addEventListener("resize", resize);
     let cancelled = false;
-    void loadPaperAssets().then((loaded) => !cancelled && setAssets(loaded));
+    void retry(loadPaperAssets).then((loaded) => !cancelled && setAssets(loaded));
     return () => {
       cancelled = true;
       window.removeEventListener("resize", resize);
