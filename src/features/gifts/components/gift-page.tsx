@@ -2,6 +2,7 @@ import { CardScene } from "@/features/gifts/components/card-scene";
 import { CssCard } from "@/features/gifts/components/css-card";
 import { PasswordForm } from "@/features/gifts/components/password-form";
 import { useCardSize } from "@/features/gifts/lib/layout";
+import { clearLinkPassword, linkPassword } from "@/features/gifts/lib/link-password";
 import { openGift, openNewerGift, type OpenedGift } from "@/features/gifts/lib/open-gift";
 import type { StoredGift } from "@/features/gifts/lib/seal";
 import { getSealedGift } from "@/features/gifts/lib/sealed-gifts";
@@ -10,14 +11,12 @@ import { DEFAULT_HINT } from "@/features/gifts/types";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-// A reload reopens without the gate, and a link may carry the password in its #fragment,
-// which browsers never send to the server.
+// A reload reopens without the gate, and so does a link that carries the password.
 function savedPasswords(storageKey: string): string[] {
   if (typeof window === "undefined") return [];
-  return [
-    decodeURIComponent(window.location.hash.slice(1)),
-    sessionStorage.getItem(storageKey) ?? "",
-  ].filter(Boolean);
+  return [linkPassword(window.location.hash), sessionStorage.getItem(storageKey) ?? ""].filter(
+    Boolean,
+  );
 }
 
 const FILE_FAILED = "The attachment didn't load. Reload the page to try again.";
@@ -71,6 +70,7 @@ export function GiftPage({
         sessionStorage.setItem(storageKey, result.password);
         setOpened(result);
       }
+      clearLinkPassword();
       setResuming(false);
     });
     return () => {

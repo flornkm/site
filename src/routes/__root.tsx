@@ -110,7 +110,13 @@ export const Route = createRootRoute({
   errorComponent: ErrorPage,
 });
 
+// Bare routes (the gift cards) render full-bleed, without the site chrome.
+function useBare() {
+  return useMatches({ select: (matches) => matches.some((match) => match.staticData.bare) });
+}
+
 function RootDocument({ children }: { children: ReactNode }) {
+  const bare = useBare();
   return (
     // <ThemeScript /> sets the .dark/.light class and color-scheme on <html> before hydration
     // (and in dev the #isolate script sets an attribute), so React must not flag the difference.
@@ -137,7 +143,8 @@ function RootDocument({ children }: { children: ReactNode }) {
           }}
         />
         {children}
-        <Analytics />
+        {/* Analytics reports the whole address, and a gift's link may carry its password. */}
+        {bare ? null : <Analytics />}
         <Scripts />
       </body>
     </html>
@@ -145,8 +152,7 @@ function RootDocument({ children }: { children: ReactNode }) {
 }
 
 function RootLayout() {
-  // Bare routes (the gift cards) render full-bleed, without the site chrome.
-  const bare = useMatches({ select: (matches) => matches.some((match) => match.staticData.bare) });
+  const bare = useBare();
 
   return (
     <QueryClientProvider client={queryClient}>
